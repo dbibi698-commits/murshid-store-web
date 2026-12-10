@@ -980,13 +980,27 @@ function render(){
     gtag('js',new Date());
     gtag('config','G-VB14KG33C1');
   }
+  /* Visit logging (Senori admin): one row per session into Supabase
+     store_visits, only after cookie consent is accepted. If the table
+     does not exist yet the insert fails silently and the site is
+     unaffected. Create the table with the SQL shown in admin.html. */
+  function logVisit(){
+    try{
+      if(sessionStorage.getItem('senori_visit_logged'))return;
+      sessionStorage.setItem('senori_visit_logged','1');
+      var ua=navigator.userAgent||'';
+      var device=/Mobi|Android|iPhone|iPad/i.test(ua)?'mobile':'desktop';
+      var browser=/Edg/i.test(ua)?'Edge':/Chrome/i.test(ua)?'Chrome':/Firefox/i.test(ua)?'Firefox':/Safari/i.test(ua)?'Safari':'Other';
+      fetch(SB+'/rest/v1/store_visits',{method:'POST',headers:H,body:JSON.stringify({page:location.pathname,device:device,browser:browser,referrer:document.referrer||''})}).catch(function(){});
+    }catch(e){}
+  }
   var banner=document.getElementById('senoriCookieBanner');
   var consent=getConsent();
-  if(consent==='accepted'){loadGA();}
+  if(consent==='accepted'){loadGA();logVisit();}
   if(!consent&&banner){banner.style.display='block';}
   var acc=document.getElementById('senoriAccept');
   var dec=document.getElementById('senoriDecline');
-  if(acc){acc.addEventListener('click',function(){setConsent('accepted');if(banner){banner.style.display='none';}loadGA();});}
+  if(acc){acc.addEventListener('click',function(){setConsent('accepted');if(banner){banner.style.display='none';}loadGA();logVisit();});}
   if(dec){dec.addEventListener('click',function(){setConsent('declined');if(banner){banner.style.display='none';}});}
 })();
 </script>

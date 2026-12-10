@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<!--
+  Murshid Store Admin panel (Senori) — https://senori.web.app/admin.html
+  Lists visitors, downloads and reviews from the same Supabase database
+  as the store (xiwlocrclppinyzlboip). Nothing here changes the store.
+
+  !!! SETUP — create the store_visits table first !!!
+  The Visitors list reads table "store_visits", which does not exist yet.
+  Run this SQL once in Supabase Dashboard > SQL Editor for project
+  xiwlocrclppinyzlboip (then visit logging in index.html starts working):
+    create table public.store_visits (
+      id bigint generated always as identity primary key,
+      page text,
+      device text,
+      browser text,
+      referrer text,
+      created_at timestamptz not null default now()
+    );
+    alter table public.store_visits enable row level security;
+    create policy "public read" on public.store_visits for select using (true);
+    create policy "public insert" on public.store_visits for insert with check (true);
+  Until then the Visitors section shows "No visit data yet" — that is normal.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Senori — Admin Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12101E;--card:#201D33;--text:#F4F2FA;--muted:#B3ABC9;--hint:#C9C2DC;--divider:#3A3454;--accent:#FF6B4A;--searchbg:#2A2642;--violet:#A78BFA;--green:#22C55E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Sora',system-ui,sans-serif;padding:16px;max-width:760px;margin:0 auto}
+h1{font-family:'Space Grotesk',system-ui,sans-serif;font-size:22px;margin:8px 0 4px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--divider);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{font-family:'Space Grotesk',system-ui,sans-serif;font-size:17px;margin-bottom:4px}
+.count{font-size:12px;color:var(--muted);margin-bottom:10px}
+input{width:100%;height:52px;background:var(--searchbg);border:1px solid var(--divider);border-radius:14px;color:var(--text);padding:0 16px;font-size:15px;font-family:inherit;outline:none}
+button{height:48px;border:none;border-radius:24px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;padding:0 22px;font-family:inherit;cursor:pointer}
+button.ghost{background:var(--searchbg);color:var(--text);border:1px solid var(--divider)}
+.err{font-size:13px;color:var(--accent);margin-top:10px}
+.ok{font-size:13px;color:var(--green);margin-top:10px}
+.row{padding:10px 0;border-top:1px solid var(--divider);font-size:14px;line-height:1.5;word-wrap:break-word}
+.row:first-of-type{border-top:none}
+.row .meta{font-size:12px;color:var(--muted);margin-top:2px}
+.row .stars{color:var(--accent)}
+.empty{padding:8px 0;font-size:14px;color:var(--muted)}
+.loading{padding:8px 0;font-size:14px;color:var(--muted)}
+.note{font-size:13px;line-height:1.55;color:var(--hint);margin-bottom:10px}
+a{color:var(--violet);font-weight:600;text-decoration:none}
+details{margin-top:10px}
+details summary{cursor:pointer;font-size:13px;color:var(--violet);font-weight:600}
+details pre{background:var(--searchbg);border:1px solid var(--divider);border-radius:12px;padding:12px;margin-top:8px;font-size:11px;line-height:1.5;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.topbar button{height:40px;border-radius:20px;font-size:14px;padding:0 16px}
+.back{display:block;text-align:center;font-size:13px;color:var(--muted);margin:8px 0 24px}
+</style>
+</head>
+<body>
+
+<div id="gate" class="card" style="margin-top:24px">
+  <h2>Admin sign in</h2>
+  <p class="note">Enter the admin password to see the user list.</p>
+  <input id="adminPass" type="password" placeholder="Admin password" autocomplete="current-password">
+  <div style="margin-top:12px"><button id="adminGo" type="button">Open admin panel</button></div>
+  <div id="adminErr" class="err" style="display:none">Wrong password — please try again.</div>
+</div>
+
+<div id="panel" style="display:none">
+  <div class="topbar">
+    <h1>Murshid Store Admin</h1>
+    <button id="refreshBtn" type="button">Refresh</button>
+  </div>
+  <p class="sub">Visitors, downloads and reviews from Supabase. Only you have the password — do not share this page.</p>
+
+  <div class="card">
+    <h2>Visitors</h2>
+    <div class="count" id="visitsCount"></div>
+    <div id="visits" class="loading">Loading…</div>
+  </div>
+
+  <div class="card">
+    <h2>Downloads</h2>
+    <div class="count" id="downloadsCount"></div>
+    <div id="downloads" class="loading">Loading…</div>
+  </div>
+
+  <div class="card">
+    <h2>Reviews</h2>
+    <div class="count" id="reviewsCount"></div>
+    <div id="reviews" class="loading">Loading…</div>
+  </div>
+
+  <div class="card">
+    <h2>Google Analytics</h2>
+    <p class="note">Analytics shows totals — how many visitors, which country they are from, which pages they open — but not names or personal details. For names and individual downloads, use the lists above.</p>
+    <a href="https://analytics.google.com" target="_blank" rel="noopener">Open Google Analytics &rarr;</a>
+  </div>
+
+  <a class="back" href="index.html">&larr; Back to store</a>
+</div>
+
+<script>
+"use strict";
+/* !!! CHANGE THIS PASSWORD !!!
+   This is a simple password gate for the store owner only. Change
+   "murshid123" to your own strong password, commit, and do not share it. */
+const ADMIN_PASSWORD = "murshid123";
+
+/* Same database as the store: Supabase project xiwlocrclppinyzlboip,
+   public anon key (the one shipped in the store app and website). */
+const SB = "https://xiwlocrclppinyzlboip.supabase.co";
+const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhpd2xvY3JjbHBwaW55emxib2lwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1NTQ5NzksImV4cCI6MjExMTEzMDk3OX0.qgzWOvdwlJe3ivHe_QS2FHXewMpVFKIKLIKdMF0t_Ng";
+const H = { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" };
+
+async function sb(path){
+  const res = await fetch(SB + "/rest/v1/" + path, { headers: H });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const t = await res.text();
+  return t ? JSON.parse(t) : null;
+}
+
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+
+function fmtTime(iso){
+  try{
+    return new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true }).format(new Date(iso));
+  }catch(e){ return iso || ""; }
+}
+
+const VISITS_SQL = "create table public.store_visits (\n  id bigint generated always as identity primary key,\n  page text,\n  device text,\n  browser text,\n  referrer text,\n  created_at timestamptz not null default now()\n);\nalter table public.store_visits enable row level security;\ncreate policy \"public read\" on public.store_visits for select using (true);\ncreate policy \"public insert\" on public.store_visits for insert with check (true);";
+
+function renderVisits(el, countEl, rows){
+  if (!rows || !rows.length){
+    countEl.textContent = "0 visits";
+    el.innerHTML = '<div class="empty">No visit data yet.</div>'
+      + '<details><summary>Create the store_visits table (one-time setup)</summary><pre>' + esc(VISITS_SQL) + '</pre></details>'
+      + '<p class="note" style="margin-top:10px">Run the SQL above once in Supabase Dashboard &gt; SQL Editor. After that, visits are logged automatically when a visitor accepts cookies.</p>';
+    return;
+  }
+  countEl.textContent = rows.length + (rows.length >= 200 ? "+" : "") + " visits (newest first)";
+  el.innerHTML = rows.map(function(v){
+    return '<div class="row"><div>' + esc(v.page || "/") + '</div>'
+      + '<div class="meta">' + esc(fmtTime(v.created_at)) + ' &middot; ' + esc(v.device || "?") + ' &middot; ' + esc(v.browser || "?")
+      + (v.referrer ? ' &middot; from ' + esc(v.referrer) : '') + '</div></div>';
+  }).join("");
+}
+
+function renderDownloads(el, countEl, rows){
+  if (!rows || !rows.length){
+    countEl.textContent = "0 downloads";
+    el.innerHTML = '<div class="empty">No downloads yet.</div>';
+    return;
+  }
+  countEl.textContent = rows.length + (rows.length >= 200 ? "+" : "") + " downloads (newest first)";
+  el.innerHTML = rows.map(function(d){
+    return '<div class="row"><div>' + esc(d.app_name || d.app_package || "Unknown app") + '</div>'
+      + '<div class="meta">' + esc(fmtTime(d.downloaded_at)) + ' &middot; ' + esc(d.app_package || "")
+      + (d.user_name ? ' &middot; ' + esc(d.user_name) : '') + '</div></div>';
+  }).join("");
+}
+
+function renderReviews(el, countEl, rows){
+  if (!rows || !rows.length){
+    countEl.textContent = "0 reviews";
+    el.innerHTML = '<div class="empty">No reviews yet.</div>';
+    return;
+  }
+  countEl.textContent = rows.length + (rows.length >= 200 ? "+" : "") + " reviews (newest first)";
+  el.innerHTML = rows.map(function(r){
+    var stars = "";
+    for (var i = 0; i < 5; i++) stars += (i < (r.rating || 0)) ? "★" : "☆";
+    return '<div class="row"><div><span class="stars">' + stars + '</span> ' + esc(r.review_text || "") + '</div>'
+      + '<div class="meta">' + esc(r.user_name || "Anonymous") + ' &middot; ' + esc(r.app_package || "") + ' &middot; ' + esc(fmtTime(r.created_at)) + '</div></div>';
+  }).join("");
+}
+
+async function loadLists(){
+  var vEl = document.getElementById("visits"), vC = document.getElementById("visitsCount");
+  var dEl = document.getElementById("downloads"), dC = document.getElementById("downloadsCount");
+  var rEl = document.getElementById("reviews"), rC = document.getElementById("reviewsCount");
+  vEl.innerHTML = '<div class="loading">Loading…</div>';
+  dEl.innerHTML = '<div class="loading">Loading…</div>';
+  rEl.innerHTML = '<div class="loading">Loading…</div>';
+  var v = await sb("store_visits?select=*&order=created_at.desc&limit=200").catch(function(){ return null; });
+  renderVisits(vEl, vC, v);
+  var d = await sb("store_downloads?select=*&order=downloaded_at.desc&limit=200").catch(function(){ return null; });
+  renderDownloads(dEl, dC, d);
+  var r = await sb("store_reviews?select=*&order=created_at.desc&limit=200").catch(function(){ return null; });
+  renderReviews(rEl, rC, r);
+}
+
+function unlock(){
+  document.getElementById("gate").style.display = "none";
+  document.getElementById("panel").style.display = "block";
+  try{ sessionStorage.setItem("senori_admin", "1"); }catch(e){}
+  loadLists();
+}
+
+document.getElementById("adminGo").addEventListener("click", function(){
+  var pw = document.getElementById("adminPass").value;
+  if (pw === ADMIN_PASSWORD){ unlock(); }
+  else { document.getElementById("adminErr").style.display = "block"; }
+});
+document.getElementById("adminPass").addEventListener("keydown", function(e){
+  if (e.key === "Enter") document.getElementById("adminGo").click();
+});
+document.getElementById("refreshBtn").addEventListener("click", loadLists);
+
+try{
+  if (sessionStorage.getItem("senori_admin") === "1") unlock();
+}catch(e){}
+</script>
+</body>
+</html>
