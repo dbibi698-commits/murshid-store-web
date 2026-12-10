@@ -1,0 +1,19 @@
+# Deploy to Firebase Hosting on PR (Workload Identity Federation)
+name: Deploy to Firebase Hosting on PR
+on: pull_request
+permissions:
+  checks: write
+  contents: read
+  pull-requests: write
+  id-token: write
+jobs:
+  build_and_preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          workloadIdentityProvider: 'projects/1012896791457/locations/global/workloadIdentityPools/github-pool/providers/github-provider'
+          serviceAccount: 'github-action-1473888753@murshid-store.iam.gserviceaccount.com'
+          projectId: murshid-store
