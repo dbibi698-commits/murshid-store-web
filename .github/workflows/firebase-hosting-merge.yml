@@ -20,4 +20,4 @@ jobs:
         with:
           node-version: '20'
       - name: Deploy to Firebase Hosting
-        run: npx -y firebase-tools@latest deploy --only hosting --project murshid-store --non-interactive --force
+        run: npx -y firebase-tools@latest deploy --only hosting --project senori --non-interactive --force

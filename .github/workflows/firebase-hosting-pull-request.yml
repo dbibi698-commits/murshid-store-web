@@ -17,4 +17,4 @@ jobs:
         with:
           node-version: '20'
       - name: Deploy preview channel
-        run: npx -y firebase-tools@latest hosting:channel:deploy "pr-${{ github.event.pull_request.number }}" --expires 7d --project murshid-store --non-interactive --force
+        run: npx -y firebase-tools@latest hosting:channel:deploy "pr-${{ github.event.pull_request.number }}" --expires 7d --project senori --non-interactive --force
