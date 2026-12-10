@@ -12,10 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: FirebaseExtended/action-hosting-deploy@v0
+      - uses: google-github-actions/auth@v2
         with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          workloadIdentityProvider: 'projects/1012896791457/locations/global/workloadIdentityPools/github-pool/providers/github-provider'
-          serviceAccount: 'github-action-1473888753@murshid-store.iam.gserviceaccount.com'
-          channelId: live
-          projectId: murshid-store
+          workload_identity_provider: 'projects/1012896791457/locations/global/workloadIdentityPools/github-pool/providers/github-provider'
+          service_account: 'github-action-1473888753@murshid-store.iam.gserviceaccount.com'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Deploy to Firebase Hosting
+        run: npx -y firebase-tools@latest deploy --only hosting --project murshid-store --non-interactive --force
