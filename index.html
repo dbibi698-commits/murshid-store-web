@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* Apply saved theme/layout before first paint (no flash). */
+try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.documentElement.setAttribute("data-theme",_mss.theme==="light"?"light":"dark");document.documentElement.setAttribute("data-layout",["auto","pc","mobile","mac"].indexOf(_mss.layout)>=0?_mss.layout:"auto");}catch(e){document.documentElement.setAttribute("data-theme","dark");document.documentElement.setAttribute("data-layout","auto");}
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Senori — Murshid Store | Download Android Apps &amp; Games (APK)</title>
@@ -25,11 +29,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* Murshid Store — static GitHub Pages build.
+  /* Murshid Store — Senori web store.
      Same screens as the Android app (v1.1.5 ULTRA): colors, fonts and
-     layout copied from the APK. Reads the same Supabase database
-     (store_apps / store_reviews / store_downloads) directly from the
-     browser with the public anon key — the same key the APK ships. */
+     layout copied from the APK. All data comes from the store backend
+     API — no database key ships in this file. */
   :root{
     --bg:#12101E; --aurora:#090817; --card:#201D33; --text:#F4F2FA;
     --muted:#B3ABC9; --hint:#C9C2DC; --divider:#3A3454; --accent:#FF6B4A;
@@ -203,6 +206,96 @@
   .flink{font-size:14px;font-weight:600;color:var(--violet);padding:6px 4px}
   .fsep{color:var(--muted);margin:0 6px}
   .fcopy{margin-top:10px;font-size:12px;color:var(--muted)}
+
+  /* ===== Senori premium redesign: themes, layouts, loader, search ===== */
+  html[data-theme="light"]{
+    --bg:#F2EFFA; --aurora:#E9E4F7; --card:#FFFFFF; --text:#241D4D;
+    --muted:#6B6486; --hint:#8A84A3; --divider:#DED7EF; --accent:#FF6B4A;
+    --amber:#FFC53D; --star:#E8910C; --gold:#B7791F; --searchbg:#FFFFFF;
+    --violet:#6D28D9; --tile:#EDE7F6; --ink:#241D4D;
+  }
+  html[data-theme="light"] .glassnav{background:rgba(255,255,255,.66)}
+  html[data-theme="light"] .navtab{color:rgba(36,29,77,.62)}
+  html[data-theme="light"] #toast{background:#FFFFFF;color:#241D4D}
+  html[data-theme="light"] .orb{opacity:.35}
+  html[data-theme="light"] .searchpill{border-color:rgba(255,255,255,.5)}
+  html[data-theme="light"] .indicator{background:linear-gradient(145deg,rgba(109,40,217,.16) 0%,rgba(109,40,217,.06) 55%,rgba(109,40,217,.10) 100%);border-color:rgba(109,40,217,.25)}
+  html[data-theme="light"] .googlebtn{border:1px solid var(--divider)}
+  /* premium cards + headings */
+  .card,.compact{border:1px solid rgba(255,255,255,.07);box-shadow:0 10px 26px rgba(0,0,0,.30);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+  html[data-theme="light"] .card,html[data-theme="light"] .compact{border-color:rgba(36,29,77,.08);box-shadow:0 10px 24px rgba(36,29,77,.12)}
+  .card:hover:not(:active),.compact:hover:not(:active){transform:translateY(-2px);border-color:rgba(255,255,255,.16)}
+  html[data-theme="light"] .card:hover:not(:active),html[data-theme="light"] .compact:hover:not(:active){border-color:rgba(109,40,217,.35)}
+  h2.sec{background:linear-gradient(92deg,#FFD36A 0%,#FF6B4A 45%,#A78BFA 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .searchpill{box-shadow:0 10px 28px rgba(219,39,119,.35);background-size:160% 160%;animation:gradShift 7s ease-in-out infinite alternate}
+  @keyframes gradShift{from{background-position:0% 50%}to{background-position:100% 50%}}
+  .topbar img{box-shadow:0 6px 18px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.14)}
+  .wrap{animation:viewIn .28s ease both}
+  @keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  /* layouts */
+  html[data-layout="pc"] .wrap{max-width:1120px}
+  html[data-layout="pc"] .detailwrap{max-width:960px}
+  html[data-layout="pc"] .applist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  html[data-layout="pc"] .applist .card{margin-bottom:0}
+  html[data-layout="pc"] .glassnav{max-width:1096px}
+  html[data-layout="pc"] .so-inner{max-width:1120px}
+  html[data-layout="mobile"] .wrap{max-width:480px}
+  html[data-layout="mobile"] .glassnav{max-width:456px}
+  /* Mac mode: frosted window look */
+  html[data-layout="mac"]{--bg:#E8E6F0;--aurora:#DCD8EA;--card:rgba(255,255,255,.72);--text:#1D1D2B;--muted:#5A5A6E;--hint:#8A8A9E;--divider:rgba(29,29,43,.12);--accent:#FF6B4A;--star:#E8910C;--gold:#B7791F;--searchbg:rgba(255,255,255,.8);--violet:#6D28D9;--tile:#EDE7F6;--ink:#1D1D2B}
+  html[data-layout="mac"] body{font-family:-apple-system,'SF Pro Text','Sora',system-ui,sans-serif}
+  html[data-layout="mac"] .card,html[data-layout="mac"] .compact{backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-color:rgba(255,255,255,.6);box-shadow:0 12px 32px rgba(29,29,43,.14)}
+  html[data-layout="mac"] .glassnav{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.5)}
+  html[data-layout="mac"] .navtab{color:rgba(29,29,43,.6)}
+  html[data-layout="mac"] .indicator{background:linear-gradient(145deg,rgba(109,40,217,.16) 0%,rgba(109,40,217,.06) 55%,rgba(109,40,217,.10) 100%);border-color:rgba(109,40,217,.25)}
+  html[data-layout="mac"] .maclights{display:flex}
+  html[data-layout="mac"] #toast{background:#FFFFFF;color:#1D1D2B}
+  html[data-layout="mac"] .orb{opacity:.35}
+  .maclights{display:none;align-items:center;gap:7px;margin-left:10px;flex-shrink:0}
+  .maclights i{width:12px;height:12px;border-radius:50%;display:block}
+  .maclights i:nth-child(1){background:#FF5F57}.maclights i:nth-child(2){background:#FEBC2E}.maclights i:nth-child(3){background:#28C840}
+  /* skeleton cards */
+  .skel-card{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:12px;margin-bottom:10px}
+  .skel{border-radius:10px;background:linear-gradient(100deg,var(--card) 30%,var(--searchbg) 50%,var(--card) 70%);background-size:200% 100%;animation:shimmer 1.25s linear infinite}
+  @keyframes shimmer{from{background-position:180% 0}to{background-position:-20% 0}}
+  .skel-ic{width:64px;height:64px;border-radius:14px;flex-shrink:0}
+  .skel-l1{height:15px;width:62%;margin-bottom:8px}
+  .skel-l2{height:12px;width:42%}
+  .skel-btn{width:104px;height:52px;border-radius:26px;flex-shrink:0}
+  /* branded loader */
+  #splash{background:radial-gradient(120% 100% at 50% 0%,#1B1740 0%,var(--bg) 60%)}
+  html[data-theme="light"] #splash{background:radial-gradient(120% 100% at 50% 0%,#E4DEF7 0%,var(--bg) 60%)}
+  #splash img{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 18px 44px rgba(219,39,119,.35);animation:logoIn 800ms cubic-bezier(.34,1.56,.64,1) both,logoGlow 1.8s ease-in-out 800ms infinite}
+  @keyframes logoGlow{0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 18px 44px rgba(219,39,119,.30)}50%{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 18px 54px rgba(219,39,119,.55)}}
+  #splash .sname{background:linear-gradient(92deg,#FFD36A,#FF6B4A 50%,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .loader-bar{width:188px;height:6px;border-radius:99px;background:var(--divider);overflow:hidden;margin-top:26px}
+  .loader-fill{height:100%;width:38%;border-radius:99px;background:linear-gradient(90deg,#FFD36A,#FF6B4A,#A78BFA);animation:loadSlide 1.15s ease-in-out infinite alternate}
+  @keyframes loadSlide{from{margin-left:0}to{margin-left:62%}}
+  .loader-status{font-size:13px;color:var(--muted);margin-top:12px;min-height:18px}
+  /* settings sheet */
+  .setgroup{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
+  .setopts{display:flex;flex-wrap:wrap;gap:8px}
+  .setopt{flex:1 1 30%;min-width:88px;height:48px;border-radius:14px;background:var(--searchbg);border:1px solid var(--divider);color:var(--text);font-size:14px;font-weight:600}
+  .setopt.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  /* full-screen search */
+  #searchOverlay{position:fixed;inset:0;z-index:90;background:var(--aurora);overflow-y:auto;padding:14px 12px 140px;animation:soIn .25s ease both}
+  @keyframes soIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  .so-inner{max-width:720px;margin:0 auto}
+  .so-head{display:flex;align-items:center;gap:10px;position:sticky;top:0;padding:6px 0 10px;background:var(--aurora);z-index:2}
+  .so-input{flex:1;height:56px;background:var(--searchbg);border:1px solid var(--divider);border-radius:18px;color:var(--text);padding:0 18px;font-size:16px;font-family:inherit;outline:none}
+  .so-input::placeholder{color:var(--hint)}
+  .so-input:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(167,139,250,.25)}
+  .so-hint{font-size:13px;color:var(--muted);padding:4px 6px 12px}
+  .so-count{font-size:13px;color:var(--muted);padding:0 6px 10px}
+
+  /* social links (owner) */
+  .socialrow{display:flex;align-items:center;gap:8px;padding:8px 4px 2px;overflow-x:auto;scrollbar-width:none}
+  .socialrow::-webkit-scrollbar{display:none}
+  .social-label{font-size:13px;font-weight:600;color:var(--muted);flex-shrink:0;white-space:nowrap}
+  .socialink{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:19px;background:var(--card);border:1px solid var(--divider);color:var(--text);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;flex-shrink:0;transition:transform .18s ease,border-color .18s ease}
+  .socialink:hover:not(:active){transform:translateY(-2px);border-color:rgba(255,255,255,.18)}
+  .socialink svg{flex-shrink:0}
+  .fsocial{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
   .hidden{display:none !important}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -215,6 +308,8 @@
   <img src="app_logo.png" alt="">
   <p class="sname fd">Murshid Store</p>
   <p class="stag">Your apps, one store</p>
+  <div class="loader-bar" aria-hidden="true"><div class="loader-fill"></div></div>
+  <p class="loader-status" id="loaderStatus">Connecting to the store&hellip;</p>
 </div>
 <div class="orb orb-p" id="orbP"></div>
 <div class="orb orb-b" id="orbB"></div>
@@ -231,11 +326,23 @@
   <div class="dltrack"><div class="dlfill" id="dlFill"></div></div>
 </div>
 <div id="dialog"></div>
+<div id="searchOverlay" class="hidden" role="dialog" aria-modal="true" aria-label="Search the store">
+  <div class="so-inner">
+    <div class="so-head">
+      <button class="iconbtn press" id="btnSearchClose" aria-label="Close search" style="color:var(--text);background:var(--searchbg)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6 L18 18 M18 6 L6 18"/></svg></button>
+      <label class="hidden" for="soInput">Search apps</label>
+      <input class="so-input" id="soInput" placeholder="Search apps, games, categories&hellip;" autocomplete="off">
+    </div>
+    <p class="so-hint" id="soHint"></p>
+    <p class="so-count" id="soCount"></p>
+    <div id="soResults"></div>
+  </div>
+</div>
 
 <script>
 "use strict";
 /* All data comes from the store backend API — no database key ships
-   in this file. The backend (murshid-store-backend) talks to Supabase. */
+   in this file. The backend (murshid-store-backend) talks to the database. */
 const API = "https://murshid-store-backend.onrender.com";
 /* Download ad (AdSense-safe). OFF until AdSense approves this site AND a
    real ad-unit slot ID is filled in below. While ADS_ENABLED is false (or
@@ -410,7 +517,7 @@ const NAV = [
 let apps = [];
 let tab = "home";
 let chip = "All";
-let view = "tabs";           // tabs | search | detail | policy
+let view = "tabs";           // tabs | detail | policy | terms | about | contact
 let detailApp = null;
 let detailReviews = [];
 let myRating = 0;
@@ -503,12 +610,19 @@ function compactHtml(app){
 function emptyHtml(){ return '<p class="empty">No apps yet. Upload the first app from the Admin app.</p>'; }
 function listHtml(list){ return list.length ? list.map(cardHtml).join("") : emptyHtml(); }
 
+const IG_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#E1306C" stroke="none"/></svg>';
+const YT_SVG = '<svg width="20" height="20" viewBox="0 0 24 24"><path fill="#FF0000" d="M23 12s0-3.9-.5-5.6c-.3-1-1-1.7-2-2C18.9 4 12 4 12 4s-6.9 0-8.5.4c-1 .3-1.7 1-2 2C1 8.1 1 12 1 12s0 3.9.5 5.6c.3 1 1 1.7 2 2 1.6.4 8.5.4 8.5.4s6.9 0 8.5-.4c1-.3 1.7-1 2-2 .5-1.7.5-5.6.5-5.6z"/><path fill="#fff" d="M10 15.5v-7l6 3.5-6 3.5z"/></svg>';
+function socialLinksHtml(){ return '<a class="socialink press" href="https://www.instagram.com/murshidsk598" target="_blank" rel="noopener">' + IG_SVG + '<span>@murshidsk598</span></a>' + '<a class="socialink press" href="https://www.youtube.com/channel/UCNENpBDC8znf0QaiBvVqj9g" target="_blank" rel="noopener">' + YT_SVG + '<span>AIGALAXY</span></a>'; }
+
 function topHtml(){
   return '<div class="topbar"><img src="app_logo.png" alt=""><h1 class="fd">Murshid Store</h1>'
+    + '<span class="maclights" aria-hidden="true"><i></i><i></i><i></i></span>'
+    + '<button class="iconbtn press" id="btnSettings" aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15 a1.65 1.65 0 0 0 .33 1.82 l.06.06 a2 2 0 1 1 -2.83 2.83 l-.06-.06 a1.65 1.65 0 0 0 -1.82-.33 1.65 1.65 0 0 0 -1 1.51 V21 a2 2 0 1 1 -4 0 v-.09 A1.65 1.65 0 0 0 9 19.4 a1.65 1.65 0 0 0 -1.82.33 l-.06.06 a2 2 0 1 1 -2.83-2.83 l.06-.06 a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0 -1.51-1 H3 a2 2 0 1 1 0-4 h.09 A1.65 1.65 0 0 0 4.6 9 a1.65 1.65 0 0 0 -.33-1.82 l-.06-.06 a2 2 0 1 1 2.83-2.83 l.06.06 a1.65 1.65 0 0 0 1.82.33 H9 a1.65 1.65 0 0 0 1-1.51 V3 a2 2 0 0 1 4 0 v.09 a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33 l.06-.06 a2 2 0 1 1 2.83 2.83 l-.06.06 a1.65 1.65 0 0 0 -.33 1.82 V9 a1.65 1.65 0 0 0 1.51 1 H21 a2 2 0 1 1 0 4 h-.09 a1.65 1.65 0 0 0 -1.51 1z"/></svg></button>'
     + '<button class="iconbtn press" id="btnRefresh" aria-label="Refresh"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12 a9 9 0 1 1 -2.64 -6.36"/><path d="M21 3 v6 h-6"/></svg></button></div>'
-    + '<div class="searchrow"><button class="searchpill press" id="btnSearch" aria-label="Search apps by name">'
+    + '<div class="socialrow"><span class="social-label fd">Follow Murshid</span>' + socialLinksHtml() + '</div>'
+    + '<div class="searchrow"><button class="searchpill press" id="btnSearch" aria-label="Search the store">'
     + '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20 L16.5 16.5"/></svg>'
-    + '<span>Search apps by name…</span></button></div>';
+    + '<span>Search apps, games, categories&hellip;</span></button></div>';
 }
 
 function renderHome(){
@@ -523,7 +637,7 @@ function renderHome(){
     + '<main style="padding:0 4px"><h2 class="sec fd">Trending</h2><div class="rail">' + trending.map(compactHtml).join("") + '</div>'
     + '<h2 class="sec fd">New Apps</h2><div class="rail">' + newest.map(compactHtml).join("") + '</div>'
     + '<h2 class="sec fd">All Apps</h2><div class="chips" role="tablist" aria-label="Categories">' + chips + '</div>'
-    + '<div style="margin-top:8px">' + listHtml(list) + '</div>'
+    + '<div class="applist" style="margin-top:8px">' + listHtml(list) + '</div>'
     + '<p class="note">' + INSTALL_NOTE + '</p>' + footerHtml() + '</main></div>';
   bindCommon();
 }
@@ -531,7 +645,7 @@ function renderCategory(cat, title, subtitle){
   const list = apps.filter(a => a.category === cat || (cat === "Tools" && a.category === "Illegal"));
   $view.innerHTML = '<div class="wrap">' + topHtml()
     + '<main style="padding:8px 4px 0"><h2 class="page fd">' + title + '</h2><p class="sub">' + subtitle + '</p>'
-    + '<div style="margin-top:8px">' + listHtml(list) + '</div>' + footerHtml() + '</main></div>';
+    + '<div class="applist" style="margin-top:8px">' + listHtml(list) + '</div>' + footerHtml() + '</main></div>';
   bindCommon();
 }
 function renderProfile(){
@@ -573,7 +687,7 @@ function renderProfile(){
   document.getElementById("btnPolicy").addEventListener("click", () => { view = "policy"; render(); window.scrollTo(0, 0); });
 }
 function footerHtml(){
-  return '<footer class="footer"><button class="flink press" data-page="policy">Privacy Policy</button><span class="fsep">•</span>'
+  return '<footer class="footer"><div class="fsocial"><span class="social-label fd">Follow Murshid</span>' + socialLinksHtml() + '</div><button class="flink press" data-page="policy">Privacy Policy</button><span class="fsep">•</span>'
     + '<button class="flink press" data-page="terms">Terms</button><span class="fsep">•</span>'
     + '<button class="flink press" data-page="about">About</button><span class="fsep">•</span>'
     + '<button class="flink press" data-page="contact">Contact</button>'
@@ -605,25 +719,6 @@ function renderPolicy(){
     + '<h2 class="page fd">Privacy Policy</h2>' + PRIVACY_HTML + '</main></div>';
   document.getElementById("btnBack").addEventListener("click", () => { view = "tabs"; render(); });
 }
-function renderSearch(){
-  $view.innerHTML = '<div class="wrap" style="padding-top:12px"><div class="searchhead">'
-    + '<button class="iconbtn press" id="btnBack" aria-label="Back" style="color:var(--text)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 L8 12 L15 19"/></svg></button>'
-    + '<label class="hidden" for="searchInput">Search apps by name</label>'
-    + '<input class="searchinput" id="searchInput" placeholder="Search apps by name…" autocomplete="off"></div>'
-    + '<div id="searchResults" style="margin-top:16px"><p class="empty">Type an app name to search the store.</p></div></div>';
-  document.getElementById("btnBack").addEventListener("click", () => { view = "tabs"; render(); });
-  const input = document.getElementById("searchInput");
-  input.focus();
-  input.addEventListener("input", () => {
-    const q = input.value.trim().toLowerCase();
-    const box = document.getElementById("searchResults");
-    if (!q) { box.innerHTML = '<p class="empty">Type an app name to search the store.</p>'; return; }
-    const res = apps.filter(a => a.name.toLowerCase().includes(q) || catName(a.category).toLowerCase().includes(q) || a.package_name.toLowerCase().includes(q));
-    box.innerHTML = res.length ? res.map(cardHtml).join("") : '<p class="empty">No apps match your search.</p>';
-    bindCards(box);
-  });
-}
-
 async function openDetail(id){
   view = "detail";
   detailApp = null;
@@ -891,9 +986,11 @@ function bindCards(root){
 function bindCommon(){
   bindCards($view);
   const s = document.getElementById("btnSearch");
-  if (s) s.addEventListener("click", () => { view = "search"; render(); window.scrollTo(0, 0); });
+  if (s) s.addEventListener("click", openSearchOverlay);
+  const st = document.getElementById("btnSettings");
+  if (st) st.addEventListener("click", showSettings);
   const r = document.getElementById("btnRefresh");
-  if (r) r.addEventListener("click", async () => { try { await loadApps(); render(); } catch(e) { toast(e.message); } });
+  if (r) r.addEventListener("click", async () => { $view.innerHTML = '<div class="wrap">' + skeletonHtml() + '</div>'; try { await loadApps(); render(); } catch(e) { toast(e.message); } });
   $view.querySelectorAll("[data-chip]").forEach(el => el.addEventListener("click", () => { chip = el.getAttribute("data-chip"); render(); }));
   $view.querySelectorAll("[data-page]").forEach(el => el.addEventListener("click", () => { view = el.getAttribute("data-page"); render(); window.scrollTo(0, 0); }));
 }
@@ -917,7 +1014,6 @@ function render(){
   $nav.style.display = inSub ? "none" : "";
   document.getElementById("orbP").style.display = inSub ? "none" : "";
   document.getElementById("orbB").style.display = inSub ? "none" : "";
-  if (view === "search") return renderSearch();
   if (view === "detail") return renderDetail();
   if (view === "policy") return renderPolicy();
   if (view === "terms") return renderTerms();
@@ -930,20 +1026,110 @@ function render(){
   else renderProfile();
 }
 
+
+/* ===== Senori premium redesign: settings, full-screen search, loader ===== */
+const SET_KEY = "ms-settings";
+function getSettings(){
+  try {
+    const v = JSON.parse(localStorage.getItem(SET_KEY) || "{}");
+    return { theme: (v.theme === "light" ? "light" : "dark"),
+             layout: (["auto","pc","mobile","mac"].indexOf(v.layout) >= 0 ? v.layout : "auto") };
+  } catch(e){ return { theme: "dark", layout: "auto" }; }
+}
+function applySettings(s, save){
+  document.documentElement.setAttribute("data-theme", s.theme);
+  document.documentElement.setAttribute("data-layout", s.layout);
+  if (save) { try { localStorage.setItem(SET_KEY, JSON.stringify(s)); } catch(e){} }
+}
+function showSettings(){
+  const s = getSettings();
+  const opt = (group, val, label) => '<button class="setopt fd press' + (s[group] === val ? " on" : "") + '" data-set="' + group + '" data-val="' + val + '">' + label + '</button>';
+  $dialog.innerHTML = '<div class="scrim" role="dialog" aria-modal="true" aria-label="Settings"><div class="dialog">'
+    + '<h3 class="fd">Settings</h3>'
+    + '<p class="setgroup">Theme</p><div class="setopts">' + opt("theme","dark","Dark") + opt("theme","light","Light") + '</div>'
+    + '<p class="setgroup">Layout</p><div class="setopts">' + opt("layout","auto","Auto") + opt("layout","pc","PC") + opt("layout","mobile","Mobile") + opt("layout","mac","Mac") + '</div>'
+    + '<p class="sub" style="margin-top:14px">PC mode uses a wide desktop layout, Mobile mode a narrow phone layout, and Mac mode a frosted macOS-style look. Your choice is saved on this device.</p>'
+    + '<button class="widebtn fd press" id="btnCloseSettings" style="margin-top:12px;height:48px">Done</button></div></div>';
+  document.getElementById("btnCloseSettings").addEventListener("click", () => { $dialog.innerHTML = ""; });
+  $dialog.querySelectorAll("[data-set]").forEach(b => b.addEventListener("click", () => {
+    const ns = getSettings();
+    ns[b.getAttribute("data-set")] = b.getAttribute("data-val");
+    applySettings(ns, true);
+    showSettings();
+  }));
+  $dialog.querySelector(".scrim").addEventListener("click", e => { if (e.target.classList.contains("scrim")) $dialog.innerHTML = ""; });
+}
+
+let searchOpen = false;
+function openSearchOverlay(){
+  const ov = document.getElementById("searchOverlay");
+  ov.classList.remove("hidden");
+  searchOpen = true;
+  document.body.style.overflow = "hidden";
+  const input = document.getElementById("soInput");
+  const box = document.getElementById("soResults");
+  const hint = document.getElementById("soHint");
+  const count = document.getElementById("soCount");
+  input.value = "";
+  box.innerHTML = "";
+  count.textContent = "";
+  hint.textContent = apps.length ? "Search " + apps.length + " apps \u2014 try a name, category or package." : "Type to search the store.";
+  setTimeout(() => input.focus(), 60);
+}
+function closeSearchOverlay(){
+  document.getElementById("searchOverlay").classList.add("hidden");
+  searchOpen = false;
+  document.body.style.overflow = "";
+}
+function runOverlaySearch(q){
+  const box = document.getElementById("soResults");
+  const hint = document.getElementById("soHint");
+  const count = document.getElementById("soCount");
+  const query = q.trim().toLowerCase();
+  if (!query) { box.innerHTML = ""; count.textContent = ""; hint.textContent = apps.length ? "Search " + apps.length + " apps \u2014 try a name, category or package." : "Type to search the store."; return; }
+  const res = apps.filter(a => a.name.toLowerCase().includes(query) || catName(a.category).toLowerCase().includes(query) || a.package_name.toLowerCase().includes(query));
+  hint.textContent = "";
+  count.textContent = res.length ? res.length + " result" + (res.length === 1 ? "" : "s") + " for \u201c" + q.trim() + "\u201d" : "";
+  box.innerHTML = res.length ? res.map(cardHtml).join("") : '<p class="empty">No apps match your search.</p>';
+  bindCards(box);
+  box.querySelectorAll("[data-open]").forEach(el => el.addEventListener("click", closeSearchOverlay));
+}
+
+function hideSplash(){
+  const sp = document.getElementById("splash");
+  if (!sp) return;
+  sp.classList.add("gone");
+  setTimeout(() => { const s2 = document.getElementById("splash"); if (s2) s2.remove(); }, 500);
+}
+function setLoaderStatus(t){ const el = document.getElementById("loaderStatus"); if (el) el.textContent = t; }
+function skeletonHtml(){
+  let rows = "";
+  for (let i = 0; i < 6; i++) rows += '<div class="skel-card"><div class="skel skel-ic"></div><div style="flex:1;min-width:0"><div class="skel skel-l1"></div><div class="skel skel-l2"></div></div><div class="skel skel-btn"></div></div>';
+  return '<h2 class="sec fd">Loading apps&hellip;</h2><div style="margin-top:10px">' + rows + '</div>';
+}
+
 (async function init(){
   document.getElementById("dlCancel").addEventListener("click", dlCancel);
-  setTimeout(() => document.getElementById("splash").classList.add("gone"), 1500);
-  setTimeout(() => document.getElementById("splash").remove(), 2100);
-  $view.innerHTML = '<div class="wrap"><p class="loading">Loading…</p></div>';
+  document.getElementById("btnSearchClose").addEventListener("click", closeSearchOverlay);
+  document.getElementById("soInput").addEventListener("input", e => runOverlaySearch(e.target.value));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && searchOpen) closeSearchOverlay(); });
+  applySettings(getSettings(), false);
+  setLoaderStatus("Connecting to the store…");
+  $view.innerHTML = '<div class="wrap">' + skeletonHtml() + '</div>';
   renderNav();
+  const started = Date.now();
   try {
+    setLoaderStatus("Loading apps…");
     await loadApps();
   } catch(e) {
+    hideSplash();
     $view.innerHTML = '<div class="wrap"><div style="padding:56px 0;text-align:center"><p class="sub">' + esc(e.message || "The store could not be loaded.") + '</p>'
       + '<button class="dlbtn fd press" style="margin-top:16px" onclick="location.reload()">Retry</button></div></div>';
     return;
   }
-  render();
+  const elapsed = Date.now() - started;
+  setLoaderStatus("Almost ready…");
+  setTimeout(() => { hideSplash(); render(); }, Math.max(0, 900 - elapsed));
 })();
 </script>
 <!-- Cookie consent banner + Terms & Conditions (Senori) -->
@@ -980,10 +1166,10 @@ function render(){
     gtag('js',new Date());
     gtag('config','G-VB14KG33C1');
   }
-  /* Visit logging (Senori admin): one row per session into Supabase
-     store_visits, only after cookie consent is accepted. If the table
-     does not exist yet the insert fails silently and the site is
-     unaffected. Create the table with the SQL shown in admin.html. */
+  /* Visit logging (Senori admin): one row per session into the backend
+     visit log (store_visits), only after cookie consent is accepted.
+     If the table does not exist yet the insert fails silently and the
+     site is unaffected. Create the table with the SQL shown in admin.html. */
   function logVisit(){
     try{
       if(sessionStorage.getItem('senori_visit_logged'))return;

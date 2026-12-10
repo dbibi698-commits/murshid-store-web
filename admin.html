@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <!--
   Murshid Store Admin panel (Senori) — https://senori.web.app/admin.html
-  Lists visitors, downloads and reviews from the same Supabase database
-  as the store (xiwlocrclppinyzlboip). Nothing here changes the store.
+  Lists visitors, downloads and reviews from the store backend API.
+  Nothing here changes the store.
 
   !!! SETUP — create the store_visits table first !!!
   The Visitors list reads table "store_visits", which does not exist yet.
-  Run this SQL once in Supabase Dashboard > SQL Editor for project
-  xiwlocrclppinyzlboip (then visit logging in index.html starts working):
+  Run this SQL once in the database dashboard's SQL Editor for the
+  store project (xiwlocrclppinyzlboip) — then visit logging in index.html starts working:
     create table public.store_visits (
       id bigint generated always as identity primary key,
       page text,
@@ -134,7 +134,7 @@ let fbUser = null;
 function fbReady(){ return (typeof firebase !== "undefined") && firebase.apps && firebase.apps.length; }
 
 /* All data comes from the store backend API — no database key ships
-   in this file. The backend (murshid-store-backend) talks to Supabase. */
+   in this file. The backend (murshid-store-backend) talks to the database. */
 const API = "https://murshid-store-backend.onrender.com";
 
 async function sb(path){
@@ -167,7 +167,7 @@ function renderVisits(el, countEl, rows){
     countEl.textContent = "0 visits";
     el.innerHTML = '<div class="empty">No visit data yet.</div>'
       + '<details><summary>Create the store_visits table (one-time setup)</summary><pre>' + esc(VISITS_SQL) + '</pre></details>'
-      + '<p class="note" style="margin-top:10px">Run the SQL above once in Supabase Dashboard &gt; SQL Editor. After that, visits are logged automatically when a visitor accepts cookies.</p>';
+      + '<p class="note" style="margin-top:10px">Run the SQL above once in the database dashboard SQL Editor. After that, visits are logged automatically when a visitor accepts cookies.</p>';
     return;
   }
   countEl.textContent = rows.length + (rows.length >= 200 ? "+" : "") + " visits (newest first)";
