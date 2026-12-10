@@ -355,17 +355,17 @@ const API = "https://murshid-store-backend.onrender.com";
 const ADS_ENABLED = false;
 const AD_SLOT_DOWNLOAD = "";
 
-/* Firebase Auth — same project as the Murshid Store APK (murshid-store),
-   so an account registered in the APK signs in here with the same
-   email + password, or with Google (account chooser). Downloads need
-   no login; only writing a review needs sign-in. */
+/* Firebase Auth — senori project (owns senori.web.app).
+   An account registered here signs in with the same email + password,
+   or with Google (account chooser). Downloads need no login; only
+   writing a review needs sign-in. */
 const FB_CONFIG = {
-  apiKey: "<redacted>",
-  authDomain: "murshid-store.firebaseapp.com",
-  projectId: "murshid-store",
-  storageBucket: "murshid-store.firebasestorage.app",
-  messagingSenderId: "1012896791457",
-  appId: "1:1012896791457:web:de14c85a763ff76eb069e0"
+  apiKey: "AIzaSyCrcMRAZc0cC3nEjzKGIRUz9RqwOecp88M",
+  authDomain: "senori.firebaseapp.com",
+  projectId: "senori",
+  storageBucket: "senori.firebasestorage.app",
+  messagingSenderId: "805535526483",
+  appId: "1:805535526483:web:a25a8fb35bb2a43679e0a6"
 };
 let fbUser = null;
 let authMode = "in";
