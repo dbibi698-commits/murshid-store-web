@@ -946,5 +946,49 @@ function render(){
   render();
 })();
 </script>
+<!-- Cookie consent banner + Terms & Conditions (Senori) -->
+<style>
+  #senoriCookieBanner{position:fixed;left:12px;right:12px;bottom:12px;max-width:696px;margin:0 auto;z-index:80;background:var(--card);border:1px solid var(--divider);border-radius:16px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.5);display:none}
+  #senoriCookieBanner h2{font-family:'Space Grotesk',system-ui,sans-serif;font-size:17px;margin-bottom:8px}
+  #senoriCookieBanner p{font-size:13px;line-height:1.55;color:var(--hint);margin-bottom:8px}
+  #senoriCookieBanner .senori-cookie-btns{display:flex;gap:10px;margin-top:12px}
+  #senoriCookieBanner .senori-accept{flex:1;background:var(--accent);color:#fff;font-weight:600;border-radius:10px;padding:10px 14px}
+  #senoriCookieBanner .senori-decline{flex:1;background:transparent;color:var(--muted);border:1px solid var(--divider);border-radius:10px;padding:10px 14px}
+</style>
+<div id="senoriCookieBanner" role="dialog" aria-label="Terms and Conditions and cookie consent">
+  <h2 class="fd">Terms &amp; Conditions</h2>
+  <p>Senori (Murshid Store) offers free APK downloads. All apps are provided as-is by their developers. Download at your own risk. The store is not responsible for third-party apps. By using this site you agree to these terms.</p>
+  <p>We use cookies to count visits and track downloads so we can improve the store.</p>
+  <div class="senori-cookie-btns">
+    <button id="senoriAccept" class="senori-accept press" type="button">Accept</button>
+    <button id="senoriDecline" class="senori-decline press" type="button">Decline</button>
+  </div>
+</div>
+<script>
+(function(){
+  function getConsent(){var m=document.cookie.match(/(?:^|; )senori_consent=([^;]*)/);return m?decodeURIComponent(m[1]):null;}
+  function setConsent(v){var d=new Date();d.setFullYear(d.getFullYear()+1);document.cookie='senori_consent='+v+'; expires='+d.toUTCString()+'; path=/; SameSite=Lax';}
+  function loadGA(){
+    if(window.__senoriGA)return;window.__senoriGA=true;
+    var s=document.createElement('script');
+    s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id=G-VB14KG33C1';
+    document.head.appendChild(s);
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag=gtag;
+    gtag('js',new Date());
+    gtag('config','G-VB14KG33C1');
+  }
+  var banner=document.getElementById('senoriCookieBanner');
+  var consent=getConsent();
+  if(consent==='accepted'){loadGA();}
+  if(!consent&&banner){banner.style.display='block';}
+  var acc=document.getElementById('senoriAccept');
+  var dec=document.getElementById('senoriDecline');
+  if(acc){acc.addEventListener('click',function(){setConsent('accepted');if(banner){banner.style.display='none';}loadGA();});}
+  if(dec){dec.addEventListener('click',function(){setConsent('declined');if(banner){banner.style.display='none';}});}
+})();
+</script>
 </body>
 </html>
