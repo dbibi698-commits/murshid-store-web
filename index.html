@@ -24,6 +24,18 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Senori","url":"https://senori.web.app/","alternateName":["Murshid Store","MurshidStore","Murshid Store Web"],"description":"Senori — free APK store. Download Android apps and games as APK files. No login needed to download."}
 </script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is Senori free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. Browsing, downloading apps, and watching videos on Senori are completely free. There is no payment, no subscription, and no premium account."}},
+{"@type":"Question","name":"Do I need an account to download apps?","acceptedAnswer":{"@type":"Answer","text":"No. You can download any app without signing in. An account is only needed if you want to write a review."}},
+{"@type":"Question","name":"What is an APK file?","acceptedAnswer":{"@type":"Answer","text":"An APK file is the installation package for an Android app. When you open it, Android's own installer installs the app, just like the Play Store does in the background."}},
+{"@type":"Question","name":"How do I install an APK on my Android phone?","acceptedAnswer":{"@type":"Answer","text":"Download the APK, open the file, allow installs from that source when Android asks, then tap Install. The guide 'How to install an APK on Android' on senori.web.app explains every step."}},
+{"@type":"Question","name":"Is it safe to download APKs from Senori?","acceptedAnswer":{"@type":"Answer","text":"Every app is reviewed by the store admin before it is published, and Google Play Protect scans each file when you install it. Always check the permissions an app asks for, and never turn Play Protect off."}},
+{"@type":"Question","name":"Why does Android ask me to allow Install unknown apps?","acceptedAnswer":{"@type":"Answer","text":"Android blocks installs from outside the Play Store by default. Allowing installs from your browser or file manager is normal and safe for a store you trust, and you can switch it off again afterwards."}},
+{"@type":"Question","name":"How do I update an app I downloaded here?","acceptedAnswer":{"@type":"Answer","text":"When a newer version appears on Senori, download it and install it over the old version. Your app data and settings are normally kept."}},
+{"@type":"Question","name":"I downloaded an app but it will not install. What should I do?","acceptedAnswer":{"@type":"Answer","text":"First check that you have enough free space, then check that the Install unknown apps switch is on for your browser. If the file downloaded only partly, delete it and download it again on a stable connection."}}
+]}
+</script>
 <link rel="icon" href="app_logo.png">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#12101E">
@@ -209,6 +221,100 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
   .dlfill.indet{width:40%!important;animation:dlslide 1.1s ease-in-out infinite alternate}
   @keyframes dlslide{from{margin-left:0}to{margin-left:60%}}
   .dlcancel{flex:0 0 auto;font-size:13px;font-weight:700;color:#fff;background:#ef4444;border-radius:99px;padding:7px 12px}
+
+  /* ===== Senori content + Videos (AdSense content fix) ===== */
+  .content-sec{margin-top:26px;padding:18px 4px 4px;border-top:1px solid var(--divider)}
+  .csec{font-size:18px;font-weight:700;margin-top:18px}
+  .cpara{font-size:14px;line-height:1.65;color:var(--hint);margin-top:8px}
+  .cpara b{color:var(--text)}
+  .clist{font-size:14px;line-height:1.65;color:var(--hint);margin:8px 0 0 18px}
+  .clist li{margin-top:4px}
+  .faq{margin-top:8px}
+  .faq-q{font-size:15px;font-weight:700;margin-top:14px}
+  .faq-a{font-size:14px;line-height:1.6;color:var(--hint);margin-top:4px}
+  .guidecards{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+  .guidecard{background:var(--card);border:1px solid var(--divider);border-radius:14px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px;color:var(--text);width:100%}
+  .guidecard span.fd{font-size:15px;font-weight:700}
+  .guidecard .gsub{font-size:13px;color:var(--muted);line-height:1.5}
+  .fguides{margin-top:10px;font-size:13px;color:var(--muted)}
+  .fguide-label{font-weight:700;color:var(--hint)}
+  /* Videos (YouTube clone) */
+  .vloader{display:flex;flex-direction:column;align-items:center;padding:44px 0;gap:14px}
+  .vloader .vorb{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8543FF,#FF6B4A);animation:vpulse 1.1s ease-in-out infinite alternate;box-shadow:0 0 32px rgba(255,107,74,.55)}
+  @keyframes vpulse{from{transform:scale(.86);opacity:.75}to{transform:scale(1.08);opacity:1}}
+  .vloader .vbar{width:180px;height:8px;border-radius:99px;background:var(--card);overflow:hidden}
+  .vloader .vbar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#6D28D9,#DB2777,#FF6B4A);animation:vslide 1.1s ease-in-out infinite}
+  @keyframes vslide{from{transform:translateX(-100%)}to{transform:translateX(450%)}}
+  .vloader p{font-size:13px;color:var(--muted)}
+  .vchiprow{display:flex;overflow-x:auto;padding:8px 0 4px;scrollbar-width:none}
+  .vchiprow::-webkit-scrollbar{display:none}
+  .vchip{flex-shrink:0;height:36px;border-radius:18px;padding:0 14px;margin-right:8px;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid var(--divider);background:var(--card);color:var(--text)}
+  .vchip.on{background:var(--text);color:var(--aurora);border-color:var(--text)}
+  .vsearch{width:100%;height:46px;border-radius:23px;border:1px solid var(--divider);background:var(--searchbg);color:var(--text);padding:0 16px;font-size:14px;margin-top:10px;outline:none}
+  .vidgrid{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+  .vidcard{background:var(--card);border:1px solid var(--divider);border-radius:16px;overflow:hidden;text-align:left;width:100%;color:var(--text);padding:0}
+  .vidthumb{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+  .vidthumb video,.vidthumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .vidthumb .vtile{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff;background:linear-gradient(135deg,#6D28D9,#DB2777,#FF6B4A)}
+  .vbadge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:3px 7px}
+  .vbadge.live{background:#E11D48}
+  .vbadge.rec{background:#0F766E}
+  .vdur{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.75);color:#fff;font-size:11px;border-radius:6px;padding:2px 6px}
+  .vidmeta{padding:12px}
+  .vidmeta .vt{font-size:15px;font-weight:700;line-height:1.35}
+  .vidmeta .vm{font-size:12px;color:var(--muted);margin-top:4px}
+  .vidmeta .vchan{display:flex;align-items:center;gap:8px;margin-top:8px}
+  .vavatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#6D28D9,#DB2777);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+  .vrowbtns{display:flex;gap:8px;margin-top:10px}
+  .vmini{flex:1;height:38px;border-radius:19px;border:1px solid var(--divider);background:var(--searchbg);color:var(--text);font-size:13px;font-weight:600}
+  .vmini.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .vempty{padding:32px 8px;text-align:center}
+  .vempty h3{font-size:17px;font-weight:700}
+  .vempty p{font-size:13px;color:var(--muted);line-height:1.6;margin-top:8px}
+  .vchanhead{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--divider);border-radius:16px;padding:14px;margin-top:12px}
+  .vchanhead .vavatar{width:48px;height:48px;font-size:20px}
+  .vchanhead .vn{font-size:16px;font-weight:700}
+  .vchanhead .vs{font-size:12px;color:var(--muted);margin-top:2px}
+  .subbtn{margin-left:auto;background:#E11D48;color:#fff;border-radius:20px;padding:0 16px;height:38px;font-weight:700;font-size:14px;flex-shrink:0}
+  .subbtn.subbed{background:var(--searchbg);color:var(--text);border:1px solid var(--divider)}
+  /* Watch page + player */
+  .playerbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;margin-top:10px}
+  .playerbox video{width:100%;height:100%;display:block;background:#000}
+  .playerbox video::-webkit-media-controls-download-button{display:none}
+  .playerbox .vplayload{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#000}
+  .playerbox .vplayload .vorb{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8543FF,#FF6B4A);animation:vpulse 1.1s ease-in-out infinite alternate}
+  .vcontrols{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--divider);border-radius:12px;padding:8px 10px;margin-top:8px;flex-wrap:wrap}
+  .vctl{width:38px;height:38px;border-radius:50%;background:var(--searchbg);color:var(--text);font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .vseek{flex:1;min-width:90px;accent-color:#FF6B4A}
+  .vtime{font-size:12px;color:var(--muted);white-space:nowrap}
+  .vsel{height:34px;border-radius:17px;border:1px solid var(--divider);background:var(--searchbg);color:var(--text);font-size:12px;padding:0 8px}
+  .vactionrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .vact{flex:1;min-width:70px;height:42px;border-radius:21px;border:1px solid var(--divider);background:var(--card);color:var(--text);font-size:13px;font-weight:600;white-space:nowrap}
+  .vact.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .vdesc{background:var(--card);border:1px solid var(--divider);border-radius:14px;padding:12px;margin-top:12px;font-size:13px;line-height:1.6;color:var(--hint);white-space:pre-wrap}
+  .vcomment{background:var(--card);border:1px solid var(--divider);border-radius:12px;padding:10px 12px;margin-top:8px}
+  .vcomment .cn{font-size:13px;font-weight:700}
+  .vcomment .ct{font-size:13px;color:var(--hint);margin-top:2px;line-height:1.5}
+  .vcomment .cd{font-size:11px;color:var(--muted);margin-top:4px}
+  /* Upload + live */
+  .uploadbox{background:var(--card);border:1px solid var(--divider);border-radius:16px;padding:14px;margin-top:12px}
+  .upfield{width:100%;border:1px solid var(--divider);border-radius:12px;background:var(--searchbg);color:var(--text);padding:11px 12px;font-size:14px;margin-top:8px;outline:none;font-family:inherit}
+  textarea.upfield{resize:vertical;min-height:64px}
+  .uplabel{font-size:13px;font-weight:700;margin-top:12px;display:block}
+  .upstatus{font-size:13px;line-height:1.6;color:var(--hint);margin-top:10px;white-space:pre-wrap}
+  .upstatus.err{color:#F87171}
+  .livebadge{display:inline-flex;align-items:center;gap:6px;background:#E11D48;color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:4px 9px}
+  .livebadge .dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:vpulse 1s ease-in-out infinite alternate}
+  .cambox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;margin-top:10px}
+  .cambox video{width:100%;height:100%;object-fit:cover}
+  .setsec{margin-top:16px}
+  .setsec h4{font-size:15px;font-weight:700}
+  .offrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--divider);border-radius:12px;padding:10px 12px;margin-top:8px}
+  .offrow .ot{flex:1;min-width:0}
+  .offrow .on2{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .offrow .os{font-size:11px;color:var(--muted);margin-top:2px}
+  .offbtn{height:34px;border-radius:17px;padding:0 12px;border:1px solid var(--divider);background:var(--searchbg);color:var(--text);font-size:12px;font-weight:600;flex-shrink:0;white-space:nowrap}
+
   /* footer: policy / about / contact */
   .footer{margin-top:28px;padding:18px 4px 8px;border-top:1px solid var(--divider);text-align:center}
   .flink{font-size:14px;font-weight:600;color:var(--violet);padding:6px 4px}
@@ -321,7 +427,7 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
 </div>
 <div class="orb orb-p" id="orbP"></div>
 <div class="orb orb-b" id="orbB"></div>
-<main id="view"></main>
+<main id="view"><noscript><div style="padding:16px 4px"><h1>Senori — Free APK Store</h1><p>Senori (Murshid Store) is a free Android app store. Browse and download Android apps and games as APK files — no login is needed to download. Every app has its own page with its name, version, file size, category, and reviews. New apps are added every day.</p><h2>How to download and install an APK</h2><p>Find the app you want and tap Download. When the download finishes, open the APK file from your Downloads folder. The first time, Android asks you to allow installs from this source — switch it on for your browser, then go back. Tap Install. Google Play Protect scans the file while it installs. Then tap Open to run the app. No account and no payment are needed.</p><h2>Stay safe</h2><p>Keep Google Play Protect switched on. Check the permissions an app asks for before installing it. Only download from places you trust, and never install an APK sent by a stranger. If an app looks fake or broken, use the Report button on its page or email dbibi698@gmail.com.</p><h2>Guides</h2><p>How to install an APK on Android: https://senori.web.app/guides/how-to-install-apk — Is an APK safe? https://senori.web.app/guides/is-apk-safe — How to update apps: https://senori.web.app/guides/how-to-update-apps</p><h2>Videos</h2><p>Watch videos from the AIGALAXY channel on the YouTube page: https://senori.web.app/videos — watch, like, comment, share, and save videos for offline viewing inside the site.</p><h2>Frequently asked questions</h2><p><b>Is Senori free?</b> Yes — browsing, downloading apps, and watching videos are completely free.</p><p><b>Do I need an account to download?</b> No. An account is only needed to write a review.</p><p><b>What is an APK file?</b> The installation package for an Android app. Opening it installs the app with Android's own installer.</p><p><b>Is it safe to download APKs from Senori?</b> Every app is reviewed by the store admin, and Play Protect scans each file when you install it. Always check permissions yourself.</p><p><b>How do I update an app?</b> When a newer version appears on Senori, download it and install it over the old version — your data is normally kept.</p><p>About: https://senori.web.app/about — Privacy Policy: https://senori.web.app/privacy-policy — Terms: https://senori.web.app/terms — Contact: dbibi698@gmail.com</p></div></noscript></main>
 <nav class="glassnav" id="glassnav" aria-label="Store sections">
   <div class="shine"></div>
   <div class="indicator" id="indicator"></div>
@@ -500,34 +606,84 @@ function catName(c){ return c === "Illegal" ? "Tools" : (c || "Other"); } // map
 const CAT_COLORS = {All:"#FF6B4A",Games:"#22C55E",Social:"#3B82F6",Tools:"#F59E0B",Video:"#A855F7",Music:"#EC4899",Education:"#14B8A6",Business:"#6366F1",Health:"#84CC16",Shopping:"#F97316",Other:"#64748B"};
 const REPORT_REASONS = ["Broken APK — APK is broken / won't install","Wrong app","Harmful — harmful / suspicious","Other — another problem"];
 const INSTALL_NOTE = "When the download finishes, open the APK file to install it. No login needed.";
-const PRIVACY_HTML = '<h3 class="dsec fd">What this store is</h3><p class="dbody">Senori (Murshid Store) is a free Android app store. You can browse and download apps and games as APK files. No login is needed to download.</p>'
-  + '<h3 class="dsec fd">Accounts</h3><p class="dbody">If you sign in or register, your name and email address are stored with Firebase Authentication (Google) so the same account works in the Murshid Store app and on this website. Your profile photo comes from your Google account when you sign in with Google. We never see or store your password.</p>'
-  + '<h3 class="dsec fd">Download history</h3><p class="dbody">Your download history is saved only on your own device, in your browser. It is never uploaded anywhere.</p>'
-  + '<h3 class="dsec fd">Download counts</h3><p class="dbody">When you download an app, we record only the app name and package name so the store can show download counts. No email or personal information is sent with it.</p>'
-  + '<h3 class="dsec fd">Reviews</h3><p class="dbody">Only signed-in users can write reviews, and your name is shown next to your review.</p>'
-  + '<h3 class="dsec fd">Advertising</h3><p class="dbody">This site may show ads from Google AdSense. Google and its partners may use cookies to show ads based on your visits to this and other sites. You can opt out of personalised ads in your Google Ad Settings. We never ask you to click ads.</p>'
-  + '<h3 class="dsec fd">Contact</h3><p class="dbody">Questions or requests about your data: dbibi698@gmail.com.</p>'
-  + '<p class="dbody" style="color:var(--muted)">Last updated: 27 November 2026.</p>';
-const TERMS_HTML = '<h3 class="dsec fd">Use of the store</h3><p class="dbody">Senori (Murshid Store) is a free store for Android apps and games. You may browse and download apps for your own use.</p>'
-  + '<h3 class="dsec fd">Downloads</h3><p class="dbody">Downloads are free. A downloaded APK installs through Android&apos;s own system installer. Google Play Protect scans it normally — do not turn Play Protect off, and nobody from this store will ever ask you to turn it off.</p>'
-  + '<h3 class="dsec fd">Content</h3><p class="dbody">Apps are uploaded by the store admin. Every app&apos;s own Privacy Policy is shown on its details page — read it before downloading. Do not download apps that look suspicious. The admin may remove any app at any time.</p>'
-  + '<h3 class="dsec fd">Reviews</h3><p class="dbody">Reviews must be honest and about the app. Only signed-in users can write reviews, and your name is shown next to yours.</p>'
-  + '<h3 class="dsec fd">No warranty</h3><p class="dbody">Apps are provided as-is. The store is not responsible for any problem caused by an app you download.</p>'
-  + '<h3 class="dsec fd">Changes</h3><p class="dbody">These terms and this policy may change. The latest version is always shown here.</p>'
-  + '<h3 class="dsec fd">Contact</h3><p class="dbody">dbibi698@gmail.com.</p>'
-  + '<p class="dbody" style="color:var(--muted)">Last updated: 27 November 2026.</p>';
+const PRIVACY_HTML = `<h3 class="dsec fd">What this store is</h3><p class="dbody">Senori (Murshid Store) is a free Android app store. You can browse and download apps and games as APK files, and watch videos on the YouTube page. No login is needed to download an app or to watch a video.</p>
+<h3 class="dsec fd">Accounts</h3><p class="dbody">If you sign in or register, your name and email address are stored with Firebase Authentication (Google) so the same account works in the Murshid Store app and on this website. Your profile photo comes from your Google account when you sign in with Google. We never see or store your password. Only the store owner can upload videos or go live, and only after signing in with the owner account.</p>
+<h3 class="dsec fd">Download history</h3><p class="dbody">Your download history is saved only on your own device, in your browser. It is never uploaded anywhere.</p>
+<h3 class="dsec fd">Download counts</h3><p class="dbody">When you download an app, we record only the app name and package name so the store can show download counts. No email or personal information is sent with it.</p>
+<h3 class="dsec fd">Reviews and comments</h3><p class="dbody">Only signed-in users can write app reviews, and your name is shown next to your review. Video comments and likes are saved only on your own device, in your browser, and are never uploaded anywhere.</p>
+<h3 class="dsec fd">Videos, camera and offline videos</h3><p class="dbody">The camera and microphone are used only when you choose to record a video or go live, and only on your own device. A video you upload is stored on GitHub so other visitors can watch it, together with the title and description you write. Videos you save for offline viewing are stored inside your own browser on your own device, using the browser cache. They are not downloadable files and cannot be shared or exported from the site. You can delete them at any time in Settings under Offline videos.</p>
+<h3 class="dsec fd">Live streaming</h3><p class="dbody">When the store owner goes live, the live video is delivered through the 100ms live streaming service. To watch a live stream you do not need an account. The live service may process your connection data (such as your IP address) to deliver the stream, as described in the 100ms privacy policy. Live streams are not recorded by this site unless the owner chooses to publish the recording as a normal video afterwards.</p>
+<h3 class="dsec fd">Advertising</h3><p class="dbody">This site may show ads from Google AdSense. Google and its partners may use cookies to show ads based on your visits to this and other sites. You can opt out of personalised ads in your Google Ad Settings. We never ask you to click ads.</p>
+<h3 class="dsec fd">Cookies</h3><p class="dbody">We use cookies to remember your cookie choice, your theme and layout settings, and (only after you accept) to count visits with Google Analytics. You can change your choice by clearing this site's cookies in your browser and reloading the page.</p>
+<h3 class="dsec fd">Children's privacy</h3><p class="dbody">This store is intended for users aged 13 and over. If you are under 13, please use the store with a parent or guardian. We do not knowingly collect personal information from children under 13.</p>
+<h3 class="dsec fd">Changes</h3><p class="dbody">This policy may change. The latest version is always shown here, with the date it was last updated.</p>
+<h3 class="dsec fd">Contact</h3><p class="dbody">Questions or requests about your data: dbibi698@gmail.com. To report a single app, use the Report button on that app's page.</p>
+<p class="dbody" style="color:var(--muted)">Last updated: 10 December 2026.</p>`;
+const TERMS_HTML = `<h3 class="dsec fd">Use of the store</h3><p class="dbody">Senori (Murshid Store) is a free store for Android apps and games, with a video page called YouTube. You may browse, download apps for your own use, and watch videos. Use of the store is free. Nothing on this site is for sale, and there is no ordering or booking system here.</p>
+<h3 class="dsec fd">Downloads</h3><p class="dbody">Downloads are free. A downloaded APK installs through Android's own system installer. Google Play Protect scans it normally — do not turn Play Protect off, and nobody from this store will ever ask you to turn it off. Always check the permissions an app asks for before you install it, and read the install guide on this site if you are unsure.</p>
+<h3 class="dsec fd">Content and takedown</h3><p class="dbody">Apps are uploaded by the store admin, and videos are uploaded only by the store owner. Every app's own Privacy Policy is shown on its details page — read it before downloading. Do not download apps that look suspicious. If you own the rights to an app or a video listed here and want it removed, email dbibi698@gmail.com with the app or video name and proof that you own it, and we will remove it. The admin may remove any app or video at any time, for any reason, without notice.</p>
+<h3 class="dsec fd">Reviews and comments</h3><p class="dbody">Reviews must be honest and about the app. Only signed-in users can write reviews, and your name is shown next to yours. Video comments must be respectful. Do not post spam, abuse, personal information, or links to harmful downloads. The admin may remove any review or comment that breaks these rules.</p>
+<h3 class="dsec fd">Videos</h3><p class="dbody">Videos on the YouTube page are watched in your browser. You may save a video for offline viewing inside this site, on your own device, using the Download for offline button. That saved copy is for your own offline viewing only: it is not a file you can share, copy, or export. Do not try to download, copy, or re-upload videos from this site. Only the store owner may upload videos or start a live stream.</p>
+<h3 class="dsec fd">Accounts</h3><p class="dbody">You are responsible for keeping your account password safe. Do not share your account with others. If someone else uses your account, their actions are your responsibility. The store may close accounts that abuse the service.</p>
+<h3 class="dsec fd">No warranty</h3><p class="dbody">Apps and videos are provided as-is, without any warranty. The store is not responsible for any problem caused by an app you download, a video you watch, or a file you install. Always keep a backup of anything important on your phone before installing new apps.</p>
+<h3 class="dsec fd">Liability</h3><p class="dbody">To the fullest extent allowed by law, Senori and its owner are not liable for any loss or damage arising from your use of this site, including data loss, device problems, or money lost to a third-party app. If you do not agree with these terms, please do not use the store.</p>
+<h3 class="dsec fd">Changes</h3><p class="dbody">These terms may change. The latest version is always shown here. Continued use of the store after a change means you accept the new terms.</p>
+<h3 class="dsec fd">Contact</h3><p class="dbody">Questions about these terms: dbibi698@gmail.com.</p>
+<p class="dbody" style="color:var(--muted)">Last updated: 10 December 2026.</p>`;
+const GUIDES = {
+"how-to-install-apk": { title: "How to install an APK on Android", html: `<h3 class="dsec fd">What is an APK file?</h3><p class="dbody">An APK file is the installation package for an Android app — the same kind of file the Google Play Store downloads for you in the background, except here you get the file itself. APK stands for Android Package. When you open an APK file on your phone, Android's own installer checks it and installs the app, just like it would from any store. APK files are useful when an app is not available in your country, when your phone cannot get the newest version from the official store, or when you want to keep a copy of an app to install again later.</p>
+<h3 class="dsec fd">Before you install</h3><p class="dbody">Check three things first. First, make sure your phone has enough free space — the file size is shown on every app page on Senori, and you need at least that much space free, plus a little extra for the installation itself. Second, check that the app supports your Android version; very old phones cannot run apps built for newer Android versions, and the installer will tell you if that is the problem. Third, keep Google Play Protect switched on. Play Protect scans apps when you install them, including APK files, and it is your best protection against a bad file. Nobody from this store will ever ask you to turn it off.</p>
+<h3 class="dsec fd">Step-by-step: installing an APK</h3><p class="dbody">1. Find the app on Senori and tap Download. The file downloads to your phone's Downloads folder. 2. When the download finishes, tap the notification or open the file from your Downloads folder. 3. Android will ask you to allow installs from this source the first time — this is normal. Tap Settings on that prompt and switch on "Allow from this source" for your browser or file manager, then go back. 4. Tap Install. Android checks the file, and Play Protect scans it. 5. When the installation finishes, tap Open to run the app, or Done to open it later from your app drawer. That is all — the app is now installed like any other app on your phone.</p>
+<h3 class="dsec fd">If the install is blocked</h3><p class="dbody">If Android says the app cannot be installed, do not panic. The most common reason is that the "Allow from this source" switch is off — go to Settings, then Apps, then Special app access, then Install unknown apps, and switch it on for the browser or file manager you used to download the file. If the file itself is the problem, it may have downloaded only partly, for example because your internet dropped. Delete the file and download it again on a stable connection. If Play Protect warns you about the app, stop and read the warning carefully; do not install an app that Play Protect says is harmful. If your phone says the app is not compatible, your Android version is too old for that version of the app, and you need a newer phone or an older version of the app.</p>
+<h3 class="dsec fd">After installing</h3><p class="dbody">Once an app is installed, you can use it exactly like an app from the Play Store. You can move its icon, add it to your home screen, and uninstall it from Settings at any time. Updates do not happen automatically for apps installed this way, so check Senori's New Apps row from time to time — when a newer version appears, download it and install it over the old one, and your data and settings are normally kept. If you no longer want the APK file itself after installing, you can delete it from your Downloads folder to free space; the installed app stays on your phone.</p>
+<h3 class="dsec fd">Safety tips</h3><p class="dbody">Only download APK files from places you trust, such as this store. Never install an APK sent to you by a stranger, and never install one that promises free money, free premium accounts, or prizes — those are almost always scams. Read the permissions an app asks for: a torch app does not need your contacts, and a wallpaper app does not need your messages. If an app asks for permissions that make no sense, do not install it. Keep your phone's software updated, keep Play Protect on, and if an app starts behaving strangely after you install it — showing ads over other apps, draining your battery, or asking for money — uninstall it straight away and tell us using the Report button.</p>` },
+"is-apk-safe": { title: "Is an APK safe? How to check before you install", html: `<h3 class="dsec fd">What "safe" means for an APK</h3><p class="dbody">An APK file is just a container for an app. The file itself is not dangerous — what matters is what the app inside it does. A safe app does what it promises and nothing else. An unsafe app may steal your photos or contacts, show ads over your whole screen, subscribe you to paid services without asking, or lock your phone until you pay. Most APK files from well-known developers are safe, but because anyone can make an APK, you should always check before you install one, especially if you got it from somewhere unfamiliar.</p>
+<h3 class="dsec fd">How to judge an app before installing</h3><p class="dbody">Start with the source. A store that shows the real name, version, size, and category of every app — like Senori does — is much safer than a random link in a message or a pop-up ad. Next, look at the developer: is the app made by a company you know, or by a name you have never seen? Then read the permissions the app will ask for. Android shows you these before and during installation. A photo editor needs your photos, but it does not need your call history. A game does not need to read your messages. If the permissions do not match what the app does, that is a warning sign. Finally, look for reviews and download counts. An app that many people use and review is easier to trust than an app nobody has ever tried.</p>
+<h3 class="dsec fd">What Senori does to keep the store safe</h3><p class="dbody">Every app on Senori is added and reviewed by the store admin, who records its real name, package name, version, and size before publishing it. Apps are never replaced silently: when a newer version arrives it is published as a separate listing, so you can always see exactly which version you are downloading. If an app is reported as broken, fake, or harmful, it is checked and removed. Every app page has a Report button, and reports go directly to the admin. Even with all of this, no store can promise that every file is perfect, which is why Android's own Play Protect scan runs when you install, and why you should still check permissions yourself.</p>
+<h3 class="dsec fd">Red flags: walk away if you see these</h3><p class="dbody">Do not install an app if it promises free money, free premium subscriptions, or prizes for installing it — those promises are the most common trick used to spread harmful apps. Do not install an app whose name is a small misspelling of a famous app, such as a chat app with one letter changed; those are usually fakes. Be careful with apps that ask for permission to draw over other apps, read your notifications, or act as a device administrator unless you understand exactly why they need it. Be careful with very small apps that claim to do impossible things, like doubling your battery or giving you free mobile data. And never install an APK that arrives as an attachment from a stranger, however friendly the message sounds.</p>
+<h3 class="dsec fd">What to do if something feels wrong</h3><p class="dbody">If you installed an app and your phone starts showing ads on the lock screen, opening web pages by itself, getting hot, or losing battery very fast, uninstall the app immediately from Settings, then Apps. After uninstalling, run a Play Protect scan from the Play Store, change your important passwords if the app had access to your accounts, and tell us about it with the Report button so we can remove it from the store for everyone else. If the app asked you to turn off Play Protect, or to give it access to your messages or your bank app, treat that as an emergency: uninstall it, scan your phone, and check your bank and email accounts for anything you do not recognise.</p>
+<h3 class="dsec fd">A simple safety checklist</h3><p class="dbody">Before every install, run through this list. One: did I get this file from a store I trust? Two: do I know who made this app? Three: do the permissions make sense for what the app does? Four: is Play Protect switched on? Five: does the app's name, icon, and version match what I expected? If you can answer yes to all five, you can install with confidence. If any answer is no, stop and ask someone you trust, or email us at dbibi698@gmail.com and we will check the app for you. Safe installing is mostly about slowing down for ten seconds and checking — and that habit will protect your phone better than any single tool.</p>` },
+"how-to-update-apps": { title: "How to update apps downloaded from Senori", html: `<h3 class="dsec fd">Why updates matter</h3><p class="dbody">App developers release new versions to fix bugs, close security holes, add features, and make the app work better on newer phones. An old version can stop working, crash, or miss features that your friends already have. That is why it is worth updating your apps from time to time — not every day, but whenever you see a new version of an app you use a lot. Security fixes are the most important reason: an old version may contain a weakness that a new version has already fixed.</p>
+<h3 class="dsec fd">How updates work on Senori</h3><p class="dbody">Apps installed from Senori do not update themselves automatically, because they were not installed through the Play Store. Instead, Senori publishes every new version as its own separate listing, so you can see the new version number and file size before you download it. Old versions are never deleted or replaced, which means you can always check which version you already have — open Settings, then Apps, tap the app, and look at the version number at the bottom — and compare it with the version shown on the app's page here. If the store's version is newer, an update is available.</p>
+<h3 class="dsec fd">Step-by-step: updating an app</h3><p class="dbody">1. Find the app on Senori and open its page. Check that the version number is newer than the one on your phone. 2. Tap Download and wait for the new APK file to finish downloading. 3. Open the APK file. Android will recognise that the app is already installed and ask if you want to update it — tap Update or Install. 4. Wait for the installation to finish. Your app data, logins, and settings are normally kept, because the new version installs over the old one. 5. Open the app and check that it works. That is all. You do not need to uninstall the old version first, and you should not, because uninstalling would delete the app's data.</p>
+<h3 class="dsec fd">If the update will not install</h3><p class="dbody">The most common reason an update fails is lack of free space — a new version needs room to download and install, so free up space by deleting files you do not need and try again. Another common reason is a signature mismatch: this happens when the new APK was signed by a different developer than the version already on your phone, which usually means the app you have is not the same app, or it came from a different source. In that case do not force it — uninstalling first would delete your data, so check first that you really have the right app. A third reason is an incomplete download, often caused by a weak connection; delete the file and download it again. If Play Protect warns you during an update, read the warning and do not continue if it says the app is harmful.</p>
+<h3 class="dsec fd">Can I go back to an older version?</h3><p class="dbody">Yes — and this is one advantage of Senori keeping old versions. If a new version has a bug, removes a feature you liked, or runs badly on your phone, you can uninstall the app and install the older version from its listing here. Be aware that uninstalling deletes the app's data, including saved games, chats, and settings, unless the app itself backs them up to an account or the cloud. So before you go back to an older version, check whether the app has a backup or export option, and use it. Going back to a very old version is also less safe, because it may miss security fixes, so only do it when the new version genuinely does not work for you, and switch back to the newest version when the problem is fixed.</p>
+<h3 class="dsec fd">How to stay up to date without checking every day</h3><p class="dbody">You do not need to check every app every day. A simple routine works well: once a week, open Senori and look at the New Apps row on the home page, which shows the latest arrivals. If you see a new version of an app you use daily, update it. For apps you rarely use, update them only when you open them and they feel old or broken. Keep a note of the version numbers of your most important apps, and turn on Play Protect's regular scanning so your phone stays protected between updates. If you ever want an app's newest version and cannot find it here, email us at dbibi698@gmail.com and tell us the app name — new apps are added every day.</p>` }
+};
+const HOME_CONTENT_HTML = `<section class="content-sec" aria-label="About Senori"><h2 class="csec fd">What is Senori?</h2><p class="cpara">Senori, also known as Murshid Store, is a free Android app store. Browse and download Android apps and games as APK files — no login is needed to download. Every app has its own page with its name, version, file size, category, and reviews, so you always know exactly what you are downloading. New apps are added every day, and the newest arrivals appear in the New Apps row above. Senori also has a video page called YouTube, where you can watch videos from the AIGALAXY channel, and a Guides section below that explains how to install, check, and update APK files safely.</p><h2 class="csec fd">How to download and install an APK</h2><ol class="clist"><li>Find the app you want and tap its Download button.</li><li>When the download finishes, open the APK file from your Downloads folder.</li><li>The first time, Android asks you to allow installs from this source — switch it on for your browser, then go back.</li><li>Tap Install. Google Play Protect scans the file while it installs.</li><li>Tap Open to run the app. That is all — no account and no payment needed.</li></ol><p class="cpara">Full step-by-step instructions, with what to do when an install is blocked, are in our guide: <button class="flink press" data-page="guide-how-to-install-apk">How to install an APK on Android</button>.</p><h2 class="csec fd">Browse the store</h2><p class="cpara">Use the categories to find what you need. <b>Games</b> has action, puzzle, racing, and casual games. <b>Tools</b> has utilities such as file managers, cleaners, and launchers. <b>Social</b> has chat and social apps, <b>Video</b> has players and streaming apps, <b>Music</b> has players and audio apps, and <b>Education</b> has learning and study apps. Tap any app to see its details, reviews, and download button.</p><h2 class="csec fd">Stay safe when you install apps</h2><ul class="clist"><li>Keep Google Play Protect switched on — it scans every APK when you install it.</li><li>Check the permissions an app asks for. A torch app does not need your contacts.</li><li>Only download from places you trust. Never install an APK sent by a stranger.</li><li>If an app looks fake or broken, use the Report button on its page.</li></ul><p class="cpara">Read the full safety guide: <button class="flink press" data-page="guide-is-apk-safe">Is an APK safe? How to check before you install</button>.</p><h2 class="csec fd">Guides</h2><div class="guidecards"><button class="guidecard press" data-page="guide-how-to-install-apk"><span class="fd">How to install an APK on Android</span><span class="gsub">Step-by-step install, fixing blocked installs, and safety tips.</span></button><button class="guidecard press" data-page="guide-is-apk-safe"><span class="fd">Is an APK safe?</span><span class="gsub">How to check an app before you install it, and the warning signs.</span></button><button class="guidecard press" data-page="guide-how-to-update-apps"><span class="fd">How to update apps</span><span class="gsub">Get the newest version, keep your data, and fix failed updates.</span></button></div><h2 class="csec fd">Frequently asked questions</h2><div class="faq"><h3 class="faq-q fd">Is Senori free to use?</h3><p class="faq-a">Yes. Browsing, downloading apps, and watching videos on Senori are completely free. There is no payment, no subscription, and no premium account.</p><h3 class="faq-q fd">Do I need an account to download apps?</h3><p class="faq-a">No. You can download any app without signing in. An account is only needed if you want to write a review, and the same account works in the Murshid Store app.</p><h3 class="faq-q fd">What is an APK file?</h3><p class="faq-a">An APK file is the installation package for an Android app. When you open it, Android's own installer installs the app, just like the Play Store does in the background.</p><h3 class="faq-q fd">How do I install an APK on my Android phone?</h3><p class="faq-a">Download the APK, open the file, allow installs from that source when Android asks, then tap Install. Our guide "How to install an APK on Android" explains every step in plain words.</p><h3 class="faq-q fd">Is it safe to download APKs from Senori?</h3><p class="faq-a">Every app is reviewed by the store admin before it is published, and Google Play Protect scans each file when you install it. Still, always check the permissions an app asks for, and never turn Play Protect off.</p><h3 class="faq-q fd">Why does Android ask me to allow "Install unknown apps"?</h3><p class="faq-a">Android blocks installs from outside the Play Store by default. Allowing installs from your browser or file manager is normal and safe for a store you trust, and you can switch it off again afterwards.</p><h3 class="faq-q fd">How do I update an app I downloaded here?</h3><p class="faq-a">When a newer version appears on Senori, download it and install it over the old version — your data and settings are normally kept. Read "How to update apps downloaded from Senori" for the full steps.</p><h3 class="faq-q fd">I downloaded an app but it will not install. What should I do?</h3><p class="faq-a">First check that you have enough free space, then check that the "Install unknown apps" switch is on for your browser. If the file downloaded only partly, delete it and download it again on a stable connection.</p></div></section>`;
+const CAT_DESC = { Games: "a game you can play on your Android phone", Social: "a social app for chatting, sharing, and staying in touch", Tools: "a utility app that makes everyday phone tasks easier", Video: "a video app for watching shows, clips, and streams", Music: "a music and audio app for songs and sound", Education: "an education app for learning and study", Business: "a business and productivity app for work", Health: "a health and fitness app for tracking your body and habits", Shopping: "a shopping app for browsing and buying products", Other: "an Android app for everyday use" };
+const CAT_FEATURES = { Games: ["Play levels, challenges, and matches on your phone", "Works offline or online depending on the game", "Check the version and size before downloading so it fits your phone"], Social: ["Chat, share photos, and follow people you know", "Keep your account safe with a strong password", "Review the permissions the app asks for before installing"], Tools: ["A focused tool that does one job well", "Runs on your phone without needing an account", "Light on storage — check the file size on this page"], Video: ["Watch videos and streams on your phone", "Use Wi-Fi for long videos to save mobile data", "Check the version and size before downloading"], Music: ["Listen to songs, playlists, and audio", "Works with headphones or your phone speaker", "Check the version and size before downloading"], Education: ["Lessons, quizzes, and study material on your phone", "Learn at your own pace, anywhere", "Check the version and size before downloading"], Business: ["Documents, notes, and productivity tools for work", "Keeps your work files organised on your phone", "Check the version and size before downloading"], Health: ["Track workouts, steps, sleep, or daily habits", "Your health data stays in the app on your phone", "Check the version and size before downloading"], Shopping: ["Browse products and compare prices", "Pay only through the app's own secure checkout", "Check the version and size before downloading"], Other: ["An Android app for everyday use", "Installs through Android's own installer", "Check the version and size before downloading"] };
+function detailContentHtml(a){
+  const cat = catName(a.category);
+  const feats = (CAT_FEATURES[cat] || CAT_FEATURES.Other).map(f => "<li>" + esc(f) + "</li>").join("");
+  const desc = String(a.description || "").trim();
+  const about = desc ? esc(desc) : esc(a.name) + " is " + esc(CAT_DESC[cat] || CAT_DESC.Other) + " listed on Senori. Download the latest version shown on this page as an APK file and install it on your Android phone — no account is needed to download.";
+  return '<h3 class="dsec fd">About this app</h3><p class="dbody">' + about + '</p>'
+    + '<h3 class="dsec fd">What you can do with it</h3><ul class="clist">' + feats + '</ul>'
+    + '<h3 class="dsec fd">How to install ' + esc(a.name) + '</h3><p class="dbody">Tap Download above to get the APK file, then open the file and tap Install. The first time, Android asks you to allow installs from your browser — switch it on and go back. Google Play Protect scans the file while it installs. Full steps are in our guide "How to install an APK on Android" on the home page.</p>'
+    + '<h3 class="dsec fd">Safety note</h3><p class="dbody">This app is listed by the Senori admin and is provided as-is by its developer. Keep Play Protect switched on, check the permissions the app asks for, and do not install it if anything looks wrong. If this app is broken or harmful, use the Report button above to tell the admin.</p>'
+    + '<h3 class="dsec fd">Frequently asked questions</h3><div class="faq">'
+    + '<h3 class="faq-q fd">Is ' + esc(a.name) + ' free to download?</h3><p class="faq-a">Yes — downloading ' + esc(a.name) + ' from Senori is free, and no account is needed. Some apps may offer purchases inside the app itself; those are handled by the app, not by this store.</p>'
+    + '<h3 class="faq-q fd">How do I update ' + esc(a.name) + '?</h3><p class="faq-a">When a newer version appears on Senori, download it and install it over the old version. Your app data and settings are normally kept. See the guide "How to update apps downloaded from Senori" on the home page.</p>'
+    + '<h3 class="faq-q fd">Why will ' + esc(a.name) + ' not install?</h3><p class="faq-a">The usual reasons are not enough free space, the "Install unknown apps" switch being off for your browser, or a download that stopped halfway. Free up space, switch the permission on, and download the file again on a stable connection.</p></div>';
+}
 const NAV = [
   { id:"home", label:"Home", path:"M3,10.5 L12,3 L21,10.5 M5,9.5 V21 H19 V9.5 M9,21 V14 H15,21" },
   { id:"games", label:"Games", path:"M6,8 H18 C20.5,8 22,10 21,13 L19.5,18 C19,20 17,20 15.5,18 L13,16 H11 L8.5,18 C7,20 5,20 4.5,18 L3,13 C2,10 3.5,8 6,8 Z M7,11 V15 M5,13 H9" },
   { id:"tools", label:"Tools", path:"M4,3 H14 L21,10 L10,22 L3,15 V3 Z M8,7 H12 V11 H8 Z M7,17 L15,9" },
-  { id:"profile", label:"Profile", path:"M16,7 A4,4 0 1,1 8,7 A4,4 0 1,1 16,7 Z M4,21 C4,16 7,13 12,13 C17,13 20,16 20,21" }
+  { id:"profile", label:"Profile", path:"M16,7 A4,4 0 1,1 8,7 A4,4 0 1,1 16,7 Z M4,21 C4,16 7,13 12,13 C17,13 20,16 20,21" },
+  { id:"videos", label:"YouTube", path:"M8,5 L19,12 L8,19 Z" }
 ];
 
 let apps = [];
 let tab = "home";
 let chip = "All";
-let view = "tabs";           // tabs | detail | policy | terms | about | contact
+let view = "tabs";           // tabs | detail | policy | terms | about | contact | guide | watch
 let detailApp = null;
+let guideSlug = "how-to-install-apk";
+let watchId = null;
+let videoTab = "all";
+let videoQuery = "";
 let detailReviews = [];
 let myRating = 0;
 let toastTimer = null;
@@ -662,7 +818,7 @@ function renderHome(){
     + '<h2 class="sec fd">New Apps</h2><div class="rail">' + newest.map(compactHtml).join("") + '</div>'
     + '<h2 class="sec fd">All Apps</h2><div class="chips" role="tablist" aria-label="Categories">' + chips + '</div>'
     + '<div class="applist" style="margin-top:8px">' + listHtml(list) + '</div>'
-    + '<p class="note">' + INSTALL_NOTE + '</p>' + footerHtml() + '</main></div>';
+    + HOME_CONTENT_HTML + '<p class="note">' + INSTALL_NOTE + '</p>' + footerHtml() + '</main></div>';
   bindCommon();
 }
 function renderCategory(cat, title, subtitle){
@@ -714,11 +870,27 @@ function footerHtml(){
   return '<footer class="footer"><div class="fsocial"><span class="social-label fd">Follow Murshid</span>' + socialLinksHtml() + '</div><button class="flink press" data-page="policy">Privacy Policy</button><span class="fsep">•</span>'
     + '<button class="flink press" data-page="terms">Terms</button><span class="fsep">•</span>'
     + '<button class="flink press" data-page="about">About</button><span class="fsep">•</span>'
-    + '<button class="flink press" data-page="contact">Contact</button>'
+    + '<button class="flink press" data-page="contact">Contact</button><span class="fsep">•</span>'
+    + '<button class="flink press" data-page="videos">YouTube</button>'
+    + '<div class="fguides"><span class="fguide-label fd">Guides:</span> <button class="flink press" data-page="guide-how-to-install-apk">How to install an APK</button><span class="fsep">•</span><button class="flink press" data-page="guide-is-apk-safe">Is an APK safe?</button><span class="fsep">•</span><button class="flink press" data-page="guide-how-to-update-apps">How to update apps</button></div>'
     + '<p class="fcopy">Senori — Murshid Store • Free Android apps &amp; games</p></footer>';
 }
-const ABOUT_TEXT = "Senori (Murshid Store) is a free Android app store. Browse and download apps and games as APK files — no login is needed to download. Apps are uploaded by the store admin; every app’s own Privacy Policy is shown on its detail page. Reviews are written by signed-in users and show their name next to the review.";
-const CONTACT_TEXT = "Questions, reports or takedown requests — email dbibi698@gmail.com. To report a single app, you can also use the Report button on that app’s page.";
+const ABOUT_HTML = `<h3 class="dsec fd">What Senori is</h3><p class="dbody">Senori, also known as Murshid Store, is a free Android app store. It lists Android apps and games as APK files that you can download and install on your phone, and it has a video page called YouTube where you can watch videos from the AIGALAXY channel. You do not need an account to download an app or to watch a video. The store is run by one person, Murshid, from Murshidabad, India, and it is built for people who want a simple, fast way to find apps without a complicated store.</p>
+<h3 class="dsec fd">Why this store exists</h3><p class="dbody">Big app stores are not always available or convenient for everyone. Sometimes an app is not listed in your country, sometimes your phone cannot run the newest version from the official store, and sometimes you simply want the APK file itself so you can keep it, share it with your own device, or install it again later. Senori exists to solve that problem: one clear page per app, with its name, version, size, category, and a direct download button. No accounts, no payment, and no confusing steps in between.</p>
+<h3 class="dsec fd">How apps get listed</h3><p class="dbody">Every app on Senori is added by the store admin. For each app we record its name, package name, version, file size, category, and icon, and we publish it as its own page with its own download link. When a newer version of an app arrives, it is published as a separate new listing so the older version stays available and nothing is ever deleted or replaced silently. Apps are added every day, and the newest arrivals appear in the New Apps row on the home page. If an app is reported as broken or harmful, it is checked and removed.</p>
+<h3 class="dsec fd">How videos get listed</h3><p class="dbody">Videos on the YouTube page are uploaded by the store owner only. Small videos are stored as files on GitHub and larger videos as GitHub Release files, and the page lists them with their title, description, and upload date. Visitors can watch, like, comment, share, and save videos for offline viewing inside the site. The owner can also go live from the camera; live video is delivered through the 100ms live streaming service when it is set up.</p>
+<h3 class="dsec fd">Safety first</h3><p class="dbody">We want Senori to be a store you can trust. Every listing is reviewed by the admin before it appears. We never ask you to turn off Google Play Protect, and nobody from this store will ever ask for your password, your OTP, or money. Before you install any APK, read the install guide on this site, check the permissions the app asks for, and let Play Protect scan the file. If anything looks wrong — a broken download, a fake app, or a video that should not be here — use the Report button on the app page or email us, and we will look into it.</p>
+<h3 class="dsec fd">What Senori is not</h3><p class="dbody">Senori is not Google Play and is not connected to Google, Samsung, or any phone maker. The apps here belong to their own developers, and their names and icons belong to them. Senori does not sell anything, does not take orders, and does not book anything. Downloading an app from Senori does not give you a license to copy or resell it; always respect the developer's own terms.</p>
+<h3 class="dsec fd">Contact</h3><p class="dbody">Questions, suggestions, or takedown requests: email dbibi698@gmail.com. To report a single app, use the Report button on that app's page. To follow the owner, use the Instagram and YouTube links at the top of the home page.</p>
+<p class="dbody" style="color:var(--muted)">Senori — Murshid Store. Free Android apps and games, and videos from AIGALAXY.</p>`;
+const CONTACT_TEXT = "Questions, suggestions, reports or takedown requests — email dbibi698@gmail.com. Please include the app or video name and a short description of the problem. To report a single app, you can also use the Report button on that app's page. We read every message, but as a one-person store we may take a few days to reply.";
+function renderGuide(){
+  const g = GUIDES[guideSlug] || GUIDES["how-to-install-apk"];
+  $view.innerHTML = '<div class="wrap"><main style="padding:8px 4px 0">'
+    + '<button class="backbtn fd press" id="btnBack">← Back</button>'
+    + '<h2 class="page fd">' + esc(g.title) + '</h2>' + g.html + '</main></div>';
+  document.getElementById("btnBack").addEventListener("click", () => { wantPush = true; view = "tabs"; tab = "home"; render(); });
+}
 function renderTerms(){
   $view.innerHTML = '<div class="wrap"><main style="padding:8px 4px 0">'
     + '<button class="backbtn fd press" id="btnBack">← Back</button>'
@@ -728,7 +900,7 @@ function renderTerms(){
 function renderAbout(){
   $view.innerHTML = '<div class="wrap"><main style="padding:8px 4px 0">'
     + '<button class="backbtn fd press" id="btnBack">← Back</button>'
-    + '<h2 class="page fd">About</h2><p class="dbody" style="margin-top:12px">' + esc(ABOUT_TEXT) + '</p></main></div>';
+    + '<h2 class="page fd">About Senori</h2>' + ABOUT_HTML + '</main></div>';
   document.getElementById("btnBack").addEventListener("click", () => { wantPush = true; view = "tabs"; render(); });
 }
 function renderContact(){
@@ -803,6 +975,7 @@ function renderDetail(){
     + '<button class="fd press" id="btnReport">Report</button></div>'
     + '<p class="note" style="margin-top:6px">' + INSTALL_NOTE + '</p>'
     + '<h3 class="dsec fd">Description</h3><p class="dbody">' + esc(String(a.description || "").trim() ? a.description : "No description given.") + '</p>'
+    + detailContentHtml(a)
     + '<h3 class="dsec fd">This app\'s Privacy Policy</h3><p class="policycard">' + esc(String(a.policy_text || "").trim() ? a.policy_text : "No Privacy Policy given for this app.") + '</p>'
     + '<h3 class="dsec fd">Reviews</h3><div style="margin-top:6px">' + reviewsHtml + '</div>'
     + '<h3 class="dsec fd">Write a review</h3><p class="sub" style="margin-top:4px">Your name is shown next to your review.</p>'
@@ -1017,7 +1190,7 @@ function bindCommon(){
   const r = document.getElementById("btnRefresh");
   if (r) r.addEventListener("click", async () => { $view.innerHTML = '<div class="wrap">' + skeletonHtml() + '</div>'; try { await loadApps(); render(); } catch(e) { toast(e.message); } });
   $view.querySelectorAll("[data-chip]").forEach(el => el.addEventListener("click", () => { chip = el.getAttribute("data-chip"); render(); }));
-  $view.querySelectorAll("[data-page]").forEach(el => el.addEventListener("click", () => { wantPush = true; view = el.getAttribute("data-page"); render(); window.scrollTo(0, 0); }));
+  $view.querySelectorAll("[data-page]").forEach(el => el.addEventListener("click", () => { const pg = el.getAttribute("data-page"); wantPush = true; if (pg === "videos") { view = "tabs"; tab = "videos"; } else if (pg.indexOf("guide-") === 0) { view = "guide"; guideSlug = pg.slice(6); } else { view = pg; } render(); window.scrollTo(0, 0); }));
 }
 
 function renderNav(){
@@ -1027,13 +1200,796 @@ function renderNav(){
     + '<span class="lbl fd">' + t.label + '</span><span class="dot"></span></button>').join("");
   const idx = NAV.findIndex(t => t.id === tab);
   const ind = document.getElementById("indicator");
-  ind.style.left = "calc(14px + " + idx + " * (100% - 14px) / 4)";
-  ind.style.width = "calc((100% - 14px) / 4 - 14px)";
+  ind.style.left = "calc(14px + " + idx + " * (100% - 14px) / NAV.length)";
+  ind.style.width = "calc((100% - 14px) / NAV.length - 14px)";
   row.querySelectorAll("[data-tab]").forEach(el => el.addEventListener("click", () => {
     wantPush = true; loginAlias = false; tab = el.getAttribute("data-tab"); view = "tabs"; render(); window.scrollTo(0, 0);
   }));
 }
 
+/* ===== Videos — YouTube clone inside Senori (AIGALAXY) =====
+   No real YouTube is opened. Videos are stored on GitHub (small videos
+   as repo files, big videos as Release assets) and listed in videos.json.
+   Likes, comments, subscriptions, views and offline copies are stored
+   only on the visitor's own device (localStorage / browser cache). */
+const VIDEO_CHANNEL = "AIGALAXY";
+const VIDEO_OWNER_EMAIL = "dbibi698@gmail.com";
+const GH_OWNER = "dbibi698-commits";
+const GH_WEB_REPO = "murshid-store-web";
+const GH_REL_REPO = "murshid-store-apks-2";
+const VIDEO_CACHE = "senori-videos-offline-v1";
+const VIDEO_CATS = ["Games", "Music", "Education", "Entertainment", "Tech", "Sports", "Live", "Other"];
+const REPO_MAX = 25 * 1024 * 1024;      /* repo-file route cap used by the uploader UI */
+const GH_FILE_MAX = 100 * 1024 * 1024;  /* GitHub contents API file limit */
+const GH_REL_MAX = 2 * 1024 * 1024 * 1024; /* GitHub Release asset limit */
+let remoteVideos = null;
+let videosLoading = false;
+let videoListCache = null;
+
+function lsGet(k, d){ try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v === null || v === undefined ? d : v; } catch(e){ return d; } }
+function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+function videoViews(v){ return (Number(v.views) || 0) + (Number((lsGet("ms-video-views", {})[v.id]) || 0)); }
+function videoLikes(v){ const vote = lsGet("ms-video-votes", {})[v.id]; return { likes: (Number(v.likes) || 0) + (vote === "like" ? 1 : 0), dislikes: (Number(v.dislikes) || 0) + (vote === "dislike" ? 1 : 0), vote: vote || null }; }
+function videoComments(vid){ return lsGet("ms-video-comments", {})[vid] || []; }
+function isSubscribed(){ return lsGet("ms-sub-aigalaxy", "0") === "1"; }
+function setSubscribed(on){ lsSet("ms-sub-aigalaxy", on ? "1" : "0"); }
+function fmtBytes(n){ if (!n) return ""; if (n < 1024) return n + " B"; if (n < 1048576) return (n / 1024).toFixed(0) + " KB"; if (n < 1073741824) return (n / 1048576).toFixed(1) + " MB"; return (n / 1073741824).toFixed(2) + " GB"; }
+function fmtDur(s){ if (!isFinite(s) || s === null || s === undefined) return ""; s = Math.floor(s); const m = Math.floor(s / 60), r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
+function fmtClock(s){ if (!isFinite(s)) return "0:00"; s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60; return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (r < 10 ? "0" : "") + r; }
+function isOwnerUser(){ return !!(fbUser && fbUser.email && fbUser.email.toLowerCase() === VIDEO_OWNER_EMAIL); }
+
+async function loadVideos(){
+  if (videosLoading) return videoListCache || [];
+  videosLoading = true;
+  let remote = [];
+  try {
+    const res = await fetch("/videos.json", { cache: "no-store" });
+    if (res.ok) { const j = await res.json(); if (j && Array.isArray(j.videos)) remote = j.videos; }
+  } catch(e) { /* offline or not published yet: local videos still show */ }
+  remoteVideos = remote;
+  const mine = lsGet("ms-my-videos", []);
+  const seen = {};
+  const merged = [];
+  remote.concat(mine).forEach(v => { if (v && v.id && !seen[v.id]) { seen[v.id] = 1; merged.push(v); } });
+  merged.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  videoListCache = merged;
+  videosLoading = false;
+  return merged;
+}
+function vidById(id){
+  const list = videoListCache || [];
+  return list.find(v => v.id === id) || (lsGet("ms-offline-videos", []).find(v => v.id === id)) || null;
+}
+function videoCardHtml(v){
+  const off = (lsGet("ms-offline-videos", []).find(x => x.id === v.id));
+  const thumb = v.thumb
+    ? '<img src="' + esc(v.thumb) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;vtile&quot;>▶</div>\'">'
+    : '<video muted playsinline preload="none" data-vsrc="' + esc(v.url) + '"></video>';
+  const badge = v.kind === "short" ? '<span class="vbadge">Short</span>' : (v.category === "Live" ? '<span class="vbadge rec">Recorded live</span>' : "");
+  return '<article class="vidcard press" data-open-video="' + esc(v.id) + '" role="button" tabindex="0" aria-label="Watch ' + esc(v.title) + '">'
+    + '<div class="vidthumb">' + thumb + badge + '<span class="vdur" data-vdur="' + esc(v.id) + '"></span></div>'
+    + '<div class="vidmeta"><p class="vt">' + esc(v.title) + '</p>'
+    + '<p class="vm">' + esc(VIDEO_CHANNEL) + ' • ' + videoViews(v) + ' views • ' + (v.date ? fmtDate(v.date) : "New") + '</p>'
+    + '<div class="vchan"><span class="vavatar">AI</span><span style="font-size:13px">' + esc(VIDEO_CHANNEL) + '</span></div>'
+    + '<div class="vrowbtns"><button class="vmini press" data-open-video="' + esc(v.id) + '">▶ Watch</button>'
+    + (off
+      ? '<button class="vmini on press" data-offdel="' + esc(v.id) + '">Saved offline ✓</button>'
+      : '<button class="vmini press" data-offdl="' + esc(v.id) + '">⬇ Offline</button>')
+    + '</div></div></article>';
+}
+function bindVideoCards(root){
+  root.querySelectorAll("[data-open-video]").forEach(el => {
+    el.addEventListener("click", e => { if (e.target.closest("[data-offdl]") || e.target.closest("[data-offdel]")) return; openWatch(el.getAttribute("data-open-video")); });
+    el.addEventListener("keydown", e => { if (e.key === "Enter") openWatch(el.getAttribute("data-open-video")); });
+  });
+  root.querySelectorAll("[data-offdl]").forEach(el => el.addEventListener("click", e => { e.stopPropagation(); saveOfflineVideo(el.getAttribute("data-offdl"), el); }));
+  root.querySelectorAll("[data-offdel]").forEach(el => el.addEventListener("click", e => { e.stopPropagation(); removeOfflineVideo(el.getAttribute("data-offdel"), true); }));
+  const io = ("IntersectionObserver" in window) ? new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { const ve = en.target; io.unobserve(ve); try { ve.src = ve.getAttribute("data-vsrc"); ve.load(); } catch(e){} } });
+  }, { rootMargin: "200px" }) : null;
+  root.querySelectorAll("video[data-vsrc]").forEach(ve => { if (io) io.observe(ve); else { try { ve.src = ve.getAttribute("data-vsrc"); ve.load(); } catch(e){} } });
+  root.querySelectorAll("[data-vdur]").forEach(sp => {
+    const v = vidById(sp.getAttribute("data-vdur"));
+    if (!v || !v.url) return;
+    const t = document.createElement("video");
+    t.preload = "metadata"; t.muted = true;
+    t.onloadedmetadata = () => { try { sp.textContent = fmtDur(t.duration); } catch(e){} };
+    try { t.src = v.url; } catch(e){}
+  });
+}
+function vloaderHtml(text){ return '<div class="vloader"><div class="vorb"></div><div class="vbar"><i></i></div><p>' + esc(text || "Loading videos…") + '</p></div>'; }
+function subButtonHtml(sfx){ return '<button class="subbtn fd press' + (isSubscribed() ? " subbed" : "") + '" id="btnSubscribe' + (sfx || "") + '">' + (isSubscribed() ? "Subscribed ✓" : "Subscribe") + '</button>'; }
+function bindSubscribe(root){
+  root.querySelectorAll("[id^='btnSubscribe']").forEach(b => b.addEventListener("click", () => { setSubscribed(!isSubscribed()); render(); toast(isSubscribed() ? "Subscribed to AIGALAXY" : "Unsubscribed"); }));
+}
+function renderVideos(){
+  if (videoTab !== "live") leaveLive();
+  $view.innerHTML = '<div class="wrap">' + topHtml()
+    + '<main style="padding:8px 4px 0"><h2 class="page fd">YouTube</h2><p class="sub">Videos from AIGALAXY — watch, like, comment, share, and save for offline viewing.</p>'
+    + '<div class="vchanhead"><span class="vavatar">AI</span><div style="min-width:0;flex:1"><p class="vn fd">AIGALAXY</p><p class="vs">Videos uploaded by the store owner</p></div>' + subButtonHtml() + '</div>'
+    + '<label class="hidden" for="vSearch">Search videos</label><input class="vsearch" id="vSearch" placeholder="Search videos…" value="' + esc(videoQuery) + '">'
+    + '<div class="vchiprow" role="tablist" aria-label="Video sections">'
+    + ["all", "shorts", "live", "subscriptions", "library"].map(t => '<button class="vchip fd press' + (videoTab === t ? " on" : "") + '" data-vtab="' + t + '" role="tab" aria-selected="' + (videoTab === t) + '">' + (t === "all" ? "All" : t.charAt(0).toUpperCase() + t.slice(1)) + '</button>').join("")
+    + '</div><div id="vlist">' + vloaderHtml("Loading videos…") + '</div>'
+    + '<div id="vupload"></div>'
+    + footerHtml() + '</main></div>';
+  bindCommon();
+  bindSubscribe($view);
+  const si = document.getElementById("vSearch");
+  if (si) si.addEventListener("input", e => { videoQuery = e.target.value; renderVideoList(); });
+  $view.querySelectorAll("[data-vtab]").forEach(el => el.addEventListener("click", () => { videoTab = el.getAttribute("data-vtab"); videoQuery = si ? si.value : videoQuery; render(); window.scrollTo(0, 0); }));
+  renderUploadSection();
+  loadVideos().then(() => renderVideoList()).catch(() => renderVideoList());
+}
+function renderVideoList(){
+  const box = document.getElementById("vlist");
+  if (!box) return;
+  const q = (videoQuery || "").trim().toLowerCase();
+  const list = (videoListCache || []).filter(v => !q || (v.title + " " + (v.description || "") + " " + (v.category || "")).toLowerCase().includes(q));
+  if (videoTab === "live") { renderLivePane(box); return; }
+  if (videoTab === "subscriptions") {
+    box.innerHTML = '<div class="vchanhead"><span class="vavatar">AI</span><div style="min-width:0;flex:1"><p class="vn fd">AIGALAXY</p><p class="vs">Subscribe here to keep up with new videos. Subscriptions are saved on this device.</p></div>' + subButtonHtml("2") + '</div>'
+      + (isSubscribed() ? '<p class="sub" style="margin-top:10px">You are subscribed to AIGALAXY on this device.</p>' : '<p class="sub" style="margin-top:10px">Tap Subscribe to follow AIGALAXY here.</p>')
+      + '<div class="vidgrid">' + list.slice(0, 6).map(videoCardHtml).join("") + '</div>';
+    bindSubscribe(box); bindVideoCards(box); return;
+  }
+  if (videoTab === "library") {
+    const votes = lsGet("ms-video-votes", {});
+    const liked = list.filter(v => votes[v.id] === "like");
+    const off = lsGet("ms-offline-videos", []);
+    const views = lsGet("ms-video-views", {});
+    const watched = list.filter(v => views[v.id]);
+    box.innerHTML = '<h3 class="dsec fd">Liked videos</h3>' + (liked.length ? '<div class="vidgrid">' + liked.map(videoCardHtml).join("") + '</div>' : '<p class="sub">No liked videos yet.</p>')
+      + '<h3 class="dsec fd">Saved for offline</h3>' + (off.length ? '<div class="vidgrid">' + off.map(videoCardHtml).join("") + '</div>' : '<p class="sub">No offline videos yet. Tap "Offline" on a video to save it in this browser.</p>')
+      + '<h3 class="dsec fd">Watch history</h3>' + (watched.length ? '<div class="vidgrid">' + watched.map(videoCardHtml).join("") + '</div>' : '<p class="sub">Nothing watched yet on this device.</p>');
+    bindVideoCards(box); return;
+  }
+  let show = list;
+  if (videoTab === "shorts") show = list.filter(v => v.kind === "short");
+  if (!show.length) {
+    box.innerHTML = '<div class="vempty"><h3 class="fd">No videos yet</h3><p>' + (q ? "Nothing matches your search. Try a different word." : (videoTab === "shorts" ? "No Shorts yet. Short vertical videos under 60 seconds appear here automatically when the owner uploads one." : "The owner has not uploaded any videos yet. New videos from AIGALAXY will appear here as soon as they are uploaded.")) + '</p>' + (isOwnerUser() ? '<p>Use the Upload section below to add the first video.</p>' : "") + '</div>';
+    return;
+  }
+  box.innerHTML = '<div class="vidgrid">' + show.map(videoCardHtml).join("") + '</div>';
+  bindVideoCards(box);
+}
+function openWatch(id){
+  leaveLive();
+  wantPush = true; view = "watch"; watchId = id; render(); window.scrollTo(0, 0);
+}
+/* ---------- Watch page + HTML5 player ---------- */
+function renderWatch(){
+  const v = vidById(watchId);
+  if (!v) { toast("That video was not found."); wantPush = false; view = "tabs"; tab = "videos"; render(); return; }
+  const lk = videoLikes(v);
+  const off = (lsGet("ms-offline-videos", []).find(x => x.id === v.id));
+  const related = (videoListCache || []).filter(x => x.id !== v.id).sort((a, b) => ((b.category === v.category) ? 1 : 0) - ((a.category === v.category) ? 1 : 0)).slice(0, 6);
+  $view.innerHTML = '<div class="wrap"><main style="padding:8px 4px 0">'
+    + '<button class="backbtn fd press" id="btnBack">← Videos</button>'
+    + '<div class="playerbox" id="playerBox"><video id="vPlayer" preload="metadata" playsinline controlsList="nodownload" oncontextmenu="return false"></video>'
+    + '<div class="vplayload" id="vPlayLoad"><div class="vorb"></div><p style="font-size:13px;color:#B3ABC9">Loading video…</p></div></div>'
+    + '<div class="vcontrols"><button class="vctl press" id="btnPlay" aria-label="Play or pause">▶</button>'
+    + '<input type="range" class="vseek" id="vSeek" min="0" max="0" step="0.1" value="0" aria-label="Seek">'
+    + '<span class="vtime" id="vTime">0:00 / 0:00</span>'
+    + '<button class="vctl press" id="btnMute" aria-label="Sound on or off">🔊</button>'
+    + '<input type="range" class="vseek" id="vVol" min="0" max="1" step="0.05" value="1" style="max-width:70px" aria-label="Volume">'
+    + '<select class="vsel" id="vSpeed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>'
+    + '<select class="vsel" id="vQuality" aria-label="Quality"><option value="auto" selected>Auto</option></select>'
+    + '<button class="vctl press" id="btnFull" aria-label="Fullscreen">⛶</button></div>'
+    + '<h1 class="fd" style="font-size:18px;font-weight:700;margin-top:12px;line-height:1.35">' + esc(v.title) + '</h1>'
+    + '<p class="sub">' + esc(VIDEO_CHANNEL) + ' • ' + videoViews(v) + ' views • ' + (v.date ? fmtDate(v.date) : "New") + (v.category ? ' • ' + esc(v.category) : "") + (off ? ' • <span style="color:#22C55E">Saved for offline ✓</span>' : "") + '</p>'
+    + '<div class="vchanhead"><span class="vavatar">AI</span><div style="min-width:0;flex:1"><p class="vn fd">' + esc(VIDEO_CHANNEL) + '</p><p class="vs">Video channel of this store</p></div>' + subButtonHtml() + '</div>'
+    + '<div class="vactionrow"><button class="vact press' + (lk.vote === "like" ? " on" : "") + '" id="btnLike">👍 Like' + (lk.likes ? " (" + lk.likes + ")" : "") + '</button>'
+    + '<button class="vact press' + (lk.vote === "dislike" ? " on" : "") + '" id="btnDislike">👎 Dislike' + (lk.dislikes ? " (" + lk.dislikes + ")" : "") + '</button>'
+    + '<button class="vact press" id="btnShare">↗ Share</button>'
+    + (off
+      ? '<button class="vact press" id="btnOffDel">✓ Saved offline</button>'
+      : '<button class="vact press" id="btnOffDl">⬇ Offline</button>')
+    + '</div>'
+    + '<p class="sub" style="margin-top:8px">Offline download saves the video inside this browser for offline viewing only. It is not a downloadable video file and cannot be shared or exported.</p>'
+    + '<div class="vdesc">' + esc(v.description || "No description.") + (v.caption ? "\n\n" + esc(v.caption) : "") + '</div>'
+    + '<h3 class="dsec fd">Comments</h3><div id="vcomments"></div>'
+    + '<label class="hidden" for="cName">Your name</label><input class="field" id="cName" placeholder="Your name" maxlength="60">'
+    + '<label class="hidden" for="cText">Your comment</label><textarea class="field" id="cText" placeholder="Write a comment…" rows="2" maxlength="1000"></textarea>'
+    + '<button class="bigdl fd press" id="btnComment" style="margin-top:8px">Post comment</button>'
+    + (related.length ? '<h3 class="dsec fd">More videos</h3><div class="vidgrid">' + related.map(videoCardHtml).join("") + '</div>' : "")
+    + footerHtml() + '</main></div>';
+  bindCommon();
+  bindSubscribe($view);
+  bindVideoCards($view);
+  document.getElementById("btnBack").addEventListener("click", () => { wantPush = true; view = "tabs"; tab = "videos"; render(); window.scrollTo(0, 0); });
+  renderComments(v);
+  const cn = document.getElementById("cName");
+  if (cn && fbUser && fbUser.displayName) cn.value = fbUser.displayName;
+  document.getElementById("btnComment").addEventListener("click", () => {
+    const name = (document.getElementById("cName").value || "").trim();
+    const text = (document.getElementById("cText").value || "").trim();
+    if (!name) { toast("Please write your name first."); return; }
+    if (!text) { toast("Please write a comment first."); return; }
+    const all = lsGet("ms-video-comments", {});
+    (all[v.id] = all[v.id] || []).push({ name, text, at: new Date().toISOString() });
+    lsSet("ms-video-comments", all);
+    document.getElementById("cText").value = "";
+    renderComments(v);
+    toast("Comment posted.");
+  });
+  const votes = lsGet("ms-video-votes", {});
+  const setVote = (kind) => {
+    const cur = lsGet("ms-video-votes", {});
+    cur[v.id] = (cur[v.id] === kind) ? null : kind;
+    lsSet("ms-video-votes", cur);
+    renderWatch();
+  };
+  document.getElementById("btnLike").addEventListener("click", () => setVote("like"));
+  document.getElementById("btnDislike").addEventListener("click", () => setVote("dislike"));
+  document.getElementById("btnShare").addEventListener("click", async () => {
+    const url = "https://senori.web.app/videos/" + v.id;
+    const text = "Watch " + v.title + " on Senori";
+    try {
+      if (navigator.share) await navigator.share({ title: v.title, text, url });
+      else if (navigator.clipboard) { await navigator.clipboard.writeText(url); toast("Video link copied"); }
+      else toast(url);
+    } catch(e) { /* share sheet cancelled */ }
+  });
+  const ob = document.getElementById("btnOffDl");
+  if (ob) ob.addEventListener("click", () => saveOfflineVideo(v.id, ob));
+  const od = document.getElementById("btnOffDel");
+  if (od) od.addEventListener("click", () => removeOfflineVideo(v.id, true));
+  loadWatchPlayer(v);
+  const views = lsGet("ms-video-views", {});
+  views[v.id] = (views[v.id] || 0) + 1;
+  lsSet("ms-video-views", views);
+}
+function renderComments(v){
+  const box = document.getElementById("vcomments");
+  if (!box) return;
+  const list = videoComments(v.id);
+  box.innerHTML = list.length
+    ? list.slice().reverse().map(c => '<div class="vcomment"><p class="cn">' + esc(c.name) + '</p><p class="ct">' + esc(c.text) + '</p><p class="cd">' + fmtDate(c.at) + ' • Saved on this device</p></div>').join("")
+    : '<p class="sub">No comments yet — write the first one!</p>';
+}
+async function getPlayUrl(v){
+  const off = (lsGet("ms-offline-videos", []).find(x => x.id === v.id));
+  if (off && ("caches" in window)) {
+    try {
+      const m = await caches.match(v.url);
+      if (m) return { url: URL.createObjectURL(await m.blob()), offline: true };
+    } catch(e){}
+  }
+  return { url: v.url, offline: false };
+}
+async function loadWatchPlayer(v){
+  const el = document.getElementById("vPlayer");
+  const load = document.getElementById("vPlayLoad");
+  const box = document.getElementById("playerBox");
+  if (!el) return;
+  if (v.thumb) el.poster = v.thumb;
+  el.addEventListener("contextmenu", e => e.preventDefault());
+  const hideLoad = () => { if (load) load.style.display = "none"; };
+  el.addEventListener("loadedmetadata", hideLoad);
+  el.addEventListener("canplay", hideLoad);
+  el.addEventListener("error", () => { if (load) load.innerHTML = '<p style="font-size:13px;color:#F87171;padding:16px;text-align:center">This video could not be played. Check your connection and try again.</p>'; });
+  try {
+    const p = await getPlayUrl(v);
+    el.src = p.url;
+    if (p.offline) toast("Playing the offline copy saved in this browser.");
+  } catch(e) { el.src = v.url; }
+  const btnPlay = document.getElementById("btnPlay");
+  const seek = document.getElementById("vSeek");
+  const time = document.getElementById("vTime");
+  const btnMute = document.getElementById("btnMute");
+  const vol = document.getElementById("vVol");
+  const speed = document.getElementById("vSpeed");
+  const qual = document.getElementById("vQuality");
+  const btnFull = document.getElementById("btnFull");
+  const setPlayIcon = () => { if (btnPlay) btnPlay.textContent = el.paused ? "▶" : "⏸"; };
+  el.addEventListener("play", setPlayIcon);
+  el.addEventListener("pause", setPlayIcon);
+  if (btnPlay) btnPlay.addEventListener("click", () => { if (el.paused) el.play().catch(() => toast("Could not play this video.")); else el.pause(); });
+  el.addEventListener("loadedmetadata", () => {
+    if (seek) seek.max = String(el.duration || 0);
+    if (qual && el.videoHeight) {
+      const h = el.videoHeight;
+      qual.innerHTML = '<option value="auto" selected>Auto (' + h + 'p)</option><option value="' + h + '">' + h + 'p (source)</option>';
+    }
+    if (time) time.textContent = "0:00 / " + fmtClock(el.duration);
+  });
+  el.addEventListener("timeupdate", () => {
+    if (seek && isFinite(el.duration)) seek.value = String(el.currentTime);
+    if (time) time.textContent = fmtClock(el.currentTime) + " / " + fmtClock(el.duration);
+  });
+  if (seek) seek.addEventListener("input", () => { try { el.currentTime = Number(seek.value); } catch(e){} });
+  if (btnMute) btnMute.addEventListener("click", () => { el.muted = !el.muted; btnMute.textContent = el.muted ? "🔇" : "🔊"; });
+  if (vol) vol.addEventListener("input", () => { el.volume = Number(vol.value); el.muted = el.volume === 0; if (btnMute) btnMute.textContent = el.muted ? "🔇" : "🔊"; });
+  if (speed) speed.addEventListener("change", () => { el.playbackRate = Number(speed.value); });
+  if (qual) qual.addEventListener("change", () => { toast("Playing at source quality."); });
+  if (btnFull) btnFull.addEventListener("click", async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else {
+        if (box.requestFullscreen) await box.requestFullscreen();
+        else if (el.webkitEnterFullscreen) el.webkitEnterFullscreen();
+        try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape"); } catch(e){}
+      }
+    } catch(e){}
+  });
+  el.addEventListener("click", () => { if (el.paused) el.play().catch(() => {}); else el.pause(); });
+}
+
+/* ---------- Offline download (in-browser only, not a file download) ---------- */
+function getOfflineVideos(){ return lsGet("ms-offline-videos", []); }
+function saveOfflineVideo(id, btn){
+  const v = vidById(id);
+  if (!v) { toast("That video was not found."); return; }
+  if (!navigator.onLine) { toast("You are offline — connect to the internet once to save this video."); return; }
+  if (!("caches" in window)) { toast("Offline saving is not supported in this browser."); return; }
+  if (btn) { btn.disabled = true; btn.textContent = "Saving…"; }
+  toast("Saving for offline viewing…");
+  (async () => {
+    try {
+      const cache = await caches.open(VIDEO_CACHE);
+      let size = v.size || 0;
+      try {
+        const res = await fetch(v.url);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const blob = await res.clone().blob();
+        size = blob.size || size;
+        await cache.put(v.url, res);
+      } catch(e) {
+        await cache.add(v.url);
+      }
+      const list = getOfflineVideos().filter(x => x.id !== v.id);
+      list.unshift({ id: v.id, title: v.title, description: v.description || "", category: v.category || "Other", caption: v.caption || "", url: v.url, thumb: v.thumb || "", kind: v.kind || "video", date: v.date || new Date().toISOString(), views: v.views || 0, likes: v.likes || 0, uploader: v.uploader || VIDEO_CHANNEL, size, source: v.source || "" });
+      lsSet("ms-offline-videos", list);
+      toast("Saved for offline viewing on this device.");
+      render();
+    } catch(e) {
+      toast("Could not save this video offline. " + (e && e.message ? e.message : ""));
+      if (btn) { btn.disabled = false; btn.textContent = "⬇ Offline"; }
+    }
+  })();
+}
+function removeOfflineVideo(id, rerender){
+  (async () => {
+    try { const cache = await caches.open(VIDEO_CACHE); const v = vidById(id); if (v) await cache.delete(v.url); } catch(e){}
+    lsSet("ms-offline-videos", getOfflineVideos().filter(x => x.id !== id));
+    toast("Offline copy removed.");
+    if (rerender) render();
+  })();
+}
+function offlineSettingsHtml(){
+  const off = getOfflineVideos();
+  const total = off.reduce((s, x) => s + (Number(x.size) || 0), 0);
+  let h = '<div class="setsec"><h4 class="fd">Offline videos</h4>'
+    + '<p class="sub" style="margin-top:4px">Videos you save for offline viewing are stored inside this browser, on this device only. They are not video files — you cannot share or export them. Offline playback works only after downloading while online, on this same device and browser.</p>'
+    + '<p class="sub" style="margin-top:6px">Saved: ' + off.length + ' video' + (off.length === 1 ? "" : "s") + ' • Storage used: ' + (total ? fmtBytes(total) : "0 MB") + '</p>';
+  if (!off.length) h += '<p class="sub" style="margin-top:8px">No offline videos yet. Open a video and tap "Offline" to save it.</p>';
+  off.forEach(v => {
+    h += '<div class="offrow"><div class="ot"><p class="on2">' + esc(v.title) + '</p><p class="os">' + fmtBytes(v.size) + ' • Saved ' + fmtDate(v.savedAt) + '</p></div>'
+      + '<button class="offbtn press" data-offplay="' + esc(v.id) + '">Play</button>'
+      + '<button class="offbtn press" data-offdel2="' + esc(v.id) + '">Remove</button></div>';
+  });
+  return h + '</div>';
+}
+/* ---------- Upload (owner only, GitHub storage) ---------- */
+let upFile = null;         /* File or Blob chosen for upload */
+let upThumbBlob = null;    /* auto-generated or chosen thumbnail */
+let upDetect = null;       /* {duration, width, height, kind, label} */
+let upStream = null;       /* camera stream for recording / live preview */
+let upRecorder = null;
+let upRecChunks = [];
+let upMode = "file";
+
+function renderUploadSection(){
+  const box = document.getElementById("vupload");
+  if (!box) return;
+  if (!isOwnerUser()) {
+    box.innerHTML = '<p class="sub" style="margin-top:16px">Videos are uploaded by the store owner (AIGALAXY).' + (fbUser ? '' : ' Sign in from the Profile tab to manage uploads.') + '</p>';
+    return;
+  }
+  box.innerHTML = '<div class="uploadbox"><h3 class="fd" style="font-size:16px;font-weight:700">Upload a video</h3>'
+    + '<p class="sub" style="margin-top:4px">Only you (the owner) can upload. Small videos are stored as files in the store repo; large videos are stored as GitHub Release files. Uploads need internet.</p>'
+    + '<div class="vchiprow"><button class="vchip fd press' + (upMode === "file" ? " on" : "") + '" data-upmode="file">Upload file</button><button class="vchip fd press' + (upMode === "record" ? " on" : "") + '" data-upmode="record">Record with camera</button></div>'
+    + '<div id="upFilePane"' + (upMode === "record" ? ' style="display:none"' : "") + '><label class="uplabel" for="upFileInput">Video file</label><input class="upfield" type="file" id="upFileInput" accept="video/*"></div>'
+    + '<div id="upRecPane"' + (upMode === "file" ? ' style="display:none"' : "") + '><div class="cambox" id="camBox" style="display:none"><video id="camPreview" autoplay muted playsinline></video></div>'
+    + '<div class="vactionrow"><button class="vact press" id="btnCamStart">Start camera</button><button class="vact press" id="btnRecStart" disabled>● Record</button><button class="vact press" id="btnRecStop" disabled>■ Stop</button><button class="vact press" id="btnCamStop" disabled>Close camera</button></div>'
+    + '<p class="sub" id="recStatus" style="margin-top:8px">Recording uses your camera and microphone on this device only.</p></div>'
+    + '<label class="uplabel" for="upTitle">Title</label><input class="upfield" id="upTitle" placeholder="Video title" maxlength="120">'
+    + '<label class="uplabel" for="upDesc">Description</label><textarea class="upfield" id="upDesc" placeholder="What is this video about?" rows="2" maxlength="2000"></textarea>'
+    + '<label class="uplabel" for="upCat">Category</label><select class="upfield" id="upCat">' + VIDEO_CATS.map(c => '<option value="' + c + '">' + c + '</option>').join("") + '</select>'
+    + '<label class="uplabel" for="upCaption">Caption (optional)</label><input class="upfield" id="upCaption" placeholder="Short caption shown under the video" maxlength="200">'
+    + '<label class="uplabel" for="upThumbInput">Thumbnail (optional — one is made from the video if you skip this)</label><input class="upfield" type="file" id="upThumbInput" accept="image/*">'
+    + '<p class="sub" id="upDetect" style="margin-top:8px"></p>'
+    + '<label class="uplabel" for="upPat">GitHub token</label><input class="upfield" type="password" id="upPat" placeholder="Paste the same GitHub token as the Admin Panel" autocomplete="off">'
+    + '<p class="sub">The token is saved only in this browser, on this device. It is never sent to the store server.</p>'
+    + '<div class="vactionrow"><button class="vact press" id="btnPatSave">Save token</button><button class="vact press" id="btnPatClear">Clear token</button></div>'
+    + '<button class="bigdl fd press" id="btnDoUpload" style="margin-top:12px">Upload video</button>'
+    + '<p class="upstatus" id="upStatus"></p></div>';
+  const savedPat = lsGet("ms-videos-gh-pat", "");
+  const patEl = document.getElementById("upPat");
+  if (patEl && savedPat) patEl.value = savedPat;
+  box.querySelectorAll("[data-upmode]").forEach(el => el.addEventListener("click", () => { upMode = el.getAttribute("data-upmode"); renderUploadSection(); }));
+  const fi = document.getElementById("upFileInput");
+  if (fi) fi.addEventListener("change", () => { const f = fi.files && fi.files[0]; if (f) { upFile = f; detectVideo(f); } });
+  const ti = document.getElementById("upThumbInput");
+  if (ti) ti.addEventListener("change", () => { const f = ti.files && ti.files[0]; upThumbBlob = f || null; });
+  document.getElementById("btnPatSave").addEventListener("click", () => { lsSet("ms-videos-gh-pat", (document.getElementById("upPat").value || "").trim()); toast("Token saved in this browser."); });
+  document.getElementById("btnPatClear").addEventListener("click", () => { lsSet("ms-videos-gh-pat", ""); const p = document.getElementById("upPat"); if (p) p.value = ""; toast("Token cleared."); });
+  document.getElementById("btnCamStart").addEventListener("click", startCamPreview);
+  document.getElementById("btnRecStart").addEventListener("click", startRecording);
+  document.getElementById("btnRecStop").addEventListener("click", stopRecording);
+  document.getElementById("btnCamStop").addEventListener("click", stopCamPreview);
+  document.getElementById("btnDoUpload").addEventListener("click", doVideoUpload);
+}
+function upStatusEl(){ return document.getElementById("upStatus"); }
+function setUpStatus(t, err){ const el = upStatusEl(); if (!el) return; el.textContent = t; el.classList.toggle("err", !!err); }
+function detectVideo(file){
+  const dEl = document.getElementById("upDetect");
+  const url = URL.createObjectURL(file);
+  const v = document.createElement("video");
+  v.preload = "metadata"; v.muted = true;
+  v.onloadedmetadata = () => {
+    const d = v.duration, w = v.videoWidth, h = v.videoHeight;
+    const vertical = h > w;
+    const kind = (vertical && (!isFinite(d) || d <= 60)) ? "short" : "video";
+    upDetect = { duration: d, width: w, height: h, kind };
+    const label = "Detected: " + (kind === "short" ? "Short" : "Long video") + " — " + (isFinite(d) ? fmtDur(d) : "duration unknown") + ", " + w + "×" + h + (vertical ? " (vertical)" : " (horizontal)") + ". It will appear in the " + (kind === "short" ? "Shorts" : "long-video") + " feed automatically.";
+    if (dEl) dEl.textContent = label;
+    if (!upThumbBlob) captureThumb(v, file);
+    URL.revokeObjectURL(url);
+  };
+  v.onerror = () => { if (dEl) dEl.textContent = "Could not read this video file. Try another file."; URL.revokeObjectURL(url); };
+  v.src = url;
+}
+function captureThumb(videoEl, file){
+  try {
+    const go = () => {
+      try {
+        const c = document.createElement("canvas");
+        const w = 480, h = Math.round(480 * (videoEl.videoHeight / videoEl.videoWidth)) || 270;
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(videoEl, 0, 0, w, h);
+        c.toBlob(b => { if (b) upThumbBlob = b; }, "image/jpeg", 0.8);
+      } catch(e){}
+    };
+    const t = (isFinite(videoEl.duration) && videoEl.duration > 2) ? 2 : 0.1;
+    if (videoEl.readyState >= 2) { try { videoEl.currentTime = t; } catch(e){} videoEl.addEventListener("seeked", go, { once: true }); }
+    else videoEl.addEventListener("loadeddata", () => { try { videoEl.currentTime = t; } catch(e){} videoEl.addEventListener("seeked", go, { once: true }); }, { once: true });
+  } catch(e){}
+}
+async function startCamPreview(){
+  try {
+    upStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: true });
+    const pv = document.getElementById("camPreview");
+    const bx = document.getElementById("camBox");
+    if (pv) pv.srcObject = upStream;
+    if (bx) bx.style.display = "";
+    const rs = document.getElementById("btnRecStart"); if (rs) rs.disabled = false;
+    const cs = document.getElementById("btnCamStop"); if (cs) cs.disabled = false;
+    const st = document.getElementById("recStatus"); if (st) st.textContent = "Camera is on. Tap Record to start recording.";
+  } catch(e) { toast("Could not open the camera. Allow camera and microphone access and try again."); }
+}
+function startRecording(){
+  if (!upStream) { toast("Start the camera first."); return; }
+  try {
+    upRecChunks = [];
+    upRecorder = new MediaRecorder(upStream);
+    upRecorder.ondataavailable = e => { if (e.data && e.data.size) upRecChunks.push(e.data); };
+    upRecorder.onstop = () => {
+      const blob = new Blob(upRecChunks, { type: upRecorder.mimeType || "video/webm" });
+      upFile = new File([blob], "recording-" + Date.now() + ".webm", { type: blob.type || "video/webm" });
+      const st = document.getElementById("recStatus");
+      if (st) st.textContent = "Recording ready (" + fmtBytes(blob.size) + "). Fill in the title and tap Upload video.";
+      detectVideo(upFile);
+    };
+    upRecorder.start(1000);
+    const rs = document.getElementById("btnRecStart"); if (rs) rs.disabled = true;
+    const rp = document.getElementById("btnRecStop"); if (rp) rp.disabled = false;
+    const st = document.getElementById("recStatus"); if (st) st.textContent = "● Recording… tap Stop when you are done.";
+  } catch(e) { toast("Recording could not start in this browser."); }
+}
+function stopRecording(){
+  try { if (upRecorder && upRecorder.state !== "inactive") upRecorder.stop(); } catch(e){}
+  const rp = document.getElementById("btnRecStop"); if (rp) rp.disabled = true;
+  const rs = document.getElementById("btnRecStart"); if (rs) rs.disabled = false;
+}
+function stopCamPreview(){
+  try { if (upStream) upStream.getTracks().forEach(t => t.stop()); } catch(e){}
+  upStream = null;
+  const pv = document.getElementById("camPreview"); if (pv) pv.srcObject = null;
+  const bx = document.getElementById("camBox"); if (bx) bx.style.display = "none";
+  ["btnRecStart", "btnRecStop", "btnCamStop"].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = true; });
+}
+function b64encode(buf){
+  const bytes = new Uint8Array(buf);
+  let bin = "";
+  const CH = 32768;
+  for (let i = 0; i < bytes.length; i += CH) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+  return btoa(bin);
+}
+async function ghApi(path, method, body, token){
+  const res = await fetch("https://api.github.com" + path, {
+    method: method || "GET",
+    headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const text = await res.text();
+  let j = null; try { j = JSON.parse(text); } catch(e){}
+  if (!res.ok) throw new Error((j && j.message) || ("GitHub error (HTTP " + res.status + ")"));
+  return j;
+}
+async function doVideoUpload(){
+  const title = (document.getElementById("upTitle").value || "").trim();
+  const desc = (document.getElementById("upDesc").value || "").trim();
+  const cat = document.getElementById("upCat").value || "Other";
+  const caption = (document.getElementById("upCaption").value || "").trim();
+  const token = (document.getElementById("upPat").value || "").trim();
+  if (!title) { setUpStatus("Please write a title first.", true); return; }
+  if (!upFile) { setUpStatus("Choose a video file or record one with the camera first.", true); return; }
+  if (!token) { setUpStatus("Paste your GitHub token first (the same token as the Admin Panel). It stays in this browser only.", true); return; }
+  if (!navigator.onLine) { setUpStatus("You are offline — connect to the internet to upload.", true); return; }
+  const file = upFile;
+  const size = file.size;
+  if (size > GH_REL_MAX) { setUpStatus("This video is over 2 GB. GitHub cannot store a file that big — please use a shorter or smaller video.", true); return; }
+  const slug = slugify(title) + "-" + Date.now().toString(36);
+  const ext = (file.name && file.name.includes(".")) ? file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "") || "mp4" : ((file.type === "video/webm") ? "webm" : "mp4");
+  const fname = slug + "." + ext;
+  const kind = (upDetect && upDetect.kind) ? upDetect.kind : "video";
+  setUpStatus("Uploading… please keep this page open.");
+  try {
+    let playUrl = "", source = "";
+    if (size <= REPO_MAX) {
+      setUpStatus("Uploading video file to GitHub (" + fmtBytes(size) + ")…");
+      const buf = await file.arrayBuffer();
+      await ghApi("/repos/" + GH_OWNER + "/" + GH_WEB_REPO + "/contents/videos/" + fname, "PUT", { message: "Add video " + title, content: b64encode(buf) }, token);
+      playUrl = "https://raw.githubusercontent.com/" + GH_OWNER + "/" + GH_WEB_REPO + "/main/videos/" + fname;
+      source = "repo";
+    } else {
+      setUpStatus("Video is large (" + fmtBytes(size) + ") — uploading as a GitHub Release file. This can take a while…");
+      const rel = await ghApi("/repos/" + GH_OWNER + "/" + GH_REL_REPO + "/releases", "POST", { tag_name: "video-" + slug, name: title, body: desc }, token);
+      const upUrl = String(rel.upload_url || "").replace("{?name,label}", "") + "?name=" + encodeURIComponent(fname);
+      const ures = await fetch(upUrl, { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": file.type || "video/mp4" }, body: file });
+      const uj = await ures.json().catch(() => ({}));
+      if (!ures.ok) throw new Error((uj && uj.message) || ("Release upload failed (HTTP " + ures.status + ")"));
+      playUrl = uj.browser_download_url || "";
+      source = "release";
+      if (!playUrl) throw new Error("GitHub did not return a download link for the uploaded video.");
+    }
+    let thumbUrl = "";
+    if (upThumbBlob) {
+      try {
+        const tb = await upThumbBlob.arrayBuffer();
+        if (tb.byteLength <= 2 * 1024 * 1024) {
+          await ghApi("/repos/" + GH_OWNER + "/" + GH_WEB_REPO + "/contents/videos/thumbs/" + slug + ".jpg", "PUT", { message: "Add thumbnail for " + title, content: b64encode(tb) }, token);
+          thumbUrl = "https://raw.githubusercontent.com/" + GH_OWNER + "/" + GH_WEB_REPO + "/main/videos/thumbs/" + slug + ".jpg";
+        }
+      } catch(e) { /* thumbnail is optional: video still works without it */ }
+    }
+    const entry = { id: slug, title, description: desc, category: cat, caption, url: playUrl, thumb: thumbUrl, kind, date: new Date().toISOString(), views: 0, likes: 0, uploader: VIDEO_CHANNEL, size, source };
+    setUpStatus("Saving video details…");
+    let sha = null, cur = { videos: [] };
+    try {
+      const got = await ghApi("/repos/" + GH_OWNER + "/" + GH_WEB_REPO + "/contents/videos.json", "GET", undefined, token);
+      sha = got.sha;
+      cur = JSON.parse(atob(String(got.content || "").replace(/\n/g, ""))) || { videos: [] };
+      if (!Array.isArray(cur.videos)) cur.videos = [];
+    } catch(e) { cur = { videos: [] }; sha = null; }
+    cur.videos.unshift(entry);
+    const body = { message: "Add video " + title, content: btoa(unescape(encodeURIComponent(JSON.stringify(cur, null, 2)))) };
+    if (sha) body.sha = sha;
+    await ghApi("/repos/" + GH_OWNER + "/" + GH_WEB_REPO + "/contents/videos.json", "PUT", body, token);
+    const mine = lsGet("ms-my-videos", []);
+    mine.unshift(entry);
+    lsSet("ms-my-videos", mine);
+    videoListCache = null;
+    setUpStatus("Uploaded! \"" + title + "\" will appear in the " + (kind === "short" ? "Shorts" : "long-video") + " feed. On other devices it appears after the site deploys (about 1–2 minutes).");
+    toast("Video uploaded.");
+    upFile = null; upThumbBlob = null; upDetect = null;
+    const fi = document.getElementById("upFileInput"); if (fi) fi.value = "";
+    renderVideoList();
+  } catch(e) {
+    setUpStatus("Upload failed: " + (e && e.message ? e.message : "unknown error"), true);
+  }
+}
+/* ---------- Live (100ms) + honest record-and-publish fallback ----------
+   Real live streaming needs the 100ms service. The broadcaster publishes
+   from the browser with the 100ms SDK; viewers watch the HLS stream in
+   this site's player. Keys NEVER live in this file: the backend mints
+   room codes from Render env vars (HMS_ACCESS_KEY, HMS_SECRET,
+   HMS_TEMPLATE_ID). Until those keys are set, Live shows a setup notice
+   and the owner can still record with the camera and publish the
+   recording — that is recorded-live, not real-time live, and the page
+   says so plainly. */
+let hmsMod = null, hmsMgr = null, hmsActions = null, hmsStore = null;
+let hmsUnsubs = [];
+let liveOn = false, liveSecs = 0, liveTimer = null, liveRecorder = null, liveRecChunks = [];
+let liveStatusCache = null;
+
+async function loadHms(){
+  if (hmsMod) return hmsMod;
+  const urls = ["https://cdn.jsdelivr.net/npm/@100mslive/hms-video-store/+esm", "https://cdn.skypack.dev/@100mslive/hms-video-store"];
+  let lastErr = null;
+  for (const u of urls) { try { hmsMod = await import(u); return hmsMod; } catch(e) { lastErr = e; } }
+  throw lastErr || new Error("Could not load the live streaming SDK. Check your connection and try again.");
+}
+let hlsLibPromise = null;
+function loadHlsJs(){
+  if (window.Hls) return Promise.resolve(window.Hls);
+  if (hlsLibPromise) return hlsLibPromise;
+  hlsLibPromise = new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js";
+    s.onload = () => res(window.Hls || null);
+    s.onerror = () => rej(new Error("Could not load the video player helper."));
+    document.head.appendChild(s);
+  });
+  return hlsLibPromise;
+}
+function playHlsUrl(el, url){
+  if (!url) return;
+  if (el.canPlayType("application/vnd.apple.mpegurl")) { el.src = url; el.play().catch(() => {}); return; }
+  loadHlsJs().then(Hls => {
+    if (Hls && Hls.isSupported()) { const h = new Hls(); h.loadSource(url); h.attachMedia(el); h.on(Hls.Events.MANIFEST_PARSED, () => el.play().catch(() => {})); }
+    else el.src = url;
+  }).catch(() => { el.src = url; });
+}
+async function liveStatus(){
+  if (liveStatusCache) return liveStatusCache;
+  try {
+    const res = await fetch(API + "/api/live/status");
+    liveStatusCache = await res.json();
+  } catch(e) { liveStatusCache = { configured: false, live: false }; }
+  return liveStatusCache;
+}
+function leaveLive(){
+  try { hmsUnsubs.forEach(u => { try { u(); } catch(e){} }); } catch(e){}
+  hmsUnsubs = [];
+  if (liveTimer) { clearInterval(liveTimer); liveTimer = null; }
+  liveOn = false;
+  if (hmsActions) { try { const a = hmsActions; hmsActions = null; hmsStore = null; hmsMgr = null; a.leave().catch(() => {}); } catch(e){ hmsActions = null; hmsStore = null; hmsMgr = null; } }
+}
+async function hmsJoinAs(role, userName, idToken){
+  const mod = await loadHms();
+  const headers = { "Content-Type": "application/json" };
+  if (idToken) headers.Authorization = "Bearer " + idToken;
+  const tr = await fetch(API + "/api/live/token", { method: "POST", headers, body: JSON.stringify({ role, userName }) });
+  const tj = await tr.json().catch(() => ({}));
+  if (!tr.ok) throw new Error(tj.error || ("Could not get a live token (HTTP " + tr.status + ")."));
+  hmsMgr = new mod.HMSReactiveStore();
+  hmsMgr.triggerOnSubscribe();
+  hmsStore = hmsMgr.getStore();
+  hmsActions = hmsMgr.getActions();
+  const authToken = await hmsActions.getAuthTokenByRoomCode({ roomCode: tj.roomCode });
+  await hmsActions.join({ userName, authToken });
+  return { roomId: tj.roomId, role: tj.role, mod };
+}
+function renderLivePane(box){
+  box.innerHTML = vloaderHtml("Checking live status…");
+  (async () => {
+    const st = await liveStatus();
+    const recorded = (videoListCache || []).filter(v => v.category === "Live");
+    let h = "";
+    if (!st.configured) {
+      h += '<div class="vempty"><h3 class="fd">Live is not set up yet</h3><p>Real live streaming runs on the 100ms live service (free plan). The owner has to add the 100ms keys to the store backend first — until then nobody can go live here, and this page will not show a fake LIVE badge.</p>'
+        + (isOwnerUser()
+          ? '<p>Owner setup: create a free account at 100ms, make a Live Streaming template, then set HMS_ACCESS_KEY, HMS_SECRET and HMS_TEMPLATE_ID as environment variables on the Render backend service. After the backend restarts, this page will offer Go Live.</p><p>You can still record a video with the camera and publish it below — that is a recorded video, not a real-time live stream.</p>'
+          : '<p>Check back soon — or watch the recorded live videos below.</p>')
+        + '</div>';
+    } else {
+      h += '<div class="uploadbox"><h3 class="fd" style="font-size:16px;font-weight:700">Live now</h3><p class="sub" style="margin-top:4px">Live video is delivered by 100ms. Watching is free and needs no account.</p>'
+        + '<div class="playerbox" id="liveBox" style="display:none"><video id="livePlayer" preload="metadata" playsinline controls controlsList="nodownload" oncontextmenu="return false"></video></div>'
+        + '<p style="margin-top:10px"><span class="livebadge" id="liveBadge" style="display:none"><span class="dot"></span>LIVE</span> <span class="sub" id="liveMeta"></span></p>'
+        + '<div class="vactionrow"><button class="vact press" id="btnWatchLive">Watch live</button><button class="vact press" id="btnLeaveLive" style="display:none">Leave</button></div>'
+        + '<p class="sub" id="liveStatus" style="margin-top:8px"></p></div>';
+      if (isOwnerUser()) {
+        h += '<div class="uploadbox"><h3 class="fd" style="font-size:16px;font-weight:700">Go Live (owner)</h3><p class="sub" style="margin-top:4px">Your camera publishes to 100ms and viewers watch the live HLS stream here. The recording is also saved on this device so you can publish it afterwards.</p>'
+          + '<div class="cambox" id="liveCamBox" style="display:none"><video id="liveCamPreview" autoplay muted playsinline></video></div>'
+          + '<div class="vactionrow"><button class="vact press" id="btnLiveCam">Start camera</button><button class="vact press" id="btnGoLive" disabled>Go Live</button><button class="vact press" id="btnStopLive" disabled>Stop live</button></div>'
+          + '<p class="sub" id="liveGoStatus" style="margin-top:8px"></p></div>';
+      }
+    }
+    h += '<h3 class="dsec fd">Recorded live videos</h3>';
+    if (recorded.length) h += '<div class="vidgrid">' + recorded.map(videoCardHtml).join("") + '</div>';
+    else h += '<p class="sub">No recorded live videos yet. When the owner finishes a live stream and publishes the recording, it appears here as "Recorded live" — never with a fake LIVE badge.</p>';
+    box.innerHTML = h;
+    bindVideoCards(box);
+    const wl = document.getElementById("btnWatchLive");
+    if (wl) wl.addEventListener("click", watchLive);
+    const ll = document.getElementById("btnLeaveLive");
+    if (ll) ll.addEventListener("click", () => { leaveLive(); renderVideoList(); });
+    const lc = document.getElementById("btnLiveCam");
+    if (lc) lc.addEventListener("click", startLiveCam);
+    const gl = document.getElementById("btnGoLive");
+    if (gl) gl.addEventListener("click", startLiveBroadcast);
+    const sl = document.getElementById("btnStopLive");
+    if (sl) sl.addEventListener("click", stopLiveBroadcast);
+  })().catch(() => { box.innerHTML = '<p class="sub">Could not check live status. Check your connection and try again.</p>'; });
+}
+async function startLiveCam(){
+  try {
+    upStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: true });
+    const pv = document.getElementById("liveCamPreview");
+    const bx = document.getElementById("liveCamBox");
+    if (pv) pv.srcObject = upStream;
+    if (bx) bx.style.display = "";
+    const gl = document.getElementById("btnGoLive"); if (gl) gl.disabled = false;
+    const st = document.getElementById("liveGoStatus"); if (st) st.textContent = "Camera is on. Tap Go Live to start broadcasting.";
+  } catch(e) { toast("Could not open the camera. Allow camera and microphone access and try again."); }
+}
+async function watchLive(){
+  const stEl = document.getElementById("liveStatus");
+  const setSt = (t) => { if (stEl) stEl.textContent = t; };
+  setSt("Joining the live room…");
+  try {
+    const r = await hmsJoinAs("viewer", "Guest-" + Math.floor(Math.random() * 9000 + 1000));
+    const box = document.getElementById("liveBox");
+    const player = document.getElementById("livePlayer");
+    const badge = document.getElementById("liveBadge");
+    const meta = document.getElementById("liveMeta");
+    const wl = document.getElementById("btnWatchLive"); if (wl) wl.style.display = "none";
+    const ll = document.getElementById("btnLeaveLive"); if (ll) ll.style.display = "";
+    hmsUnsubs.push(hmsStore.subscribe((peers) => { if (meta) meta.textContent = (peers ? peers.length : 0) + " watching"; }, r.mod.selectPeers));
+    hmsUnsubs.push(hmsStore.subscribe((s) => {
+      if (s && s.running && s.variants && s.variants.length) {
+        if (box) box.style.display = "";
+        if (badge) badge.style.display = "";
+        if (player) playHlsUrl(player, s.variants[0].url);
+        setSt("You are watching the live stream.");
+      } else {
+        setSt("No live stream is running right now. The owner has not started one yet — check back soon.");
+      }
+    }, r.mod.selectHLSState));
+    hmsUnsubs.push(hmsStore.subscribe((on) => { if (!on) { setSt("You left the live room."); } }, r.mod.selectIsConnectedToRoom));
+  } catch(e) { setSt("Could not join the live stream: " + (e && e.message ? e.message : "unknown error")); }
+}
+async function startLiveBroadcast(){
+  const stEl = document.getElementById("liveGoStatus");
+  const setSt = (t) => { if (stEl) stEl.textContent = t; };
+  if (!upStream) { setSt("Start the camera first."); return; }
+  setSt("Starting the live broadcast…");
+  try {
+    let idToken = null;
+    try { if (fbUser) idToken = await fbUser.getIdToken(); } catch(e){}
+    await hmsJoinAs("broadcaster", "AIGALAXY", idToken);
+    await hmsActions.setLocalAudioEnabled(true);
+    await hmsActions.setLocalVideoEnabled(true);
+    await hmsActions.startHLSStreaming();
+    liveOn = true; liveSecs = 0;
+    try {
+      liveRecChunks = [];
+      liveRecorder = new MediaRecorder(upStream);
+      liveRecorder.ondataavailable = e => { if (e.data && e.data.size) liveRecChunks.push(e.data); };
+      liveRecorder.start(1000);
+    } catch(e) { liveRecorder = null; }
+    liveTimer = setInterval(() => { liveSecs++; const el = document.getElementById("liveGoStatus"); if (el && liveOn) el.textContent = "● LIVE — broadcasting for " + fmtClock(liveSecs) + ". Tap Stop live to end."; }, 1000);
+    const gl = document.getElementById("btnGoLive"); if (gl) gl.disabled = true;
+    const sl = document.getElementById("btnStopLive"); if (sl) sl.disabled = false;
+    setSt("● LIVE — broadcasting. Viewers can watch in the Live section.");
+    toast("You are live.");
+  } catch(e) { setSt("Could not go live: " + (e && e.message ? e.message : "unknown error")); }
+}
+async function stopLiveBroadcast(){
+  const stEl = document.getElementById("liveGoStatus");
+  try { if (hmsActions) await hmsActions.stopHLSStreaming(); } catch(e){}
+  try { if (liveRecorder && liveRecorder.state !== "inactive") liveRecorder.stop(); } catch(e){}
+  leaveLive();
+  const gl = document.getElementById("btnGoLive"); if (gl) gl.disabled = false;
+  const sl = document.getElementById("btnStopLive"); if (sl) sl.disabled = true;
+  if (stEl) stEl.textContent = "Live ended. Your recording is ready — fill in the title in the Upload section and tap Upload video to publish it as a recorded live video.";
+  setTimeout(() => {
+    try {
+      if (liveRecChunks.length) {
+        const blob = new Blob(liveRecChunks, { type: (liveRecorder && liveRecorder.mimeType) || "video/webm" });
+        upFile = new File([blob], "live-" + Date.now() + ".webm", { type: blob.type || "video/webm" });
+        const cat = document.getElementById("upCat"); if (cat) cat.value = "Live";
+        const ti = document.getElementById("upTitle"); if (ti && !ti.value) ti.value = "Live — " + new Date().toLocaleDateString();
+        detectVideo(upFile);
+        toast("Live recording is ready to publish from the Upload section.");
+      }
+    } catch(e){}
+  }, 600);
+  renderVideoList();
+}
 /* ===== Clean URLs / routing (Senori) =====
    Every page has its own clean URL, like big sites:
      /                Home tab        /games   Games tab
@@ -1053,10 +2009,13 @@ function urlForState(){
     if (!detailApp) return null;
     return "/app/" + slugify(detailApp.name);
   }
+  if (view === "guide") return "/guides/" + guideSlug;
+  if (view === "watch") return "/videos/" + watchId;
   if (view === "policy") return "/privacy-policy";
   if (view === "terms") return "/terms";
   if (view === "about") return "/about";
   if (view === "contact") return "/contact";
+  if (tab === "videos") return "/videos";
   if (tab === "games") return "/games";
   if (tab === "tools") return "/tools";
   if (tab === "profile") return loginAlias ? "/login" : "/profile";
@@ -1092,6 +2051,9 @@ function routeFromUrl(){
   else if (p === "/tools") { view = "tabs"; tab = "tools"; }
   else if (p === "/profile") { view = "tabs"; tab = "profile"; }
   else if (p === "/login") { view = "tabs"; tab = "profile"; loginAlias = true; }
+  else if (p === "/videos" || p === "/youtube") { view = "tabs"; tab = "videos"; }
+  else if (p.indexOf("/guides/") === 0) { const g = decodeURIComponent(p.slice(8)); if (GUIDES[g]) { view = "guide"; guideSlug = g; } else { view = "tabs"; tab = "home"; } }
+  else if (p.indexOf("/videos/") === 0) { view = "watch"; watchId = decodeURIComponent(p.slice(8)); }
   else if (p === "/privacy-policy") { view = "policy"; }
   else if (p === "/terms") { view = "terms"; }
   else if (p === "/about") { view = "about"; }
@@ -1113,6 +2075,8 @@ function render(){
   document.getElementById("orbP").style.display = inSub ? "none" : "";
   document.getElementById("orbB").style.display = inSub ? "none" : "";
   if (view === "detail") return renderDetail();
+  if (view === "guide") return renderGuide();
+  if (view === "watch") return renderWatch();
   if (view === "policy") return renderPolicy();
   if (view === "terms") return renderTerms();
   if (view === "about") return renderAbout();
@@ -1121,6 +2085,7 @@ function render(){
   if (tab === "home") renderHome();
   else if (tab === "games") renderCategory("Games", "Games", "All apps in the Games category");
   else if (tab === "tools") renderCategory("Tools", "Tools", "All apps in the Tools category");
+  else if (tab === "videos") renderVideos();
   else renderProfile();
 }
 
@@ -1147,8 +2112,11 @@ function showSettings(){
     + '<p class="setgroup">Theme</p><div class="setopts">' + opt("theme","dark","Dark") + opt("theme","light","Light") + '</div>'
     + '<p class="setgroup">Layout</p><div class="setopts">' + opt("layout","auto","Auto") + opt("layout","pc","PC") + opt("layout","mobile","Mobile") + opt("layout","mac","Mac") + '</div>'
     + '<p class="sub" style="margin-top:14px">PC mode uses a wide desktop layout, Mobile mode a narrow phone layout, and Mac mode a frosted macOS-style look. Your choice is saved on this device.</p>'
+    + offlineSettingsHtml()
     + '<button class="widebtn fd press" id="btnCloseSettings" style="margin-top:12px;height:48px">Done</button></div></div>';
   document.getElementById("btnCloseSettings").addEventListener("click", () => { $dialog.innerHTML = ""; });
+  $dialog.querySelectorAll("[data-offplay]").forEach(b => b.addEventListener("click", () => { $dialog.innerHTML = ""; openWatch(b.getAttribute("data-offplay")); }));
+  $dialog.querySelectorAll("[data-offdel2]").forEach(b => b.addEventListener("click", () => { removeOfflineVideo(b.getAttribute("data-offdel2"), false); showSettings(); }));
   $dialog.querySelectorAll("[data-set]").forEach(b => b.addEventListener("click", () => {
     const ns = getSettings();
     ns[b.getAttribute("data-set")] = b.getAttribute("data-val");

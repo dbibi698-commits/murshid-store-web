@@ -7,12 +7,22 @@
 
 const CACHE = "senori-v1";
 const API_CACHE = "senori-api-v1";
+const VIDEO_CACHE = "senori-videos-offline-v1"; /* videos a visitor explicitly saved for offline viewing */
 const API_ORIGIN = "https://murshid-store-backend.onrender.com";
 const SHELL = ["/", "/index.html", "/app_logo.png", "/manifest.json"];
 
 function safePut(cache, request, response) {
   try { if (response && response.ok) cache.put(request, response.clone()); } catch (e) {}
 }
+
+/* Offline-saved videos: the page saves them here on purpose.
+   Only videos the visitor explicitly tapped "Offline" on are stored.
+   APK downloads are NEVER cached. */
+self.addEventListener("message", (e) => {
+  const d = e.data || {};
+  if (d.type === "CACHE_VIDEO" && d.url) { e.waitUntil(caches.open(VIDEO_CACHE).then((c) => c.add(d.url)).catch(() => {})); }
+  if (d.type === "DELETE_VIDEO" && d.url) { e.waitUntil(caches.open(VIDEO_CACHE).then((c) => c.delete(d.url)).catch(() => {})); }
+});
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -35,6 +45,18 @@ self.addEventListener("fetch", (e) => {
 
   /* Never cache APK downloads. */
   if (url.pathname.toLowerCase().endsWith(".apk")) return;
+
+  /* Offline-saved videos: serve the saved copy first so a saved
+     video plays with no internet, on this same device/browser. */
+  if (/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(url.pathname) || url.pathname.indexOf("/videos/") !== -1) {
+    e.respondWith((async () => {
+      const vc = await caches.open(VIDEO_CACHE);
+      const hit = await vc.match(req);
+      if (hit) return hit;
+      return fetch(req);
+    })());
+    return;
+  }
 
   /* Backend API (app list, reviews, download counts): network first,
      fall back to the last cached response when offline. */
