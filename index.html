@@ -9,22 +9,29 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Senori — Murshid Store | Download Android Apps &amp; Games (APK)</title>
 <meta name="description" content="Senori (Murshid Store) — your apps, one store. Browse and download Android apps and games as APK files: trending apps, new apps, games and more. No login needed to download.">
-<meta name="keywords" content="Murshid Store, murshidstore, Murshid Store APK, download APK, Android apps, Android games, free APK download">
+<meta name="keywords" content="Murshid Store, murshidstore, senori.web.app, Senori, Murshid Store APK, download APK, Android apps, Android games, free APK download">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://senori.isroot.in/">
+<link rel="canonical" href="https://senori.web.app/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://senori.isroot.in/">
+<meta property="og:url" content="https://senori.web.app/">
 <meta property="og:site_name" content="Senori">
 <meta property="og:title" content="Senori — Murshid Store | Download Android Apps &amp; Games (APK)">
 <meta property="og:description" content="Senori (Murshid Store) — your apps, one store. Browse and download Android apps and games as APK files. No login needed to download.">
-<meta property="og:image" content="https://senori.isroot.in/app_logo.png">
+<meta property="og:image" content="https://senori.web.app/app_logo.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Senori — Murshid Store | Download Android Apps &amp; Games (APK)">
 <meta name="twitter:description" content="Senori (Murshid Store) — your apps, one store. Browse and download Android apps and games as APK files. No login needed to download.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Murshid Store","url":"https://senori.isroot.in/","alternateName":["MurshidStore","Murshid Store Web"],"description":"Senori (Murshid Store) — your apps, one store. Browse and download Android apps and games as APK files. No login needed to download."}
+{"@context":"https://schema.org","@type":"WebSite","name":"Murshid Store","url":"https://senori.web.app/","alternateName":["MurshidStore","Murshid Store Web"],"description":"Senori (Murshid Store) — your apps, one store. Browse and download Android apps and games as APK files. No login needed to download."}
 </script>
 <link rel="icon" href="app_logo.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#12101E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Senori">
+<link rel="apple-touch-icon" href="/app_logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
@@ -167,7 +174,8 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
   .adlabel{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:8px}
   .adslot{display:block;min-height:250px;background:var(--searchbg);border-radius:12px}
   .reason{display:block;width:100%;text-align:left;padding:12px 0;font-size:15px;border-bottom:1px solid var(--divider);min-height:48px}
-  #toast{position:fixed;bottom:128px;left:50%;transform:translateX(-50%);z-index:60;background:#2A2642;color:var(--text);border:1px solid var(--divider);
+  #toast{position:fixed;bottom:128px;left:50%;transform:translateX(-50%);z-index:60;background:#2A2642;color:var(--text);border:1px solid var(--divider);}
+  #offlineBar{position:fixed;top:0;left:0;right:0;z-index:90;background:#FFC53D;color:#241D4D;font-size:13px;font-weight:600;text-align:center;padding:9px 12px}
     border-radius:12px;padding:10px 16px;font-size:14px;font-weight:500;box-shadow:0 12px 32px rgba(0,0,0,.5);display:none;max-width:calc(100% - 32px);text-align:center}
   #splash{position:fixed;inset:0;background:var(--bg);z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 450ms ease-in}
   #splash.gone{opacity:0;visibility:hidden}
@@ -300,7 +308,7 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Senori","alternateName":"Murshid Store","url":"https://senori.isroot.in/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Senori","alternateName":"Murshid Store","url":"https://senori.web.app/"}</script>
 <style>html,body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
 </head>
 <body>
@@ -320,6 +328,7 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
   <div class="navrow" id="navrow"></div>
 </nav>
 <div id="toast" role="status"></div>
+<div id="offlineBar" role="status" hidden>You are offline &mdash; showing saved apps. Downloads need internet.</div>
 <div class="dlbar" id="dlbar" hidden>
   <div class="dlrow"><div style="flex:1;min-width:0"><p class="dlname fd" id="dlName"></p><p class="dlmeta" id="dlMeta"></p></div>
   <button class="dlcancel fd press" id="dlCancel">Cancel</button></div>
@@ -572,6 +581,21 @@ async function loadApps(){
       download_count: downloads.get(r.package_name) || 0
     };
   });
+  /* Offline PWA: remember the last app list, so the store can open
+     with no internet and show the saved apps. */
+  try { localStorage.setItem("ms-apps-cache", JSON.stringify({ savedAt: Date.now(), apps: apps })); } catch(e){}
+}
+
+function loadCachedApps(){
+  try {
+    const c = JSON.parse(localStorage.getItem("ms-apps-cache") || "null");
+    if (c && Array.isArray(c.apps) && c.apps.length) { apps = c.apps; return true; }
+  } catch(e){}
+  return false;
+}
+function showOfflineBar(show){
+  const b = document.getElementById("offlineBar");
+  if (b) b.hidden = !show;
 }
 
 function iconHtml(app, size){
@@ -1188,6 +1212,11 @@ function skeletonHtml(){
   document.getElementById("soInput").addEventListener("input", e => runOverlaySearch(e.target.value));
   document.addEventListener("keydown", e => { if (e.key === "Escape" && searchOpen) closeSearchOverlay(); });
   applySettings(getSettings(), false);
+  /* Offline PWA: service worker caches the shell + last app list. */
+  if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(() => {}); }
+  window.addEventListener("offline", () => showOfflineBar(true));
+  window.addEventListener("online", () => showOfflineBar(false));
+  if (!navigator.onLine) showOfflineBar(true);
   setLoaderStatus("Connecting to the store…");
   $view.innerHTML = '<div class="wrap">' + skeletonHtml() + '</div>';
   renderNav();
@@ -1196,6 +1225,15 @@ function skeletonHtml(){
     setLoaderStatus("Loading apps…");
     await loadApps();
   } catch(e) {
+    /* Offline? Show the saved apps instead of the error screen. */
+    if (loadCachedApps()) {
+      hideSplash();
+      showOfflineBar(true);
+      toast("You are offline \u2014 showing saved apps.");
+      routeFromUrl();
+      render();
+      return;
+    }
     hideSplash();
     $view.innerHTML = '<div class="wrap"><div style="padding:56px 0;text-align:center"><p class="sub">' + esc(e.message || "The store could not be loaded.") + '</p>'
       + '<button class="dlbtn fd press" style="margin-top:16px" onclick="location.reload()">Retry</button></div></div>';

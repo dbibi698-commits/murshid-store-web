@@ -1,0 +1,19 @@
+{
+  "name": "Murshid Store",
+  "short_name": "Senori",
+  "description": "Senori (Murshid Store) \u2014 your apps, one store. Browse and download Android apps and games as APK files.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090817",
+  "theme_color": "#12101E",
+  "icons": [
+    {
+      "src": "/app_logo.png",
+      "sizes": "432x432",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

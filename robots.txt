@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://senori.web.app/sitemap.xml
