@@ -41,6 +41,7 @@ h1{font-family:'Space Grotesk',system-ui,sans-serif;font-size:22px;margin:8px 0 
 input{width:100%;height:52px;background:var(--searchbg);border:1px solid var(--divider);border-radius:14px;color:var(--text);padding:0 16px;font-size:15px;font-family:inherit;outline:none}
 button{height:48px;border:none;border-radius:24px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;padding:0 22px;font-family:inherit;cursor:pointer}
 button.ghost{background:var(--searchbg);color:var(--text);border:1px solid var(--divider)}
+.googlebtn{width:100%;height:52px;border-radius:26px;background:#fff;color:#1f1f1f;font-size:15px;font-weight:600;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px}
 .err{font-size:13px;color:var(--accent);margin-top:10px}
 .ok{font-size:13px;color:var(--green);margin-top:10px}
 .row{padding:10px 0;border-top:1px solid var(--divider);font-size:14px;line-height:1.5;word-wrap:break-word}
@@ -63,18 +64,26 @@ details pre{background:var(--searchbg);border:1px solid var(--divider);border-ra
 
 <div id="gate" class="card" style="margin-top:24px">
   <h2>Admin sign in</h2>
-  <p class="note">Enter the admin password to see the user list.</p>
-  <input id="adminPass" type="password" placeholder="Admin password" autocomplete="current-password">
-  <div style="margin-top:12px"><button id="adminGo" type="button">Open admin panel</button></div>
-  <div id="adminErr" class="err" style="display:none">Wrong password — please try again.</div>
+  <p class="note">This panel is for the store owner only. Sign in with Google to continue.</p>
+  <button id="googleSignIn" type="button" class="googlebtn"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Sign in with Google</button>
+  <div id="adminErr" class="err" style="display:none"></div>
+</div>
+
+<div id="denied" class="card" style="margin-top:24px;display:none">
+  <h2>Access denied</h2>
+  <p class="note">This admin panel is for the store owner only. You are signed in as <span id="deniedEmail"></span>.</p>
+  <div style="margin-top:12px"><button id="deniedSignOut" type="button" class="ghost">Sign out</button></div>
 </div>
 
 <div id="panel" style="display:none">
   <div class="topbar">
     <h1>Murshid Store Admin</h1>
-    <button id="refreshBtn" type="button">Refresh</button>
+    <div style="display:flex;gap:8px">
+      <button id="signOutBtn" type="button" class="ghost">Sign out</button>
+      <button id="refreshBtn" type="button">Refresh</button>
+    </div>
   </div>
-  <p class="sub">Visitors, downloads and reviews from Supabase. Only you have the password — do not share this page.</p>
+  <p class="sub">Signed in as <span id="ownerEmail"></span>. Visitors, downloads and reviews from Supabase.</p>
 
   <div class="card">
     <h2>Visitors</h2>
@@ -103,12 +112,25 @@ details pre{background:var(--searchbg);border:1px solid var(--divider);border-ra
   <a class="back" href="index.html">&larr; Back to store</a>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
 "use strict";
-/* !!! CHANGE THIS PASSWORD !!!
-   This is a simple password gate for the store owner only. Change
-   "murshid123" to your own strong password, commit, and do not share it. */
-const ADMIN_PASSWORD = "murshid123";
+/* Owner-only sign-in (Firebase Auth, murshid-store project — the same
+   Firebase setup as index.html). No secret lives in this file: the
+   owner signs in with Google, and access is granted only when the
+   signed-in Google account is the owner's email below. */
+const OWNER_EMAIL = "dbibi698@gmail.com";
+const FB_CONFIG = {
+  apiKey: "<redacted>",
+  authDomain: "murshid-store.firebaseapp.com",
+  projectId: "murshid-store",
+  storageBucket: "murshid-store.firebasestorage.app",
+  messagingSenderId: "1012896791457",
+  appId: "1:1012896791457:web:de14c85a763ff76eb069e0"
+};
+let fbUser = null;
+function fbReady(){ return (typeof firebase !== "undefined") && firebase.apps && firebase.apps.length; }
 
 /* Same database as the store: Supabase project xiwlocrclppinyzlboip,
    public anon key (the one shipped in the store app and website). */
@@ -197,26 +219,64 @@ async function loadLists(){
   renderReviews(rEl, rC, r);
 }
 
-function unlock(){
-  document.getElementById("gate").style.display = "none";
-  document.getElementById("panel").style.display = "block";
-  try{ sessionStorage.setItem("senori_admin", "1"); }catch(e){}
-  loadLists();
+function authErrText(e){
+  const c = (e && e.code) || "";
+  if (c === "auth/popup-closed-by-user") return "Google sign-in was closed.";
+  if (c === "auth/popup-blocked") return "Please allow popups for Google sign-in.";
+  if (c === "auth/unauthorized-domain") return "This site is not authorized for Google sign-in.";
+  if (c === "auth/network-request-failed") return "Network error — please check your connection.";
+  return (e && e.message) || "Something went wrong. Please try again.";
 }
-
-document.getElementById("adminGo").addEventListener("click", function(){
-  var pw = document.getElementById("adminPass").value;
-  if (pw === ADMIN_PASSWORD){ unlock(); }
-  else { document.getElementById("adminErr").style.display = "block"; }
-});
-document.getElementById("adminPass").addEventListener("keydown", function(e){
-  if (e.key === "Enter") document.getElementById("adminGo").click();
-});
+function showGateError(msg){
+  var el = document.getElementById("adminErr");
+  el.textContent = msg;
+  el.style.display = "block";
+}
+function hideGateError(){
+  document.getElementById("adminErr").style.display = "none";
+}
+function applyAuthState(){
+  var gate = document.getElementById("gate"),
+      denied = document.getElementById("denied"),
+      panel = document.getElementById("panel");
+  if (fbUser && fbUser.email && fbUser.email.toLowerCase() === OWNER_EMAIL){
+    gate.style.display = "none";
+    denied.style.display = "none";
+    panel.style.display = "block";
+    document.getElementById("ownerEmail").textContent = fbUser.email;
+    loadLists();
+  } else if (fbUser) {
+    gate.style.display = "none";
+    panel.style.display = "none";
+    denied.style.display = "block";
+    document.getElementById("deniedEmail").textContent = fbUser.email || "";
+  } else {
+    panel.style.display = "none";
+    denied.style.display = "none";
+    gate.style.display = "block";
+  }
+}
+async function doGoogleSignIn(){
+  if (!fbReady()){ showGateError("Sign-in is unavailable right now — please check your connection and retry."); return; }
+  hideGateError();
+  try {
+    var provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    await firebase.auth().signInWithPopup(provider);
+  } catch(e){ showGateError(authErrText(e)); }
+}
+async function doSignOut(){
+  try { await firebase.auth().signOut(); } catch(e){}
+}
+try {
+  firebase.initializeApp(FB_CONFIG);
+  firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(){});
+  firebase.auth().onAuthStateChanged(function(u){ fbUser = u; applyAuthState(); });
+} catch(e) { showGateError("Sign-in is unavailable right now — please check your connection and retry."); }
+document.getElementById("googleSignIn").addEventListener("click", doGoogleSignIn);
+document.getElementById("signOutBtn").addEventListener("click", doSignOut);
+document.getElementById("deniedSignOut").addEventListener("click", doSignOut);
 document.getElementById("refreshBtn").addEventListener("click", loadLists);
-
-try{
-  if (sessionStorage.getItem("senori_admin") === "1") unlock();
-}catch(e){}
 </script>
 </body>
 </html>
