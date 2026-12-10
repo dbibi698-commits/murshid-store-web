@@ -208,6 +208,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Senori","alternateName":"Murshid Store","url":"https://senori.isroot.in/"}</script>
+<style>html,body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
 </head>
 <body>
 <div id="splash" aria-hidden="true">
@@ -233,11 +234,9 @@
 
 <script>
 "use strict";
-/* Same database as the Murshid Store APK: Supabase project
-   xiwlocrclppinyzlboip, public anon key (the one shipped in the APK). */
-const SB = "https://xiwlocrclppinyzlboip.supabase.co";
-const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhpd2xvY3JjbHBwaW55emxib2lwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1NTQ5NzksImV4cCI6MjExMTEzMDk3OX0.qgzWOvdwlJe3ivHe_QS2FHXewMpVFKIKLIKdMF0t_Ng";
-const H = { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" };
+/* All data comes from the store backend API — no database key ships
+   in this file. The backend (murshid-store-backend) talks to Supabase. */
+const API = "https://murshid-store-backend.onrender.com";
 /* Download ad (AdSense-safe). OFF until AdSense approves this site AND a
    real ad-unit slot ID is filled in below. While ADS_ENABLED is false (or
    the slot ID is empty) downloads start immediately, exactly as now.
@@ -434,18 +433,19 @@ function getHistory(){ try { const v = JSON.parse(localStorage.getItem("ms-histo
 function setHistory(h){ try { localStorage.setItem("ms-history", JSON.stringify(h)); } catch(e){} }
 
 async function sb(path, opts){
-  const res = await fetch(SB + "/rest/v1/" + path, Object.assign({ headers: H }, opts || {}));
-  if (!res.ok) throw new Error("The store database returned an error (HTTP " + res.status + "). Please try again.");
+  const o = opts || {};
+  const res = await fetch(API + "/" + path, { method: o.method || "GET", headers: { "Content-Type": "application/json" }, body: o.body });
   const t = await res.text();
+  if (!res.ok) { let msg = "The store server returned an error (HTTP " + res.status + "). Please try again."; try { const j = JSON.parse(t); if (j && j.error) msg = j.error; } catch(e){} throw new Error(msg); }
   return t ? JSON.parse(t) : null;
 }
 
 async function loadApps(){
-  const rows = await sb("store_apps?select=*&published=eq.true&order=created_at.desc");
+  const rows = await sb("api/apps");
   const ratings = new Map(), downloads = new Map();
   const [rev, dl] = await Promise.all([
-    sb("store_reviews?select=app_package,rating").catch(() => null),
-    sb("store_downloads?select=app_package&limit=5000").catch(() => null)
+    sb("api/reviews").catch(() => null),
+    sb("api/downloads?mode=count").catch(() => null)
   ]);
   if (Array.isArray(rev)) {
     const sums = new Map();
@@ -631,14 +631,14 @@ async function openDetail(id){
   render();
   window.scrollTo(0, 0);
   try {
-    const rows = await sb("store_apps?select=*&id=eq." + encodeURIComponent(id) + "&published=eq.true&limit=1");
+    const rows = await sb("api/apps?id=" + encodeURIComponent(id));
     const row = Array.isArray(rows) ? rows[0] : null;
     if (!row) { toast("This app is no longer available in the store."); view = "tabs"; render(); return; }
     const base = apps.find(a => a.id === row.id);
     detailApp = base || { id: row.id, name: row.name || "", package_name: row.package_name || "", version: row.version || "", size_text: row.size_text || "", category: row.category || "Other", description: row.description || "", policy_text: row.policy_text || "", icon_url: row.icon_url || "", apk_url: row.apk_url || "", created_at: row.created_at || "", rating_avg: null, rating_count: 0, download_count: 0 };
     detailReviews = [];
     if (detailApp.package_name) {
-      const rv = await sb("store_reviews?select=*&app_package=eq." + encodeURIComponent(detailApp.package_name) + "&order=created_at.desc").catch(() => null);
+      const rv = await sb("api/reviews?app_package=" + encodeURIComponent(detailApp.package_name)).catch(() => null);
       if (Array.isArray(rv)) detailReviews = rv;
     }
     render();
@@ -724,12 +724,12 @@ function renderDetail(){
     if (!name) return fail("Please write your name first.");
     err.classList.add("hidden");
     try {
-      await sb("store_reviews", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ app_package: a.package_name, user_name: name, user_email: fbUser.email || "", user_photo: fbUser.photoURL || "", rating: myRating, review_text: text }) });
+      await sb("api/reviews", { method: "POST", body: JSON.stringify({ app_package: a.package_name, user_name: name, user_email: fbUser.email || "", user_photo: fbUser.photoURL || "", rating: myRating, review_text: text }) });
       toast("Review submitted.");
       await loadApps();
       const fresh = apps.find(x => x.id === a.id);
       if (fresh) detailApp = fresh;
-      const rv = await sb("store_reviews?select=*&app_package=eq." + encodeURIComponent(a.package_name) + "&order=created_at.desc").catch(() => null);
+      const rv = await sb("api/reviews?app_package=" + encodeURIComponent(a.package_name)).catch(() => null);
       if (Array.isArray(rv)) detailReviews = rv;
       myRating = 0;
       render();
@@ -747,7 +747,7 @@ function showReport(a){
     const reason = b.getAttribute("data-reason");
     $dialog.innerHTML = "";
     try {
-      await sb("store_reports", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ app_package: a.package_name, app_name: a.name, user_email: "", user_name: "Web visitor", reason: reason, details: "" }) });
+      await sb("api/reports", { method: "POST", body: JSON.stringify({ app_package: a.package_name, app_name: a.name, user_email: "", user_name: "Web visitor", reason: reason, details: "" }) });
       toast("Report sent. The Admin will review it.");
     } catch(e) { toast("Report could not be sent: " + (e.message || "error")); }
   }));
@@ -771,7 +771,7 @@ function fileNameFor(a){
   return slugify(a.name || "app") + ".apk";
 }
 function dlRecord(a){
-  sb("store_downloads", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ app_package: a.package_name, app_name: a.name, user_email: "", user_name: "Web visitor" }) }).catch(() => {});
+  sb("api/downloads", { method: "POST", body: JSON.stringify({ app_package: a.package_name, app_name: a.name, user_email: "", user_name: "Web visitor" }) }).catch(() => {});
   const hist = getHistory().filter(h => h.pkg !== a.package_name);
   hist.unshift({ pkg: a.package_name, name: a.name, icon_url: a.icon_url, at: new Date().toISOString() });
   setHistory(hist.slice(0, 50));
@@ -991,7 +991,7 @@ function render(){
       var ua=navigator.userAgent||'';
       var device=/Mobi|Android|iPhone|iPad/i.test(ua)?'mobile':'desktop';
       var browser=/Edg/i.test(ua)?'Edge':/Chrome/i.test(ua)?'Chrome':/Firefox/i.test(ua)?'Firefox':/Safari/i.test(ua)?'Safari':'Other';
-      fetch(SB+'/rest/v1/store_visits',{method:'POST',headers:H,body:JSON.stringify({page:location.pathname,device:device,browser:browser,referrer:document.referrer||''})}).catch(function(){});
+      fetch(API+'/api/visits',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:location.pathname,device:device,browser:browser,referrer:document.referrer||''})}).catch(function(){});
     }catch(e){}
   }
   var banner=document.getElementById('senoriCookieBanner');
@@ -1004,5 +1004,6 @@ function render(){
   if(dec){dec.addEventListener('click',function(){setConsent('declined');if(banner){banner.style.display='none';}});}
 })();
 </script>
+<script>document.addEventListener("contextmenu",function(e){e.preventDefault();});</script>
 </body>
 </html>

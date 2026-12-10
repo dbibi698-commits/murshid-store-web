@@ -59,6 +59,7 @@ details pre{background:var(--searchbg);border:1px solid var(--divider);border-ra
 .topbar button{height:40px;border-radius:20px;font-size:14px;padding:0 16px}
 .back{display:block;text-align:center;font-size:13px;color:var(--muted);margin:8px 0 24px}
 </style>
+<style>html,body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
 </head>
 <body>
 
@@ -83,7 +84,7 @@ details pre{background:var(--searchbg);border:1px solid var(--divider);border-ra
       <button id="refreshBtn" type="button">Refresh</button>
     </div>
   </div>
-  <p class="sub">Signed in as <span id="ownerEmail"></span>. Visitors, downloads and reviews from Supabase.</p>
+  <p class="sub">Signed in as <span id="ownerEmail"></span>. Visitors, downloads and reviews from the store backend.</p>
 
   <div class="card">
     <h2>Visitors</h2>
@@ -132,14 +133,16 @@ const FB_CONFIG = {
 let fbUser = null;
 function fbReady(){ return (typeof firebase !== "undefined") && firebase.apps && firebase.apps.length; }
 
-/* Same database as the store: Supabase project xiwlocrclppinyzlboip,
-   public anon key (the one shipped in the store app and website). */
-const SB = "https://xiwlocrclppinyzlboip.supabase.co";
-const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhpd2xvY3JjbHBwaW55emxib2lwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1NTQ5NzksImV4cCI6MjExMTEzMDk3OX0.qgzWOvdwlJe3ivHe_QS2FHXewMpVFKIKLIKdMF0t_Ng";
-const H = { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" };
+/* All data comes from the store backend API — no database key ships
+   in this file. The backend (murshid-store-backend) talks to Supabase. */
+const API = "https://murshid-store-backend.onrender.com";
 
 async function sb(path){
-  const res = await fetch(SB + "/rest/v1/" + path, { headers: H });
+  const headers = { "Content-Type": "application/json" };
+  if (path.indexOf("api/visits") === 0 && fbUser) {
+    try { headers.Authorization = "Bearer " + await fbUser.getIdToken(); } catch(e){}
+  }
+  const res = await fetch(API + "/" + path, { headers: headers });
   if (!res.ok) throw new Error("HTTP " + res.status);
   const t = await res.text();
   return t ? JSON.parse(t) : null;
@@ -211,11 +214,11 @@ async function loadLists(){
   vEl.innerHTML = '<div class="loading">Loading…</div>';
   dEl.innerHTML = '<div class="loading">Loading…</div>';
   rEl.innerHTML = '<div class="loading">Loading…</div>';
-  var v = await sb("store_visits?select=*&order=created_at.desc&limit=200").catch(function(){ return null; });
+  var v = await sb("api/visits?limit=200").catch(function(){ return null; });
   renderVisits(vEl, vC, v);
-  var d = await sb("store_downloads?select=*&order=downloaded_at.desc&limit=200").catch(function(){ return null; });
+  var d = await sb("api/downloads?limit=200").catch(function(){ return null; });
   renderDownloads(dEl, dC, d);
-  var r = await sb("store_reviews?select=*&order=created_at.desc&limit=200").catch(function(){ return null; });
+  var r = await sb("api/reviews?full=1&limit=200").catch(function(){ return null; });
   renderReviews(rEl, rC, r);
 }
 
@@ -278,5 +281,6 @@ document.getElementById("signOutBtn").addEventListener("click", doSignOut);
 document.getElementById("deniedSignOut").addEventListener("click", doSignOut);
 document.getElementById("refreshBtn").addEventListener("click", loadLists);
 </script>
+<script>document.addEventListener("contextmenu",function(e){e.preventDefault();});</script>
 </body>
 </html>
