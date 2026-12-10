@@ -684,7 +684,7 @@ function renderProfile(){
   bindAuth();
   const ch = document.getElementById("btnClearHistory");
   if (ch) ch.addEventListener("click", () => { setHistory([]); render(); });
-  document.getElementById("btnPolicy").addEventListener("click", () => { view = "policy"; render(); window.scrollTo(0, 0); });
+  document.getElementById("btnPolicy").addEventListener("click", () => { wantPush = true; view = "policy"; render(); window.scrollTo(0, 0); });
 }
 function footerHtml(){
   return '<footer class="footer"><div class="fsocial"><span class="social-label fd">Follow Murshid</span>' + socialLinksHtml() + '</div><button class="flink press" data-page="policy">Privacy Policy</button><span class="fsep">•</span>'
@@ -699,27 +699,28 @@ function renderTerms(){
   $view.innerHTML = '<div class="wrap"><main style="padding:8px 4px 0">'
     + '<button class="backbtn fd press" id="btnBack">← Back</button>'
     + '<h2 class="page fd">Terms of Service</h2>' + TERMS_HTML + '</main></div>';
-  document.getElementById("btnBack").addEventListener("click", () => { view = "tabs"; render(); });
+  document.getElementById("btnBack").addEventListener("click", () => { wantPush = true; view = "tabs"; render(); });
 }
 function renderAbout(){
   $view.innerHTML = '<div class="wrap"><main style="padding:8px 4px 0">'
     + '<button class="backbtn fd press" id="btnBack">← Back</button>'
     + '<h2 class="page fd">About</h2><p class="dbody" style="margin-top:12px">' + esc(ABOUT_TEXT) + '</p></main></div>';
-  document.getElementById("btnBack").addEventListener("click", () => { view = "tabs"; render(); });
+  document.getElementById("btnBack").addEventListener("click", () => { wantPush = true; view = "tabs"; render(); });
 }
 function renderContact(){
   $view.innerHTML = '<div class="wrap"><main style="padding:8px 4px 0">'
     + '<button class="backbtn fd press" id="btnBack">← Back</button>'
     + '<h2 class="page fd">Contact</h2><p class="dbody" style="margin-top:12px">' + esc(CONTACT_TEXT) + '</p></main></div>';
-  document.getElementById("btnBack").addEventListener("click", () => { view = "tabs"; render(); });
+  document.getElementById("btnBack").addEventListener("click", () => { wantPush = true; view = "tabs"; render(); });
 }
 function renderPolicy(){
   $view.innerHTML = '<div class="wrap"><main style="padding:8px 4px 0">'
     + '<button class="backbtn fd press" id="btnBack">← Account</button>'
     + '<h2 class="page fd">Privacy Policy</h2>' + PRIVACY_HTML + '</main></div>';
-  document.getElementById("btnBack").addEventListener("click", () => { view = "tabs"; render(); });
+  document.getElementById("btnBack").addEventListener("click", () => { wantPush = true; view = "tabs"; render(); });
 }
-async function openDetail(id){
+async function openDetail(id, push){
+  wantPush = (push !== false);
   view = "detail";
   detailApp = null;
   myRating = 0;
@@ -728,7 +729,7 @@ async function openDetail(id){
   try {
     const rows = await sb("api/apps?id=" + encodeURIComponent(id));
     const row = Array.isArray(rows) ? rows[0] : null;
-    if (!row) { toast("This app is no longer available in the store."); view = "tabs"; render(); return; }
+    if (!row) { toast("This app is no longer available in the store."); wantPush = false; view = "tabs"; render(); return; }
     const base = apps.find(a => a.id === row.id);
     detailApp = base || { id: row.id, name: row.name || "", package_name: row.package_name || "", version: row.version || "", size_text: row.size_text || "", category: row.category || "Other", description: row.description || "", policy_text: row.policy_text || "", icon_url: row.icon_url || "", apk_url: row.apk_url || "", created_at: row.created_at || "", rating_avg: null, rating_count: 0, download_count: 0 };
     detailReviews = [];
@@ -739,7 +740,7 @@ async function openDetail(id){
     render();
   } catch(e) {
     toast(e.message || "This app could not be loaded.");
-    view = "tabs"; render();
+    wantPush = false; view = "tabs"; render();
   }
 }
 
@@ -791,11 +792,11 @@ function renderDetail(){
   bindCards($view);
   const rn = document.getElementById("reviewName");
   if (rn && fbUser && fbUser.displayName) rn.value = fbUser.displayName;
-  document.getElementById("btnBack").addEventListener("click", () => { view = "tabs"; render(); });
+  document.getElementById("btnBack").addEventListener("click", () => { wantPush = true; view = "tabs"; render(); });
   document.getElementById("btnMore").addEventListener("click", () => document.getElementById("moreMenu").classList.toggle("hidden"));
   document.getElementById("btnShare").addEventListener("click", async () => {
     document.getElementById("moreMenu").classList.add("hidden");
-    const text = "Murshid Store - " + a.name + " https://murshid.store/app/" + slugify(a.name);
+    const text = "Murshid Store - " + a.name + " https://senori.web.app/app/" + slugify(a.name);
     try {
       if (navigator.share) await navigator.share({ text });
       else if (navigator.clipboard) { await navigator.clipboard.writeText(text); toast("Share text copied"); }
@@ -992,7 +993,7 @@ function bindCommon(){
   const r = document.getElementById("btnRefresh");
   if (r) r.addEventListener("click", async () => { $view.innerHTML = '<div class="wrap">' + skeletonHtml() + '</div>'; try { await loadApps(); render(); } catch(e) { toast(e.message); } });
   $view.querySelectorAll("[data-chip]").forEach(el => el.addEventListener("click", () => { chip = el.getAttribute("data-chip"); render(); }));
-  $view.querySelectorAll("[data-page]").forEach(el => el.addEventListener("click", () => { view = el.getAttribute("data-page"); render(); window.scrollTo(0, 0); }));
+  $view.querySelectorAll("[data-page]").forEach(el => el.addEventListener("click", () => { wantPush = true; view = el.getAttribute("data-page"); render(); window.scrollTo(0, 0); }));
 }
 
 function renderNav(){
@@ -1005,11 +1006,84 @@ function renderNav(){
   ind.style.left = "calc(14px + " + idx + " * (100% - 14px) / 4)";
   ind.style.width = "calc((100% - 14px) / 4 - 14px)";
   row.querySelectorAll("[data-tab]").forEach(el => el.addEventListener("click", () => {
-    tab = el.getAttribute("data-tab"); view = "tabs"; render(); window.scrollTo(0, 0);
+    wantPush = true; loginAlias = false; tab = el.getAttribute("data-tab"); view = "tabs"; render(); window.scrollTo(0, 0);
   }));
 }
 
+/* ===== Clean URLs / routing (Senori) =====
+   Every page has its own clean URL, like big sites:
+     /                Home tab        /games   Games tab
+     /tools           Tools tab       /profile Account tab (sign-in lives here)
+     /login           Account tab (same sign-in page)
+     /app/<slug>      one app's detail page, e.g. /app/tiktok
+     /<slug>          same app, short form, e.g. /tiktok
+     /privacy-policy  /terms  /about  /contact
+   /admin is served by admin.html (see firebase.json).
+   Static hosting (Firebase) rewrites every path to /index.html, and
+   this router reads location.pathname and shows the right page, so a
+   pasted link opens the right page and back/forward work. */
+let wantPush = false;
+let loginAlias = false; // true when the Account tab was reached via /login
+function urlForState(){
+  if (view === "detail") {
+    if (!detailApp) return null;
+    return "/app/" + slugify(detailApp.name);
+  }
+  if (view === "policy") return "/privacy-policy";
+  if (view === "terms") return "/terms";
+  if (view === "about") return "/about";
+  if (view === "contact") return "/contact";
+  if (tab === "games") return "/games";
+  if (tab === "tools") return "/tools";
+  if (tab === "profile") return loginAlias ? "/login" : "/profile";
+  return "/";
+}
+function syncUrl(){
+  try {
+    const u = urlForState();
+    if (u && u !== location.pathname) {
+      if (wantPush) history.pushState(null, "", u);
+      else history.replaceState(null, "", u);
+    }
+  } catch(e){}
+  if (!(view === "detail" && !detailApp)) wantPush = false;
+}
+function findAppBySlug(slug){
+  const s = String(slug || "").toLowerCase();
+  return apps.find(a => slugify(a.name) === s)
+    || apps.find(a => String(a.id) === s)
+    || apps.find(a => a.package_name && (slugify(a.package_name) === s || a.package_name.toLowerCase() === s))
+    || null;
+}
+function openDetailSlug(slug){
+  const a = findAppBySlug(slug);
+  if (!a) { view = "tabs"; tab = "home"; toast("That app was not found in the store."); render(); return; }
+  openDetail(a.id, false);
+}
+function routeFromUrl(){
+  const p = (location.pathname || "/").replace(/\/+$/, "") || "/";
+  loginAlias = false;
+  if (p === "/") { view = "tabs"; tab = "home"; }
+  else if (p === "/games") { view = "tabs"; tab = "games"; }
+  else if (p === "/tools") { view = "tabs"; tab = "tools"; }
+  else if (p === "/profile") { view = "tabs"; tab = "profile"; }
+  else if (p === "/login") { view = "tabs"; tab = "profile"; loginAlias = true; }
+  else if (p === "/privacy-policy") { view = "policy"; }
+  else if (p === "/terms") { view = "terms"; }
+  else if (p === "/about") { view = "about"; }
+  else if (p === "/contact") { view = "contact"; }
+  else if (p === "/admin" || p === "/admin.html") { view = "tabs"; tab = "home"; }
+  else {
+    const m = p.match(/^\/(?:app\/)?([A-Za-z0-9][A-Za-z0-9._-]*)$/);
+    if (m) { openDetailSlug(decodeURIComponent(m[1])); return; }
+    view = "tabs"; tab = "home";
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener("popstate", () => { routeFromUrl(); render(); });
+
 function render(){
+  syncUrl();
   const inSub = view !== "tabs";
   $nav.style.display = inSub ? "none" : "";
   document.getElementById("orbP").style.display = inSub ? "none" : "";
@@ -1129,6 +1203,7 @@ function skeletonHtml(){
   }
   const elapsed = Date.now() - started;
   setLoaderStatus("Almost ready…");
+  routeFromUrl();
   setTimeout(() => { hideSplash(); render(); }, Math.max(0, 900 - elapsed));
 })();
 </script>
