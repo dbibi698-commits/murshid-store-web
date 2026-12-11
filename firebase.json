@@ -4,6 +4,17 @@
     "public": ".",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "cleanUrls": true,
+    "headers": [
+      {
+        "source": "/ads.txt",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
+          }
+        ]
+      }
+    ],
     "rewrites": [
       { "source": "/admin", "destination": "/admin.html" },
       { "source": "**", "destination": "/index.html" }
