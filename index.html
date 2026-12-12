@@ -420,11 +420,6 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
 <style>html,body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
 </head>
 <body>
-<div id="splash" aria-hidden="true">
-  <img src="app_logo.png" alt="">
-  <p class="sname fd">Murshid Store</p>
-  <p class="stag">Your apps, one store</p>
-  <div class="loader-bar" aria-hidden="true"><div class="loader-fill"></div></div>
   <p class="loader-status" id="loaderStatus">Connecting to the store&hellip;</p>
 </div>
 <div class="orb orb-p" id="orbP"></div>
@@ -1190,7 +1185,7 @@ function bindCommon(){
   const st = document.getElementById("btnSettings");
   if (st) st.addEventListener("click", showSettings);
   const r = document.getElementById("btnRefresh");
-  if (r) r.addEventListener("click", async () => { $view.innerHTML = '<div class="wrap">' + skeletonHtml() + '</div>'; try { await loadApps(); render(); } catch(e) { toast(e.message); } });
+  if (r) r.addEventListener("click", async () => { $view.innerHTML = ""; try { await loadApps(); render(); } catch(e) { toast(e.message); } });
   $view.querySelectorAll("[data-chip]").forEach(el => el.addEventListener("click", () => { chip = el.getAttribute("data-chip"); render(); }));
   $view.querySelectorAll("[data-page]").forEach(el => el.addEventListener("click", () => { const pg = el.getAttribute("data-page"); wantPush = true; if (pg === "videos") { view = "tabs"; tab = "videos"; } else if (pg.indexOf("guide-") === 0) { view = "guide"; guideSlug = pg.slice(6); } else { view = pg; } render(); window.scrollTo(0, 0); }));
 }
@@ -2187,12 +2182,10 @@ function skeletonHtml(){
   window.addEventListener("offline", () => showOfflineBar(true));
   window.addEventListener("online", () => showOfflineBar(false));
   if (!navigator.onLine) showOfflineBar(true);
-  setLoaderStatus("Connecting to the store…");
-  $view.innerHTML = '<div class="wrap">' + skeletonHtml() + '</div>';
+  $view.innerHTML = "";
   renderNav();
   const started = Date.now();
   try {
-    setLoaderStatus("Loading apps…");
     await loadApps();
   } catch(e) {
     /* Offline? Show the saved apps instead of the error screen. */
@@ -2209,10 +2202,8 @@ function skeletonHtml(){
       + '<button class="dlbtn fd press" style="margin-top:16px" onclick="location.reload()">Retry</button></div></div>';
     return;
   }
-  const elapsed = Date.now() - started;
-  setLoaderStatus("Almost ready…");
   routeFromUrl();
-  setTimeout(() => { hideSplash(); render(); }, Math.max(0, 900 - elapsed));
+  hideSplash(); render();
 })();
 </script>
 <!-- Cookie consent banner + Terms & Conditions (Senori) -->
