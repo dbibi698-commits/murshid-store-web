@@ -2080,8 +2080,28 @@ function routeFromUrl(){
 }
 window.addEventListener("popstate", () => { routeFromUrl(); render(); });
 
+function setPageMeta(title, desc){
+  document.title = title;
+  let m = document.querySelector('meta[name="description"]');
+  if (!m) { m = document.createElement("meta"); m.name = "description"; document.head.appendChild(m); }
+  m.content = desc;
+}
 function render(){
   syncUrl();
+  const META = {
+    home: ["Senori — Free APK Store | Download Android Apps & Games", "Senori — free APK store. Download Android apps and games as APK files: trending apps, new apps, games and more. No login needed to download."],
+    games: ["Games — Senori Free APK Store", "Download free Android games as APK files from Senori — action, racing, puzzle and more games, updated daily."],
+    tools: ["Tools — Senori Free APK Store", "Download free Android tool apps as APK files from Senori — editors, utilities and productivity tools, updated daily."],
+    videos: ["Videos — Senori", "Watch and upload videos on Senori — Shorts, long videos and live streams from the AIGALAXY channel."],
+    profile: ["Profile — Senori", "Your Senori profile — favourites, downloads and account settings."],
+    about: ["About Senori — Free APK Store", "About Senori, the free APK store by Murshid — what it is, how apps are added and how downloads work."],
+    contact: ["Contact — Senori", "Contact Senori — support, app requests and feedback for the free APK store."],
+    policy: ["Privacy Policy — Senori", "Senori privacy policy — what data is collected, cookies, analytics and your choices."],
+    terms: ["Terms & Conditions — Senori", "Senori terms and conditions for downloading APKs and using the store and videos."],
+    guide: ["Guides — Senori", "Senori guides: how to install APK files, whether APKs are safe, and how to update apps."]
+  };
+  const mk = view === "tabs" ? tab : view;
+  if (META[mk]) setPageMeta(META[mk][0], META[mk][1]);
   const inSub = view !== "tabs";
   $nav.style.display = inSub ? "none" : "";
   document.getElementById("orbP").style.display = inSub ? "none" : "";
