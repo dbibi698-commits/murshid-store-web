@@ -566,6 +566,94 @@ async function doSignOut(){
   try { await firebase.auth().signOut(); } catch(e) { toast(authErrText(e)); }
   render();
 }
+/* Fingerprint login/register (WebAuthn passkey).
+   Register: email + fingerprint. Login: fingerprint only, no email —
+   the device auto-detects the registered account. */
+let fpUser = null;
+try { fpUser = JSON.parse(localStorage.getItem("senori-fp-user") || "null"); } catch(e) { fpUser = null; }
+function b64urlToBuf(v){
+  const pad = "=".repeat((4 - v.length % 4) % 4);
+  const b = atob((v + pad).replace(/-/g, "+").replace(/_/g, "/"));
+  const buf = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) buf[i] = b.charCodeAt(i);
+  return buf.buffer;
+}
+function bufToB64url(buf){
+  const b = new Uint8Array(buf); let s = "";
+  for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+async function fpPost(path, body){
+  const res = await fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(j.error || "Something went wrong. Please try again.");
+  return j;
+}
+function fpSupported(){ return !!(window.PublicKeyCredential && navigator.credentials); }
+async function doFingerprintRegister(){
+  authMsg = ""; authMsgOk = false;
+  const em = document.getElementById("authEmail");
+  const email = em ? em.value.trim() : "";
+  if (!email) { authMsg = "Age email lekho, tarpor fingerprint dao."; render(); return; }
+  if (!fpSupported()) { authMsg = "Ei phone/browser-e fingerprint login support kore na."; render(); return; }
+  try {
+    const opts = await fpPost("/api/fingerprint/register/start", { email: email });
+    opts.challenge = b64urlToBuf(opts.challenge);
+    opts.user.id = b64urlToBuf(opts.user.id);
+    if (opts.excludeCredentials) opts.excludeCredentials = opts.excludeCredentials.map(c => ({ type: c.type, id: b64urlToBuf(c.id), transports: c.transports }));
+    const cred = await navigator.credentials.create({ publicKey: opts });
+    const response = {
+      id: cred.id, rawId: bufToB64url(cred.rawId), type: cred.type,
+      response: {
+        clientDataJSON: bufToB64url(cred.response.clientDataJSON),
+        attestationObject: bufToB64url(cred.response.attestationObject),
+        transports: cred.response.getTransports ? cred.response.getTransports() : []
+      },
+      clientExtensionResults: cred.getClientExtensionResults ? cred.getClientExtensionResults() : {}
+    };
+    const done = await fpPost("/api/fingerprint/register/finish", { response: response });
+    fpUser = { email: done.email, token: done.token };
+    try { localStorage.setItem("senori-fp-user", JSON.stringify(fpUser)); } catch(e) {}
+    toast("Fingerprint account hoye geche — login hoye gela!");
+    render();
+  } catch(e) {
+    authMsg = (e && e.name === "NotAllowedError") ? "Fingerprint cancel hoyeche ba time sesh. Abar try koro." : ((e && e.message) || "Fingerprint register failed.");
+    render();
+  }
+}
+async function doFingerprintLogin(){
+  authMsg = ""; authMsgOk = false;
+  if (!fpSupported()) { authMsg = "Ei phone/browser-e fingerprint login support kore na."; render(); return; }
+  try {
+    const opts = await fpPost("/api/fingerprint/login/start", {});
+    opts.challenge = b64urlToBuf(opts.challenge);
+    opts.allowCredentials = [];
+    const cred = await navigator.credentials.get({ publicKey: opts });
+    const response = {
+      id: cred.id, rawId: bufToB64url(cred.rawId), type: cred.type,
+      response: {
+        clientDataJSON: bufToB64url(cred.response.clientDataJSON),
+        authenticatorData: bufToB64url(cred.response.authenticatorData),
+        signature: bufToB64url(cred.response.signature),
+        userHandle: cred.response.userHandle ? bufToB64url(cred.response.userHandle) : null
+      },
+      clientExtensionResults: cred.getClientExtensionResults ? cred.getClientExtensionResults() : {}
+    };
+    const done = await fpPost("/api/fingerprint/login/finish", { response: response });
+    fpUser = { email: done.email, token: done.token };
+    try { localStorage.setItem("senori-fp-user", JSON.stringify(fpUser)); } catch(e) {}
+    toast("Fingerprint diye login hoye gela!");
+    render();
+  } catch(e) {
+    authMsg = (e && e.name === "NotAllowedError") ? "Fingerprint cancel hoyeche ba account paoa jayni. Age register koro." : ((e && e.message) || "Fingerprint login failed.");
+    render();
+  }
+}
+function doFingerprintSignOut(){
+  fpUser = null;
+  try { localStorage.removeItem("senori-fp-user"); } catch(e) {}
+  render();
+}
 function authCardHtml(){
   if (fbUser) {
     const photo = fbUser.photoURL
@@ -577,6 +665,13 @@ function authCardHtml(){
       + '<p class="sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(fbUser.email || "") + '</p></div></div>'
       + '<button class="widebtn fd press" id="btnSignOut">Sign out</button>'
       + '<p class="sub" style="margin-top:10px">Signed in with the same account as the Murshid Store app. No login is needed to download.</p>';
+  }
+  if (fpUser && fpUser.email) {
+    return '<div class="acctcard"><span class="avatar"><svg width="34" height="34" viewBox="0 0 24 24" fill="#241D4D"><path d="M12,12 C14.2,12 16,10.2 16,8 C16,5.8 14.2,4 12,4 C9.8,4 8,5.8 8,8 C8,10.2 9.8,12 12,12 Z M12,13 C8.7,13 4,14.7 4,18 L4,20 L20,20 L20,18 C20,14.7 15.3,13 12,13 Z"/></svg></span>'
+      + '<div style="min-width:0;padding-left:12px;flex:1"><p class="fd" style="font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(fpUser.email) + '</p>'
+      + '<p class="sub">Fingerprint diye login ache</p></div></div>'
+      + '<button class="widebtn fd press" id="btnFpSignOut">Sign out</button>'
+      + '<p class="sub" style="margin-top:10px">No login is needed to download.</p>';
   }
   const glogo = '<svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
   return '<div class="acctcard" style="display:block">'
@@ -593,6 +688,10 @@ function authCardHtml(){
     + '<button class="widebtn fd press" id="btnEmailAuth">' + (authMode === "up" ? "Create account" : "Sign In") + '</button>'
     + '<div class="divider">or</div>'
     + '<button class="googlebtn fd press" id="btnGoogleAuth">' + glogo + '<span>Sign in with Google</span></button>'
+    + '<div class="divider">or</div>'
+    + (authMode === "up"
+      ? '<button class="widebtn fd press" id="btnFpRegister">👆 Fingerprint diye register</button><p class="sub" style="margin-top:8px">Email lekho, button chap dao, fingerprint dao — account hoye jabe.</p>'
+      : '<button class="widebtn fd press" id="btnFpLogin">👆 Fingerprint diye login</button><p class="sub" style="margin-top:8px">Email lagbe na — sudhu fingerprint dao, account nijei chine nebe.</p>')
     + '</div>';
 }
 function bindAuth(){
@@ -608,6 +707,12 @@ function bindAuth(){
   if (bf) bf.addEventListener("click", doForgot);
   const bo = document.getElementById("btnSignOut");
   if (bo) bo.addEventListener("click", doSignOut);
+  const bfl = document.getElementById("btnFpLogin");
+  if (bfl) bfl.addEventListener("click", doFingerprintLogin);
+  const bfr = document.getElementById("btnFpRegister");
+  if (bfr) bfr.addEventListener("click", doFingerprintRegister);
+  const bfo = document.getElementById("btnFpSignOut");
+  if (bfo) bfo.addEventListener("click", doFingerprintSignOut);
   const ep = document.getElementById("authPass");
   if (ep) ep.addEventListener("keydown", e => { if (e.key === "Enter") doEmailAuth(); });
 }
