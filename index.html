@@ -2199,10 +2199,20 @@ function skeletonHtml(){
   if (!navigator.onLine) showOfflineBar(true);
   $view.innerHTML = "";
   renderNav();
-  const started = Date.now();
+  /* Instant show: render saved apps immediately, refresh in background. */
+  let instantShown = false;
+  if (loadCachedApps()) { routeFromUrl(); hideSplash(); render(); instantShown = true; }
+  else {
+    try {
+      const seed = await (await fetch("/apps.json")).json();
+      if (Array.isArray(seed) && seed.length) { apps = seed; routeFromUrl(); hideSplash(); render(); instantShown = true; }
+    } catch(e){}
+  }
   try {
     await loadApps();
+    if (instantShown) { render(); return; }
   } catch(e) {
+    if (instantShown) return;
     /* Offline? Show the saved apps instead of the error screen. */
     if (loadCachedApps()) {
       hideSplash();
