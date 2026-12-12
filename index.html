@@ -357,6 +357,21 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
   html[data-layout="pc"] .so-inner{max-width:1120px}
   html[data-layout="mobile"] .wrap{max-width:480px}
   html[data-layout="mobile"] .glassnav{max-width:456px}
+  /* Auto layout: PC screen = full PC mode, mobile screen = mobile mode */
+  @media (min-width:900px){
+    html[data-layout="auto"] .wrap,html[data-layout="pc"] .wrap{max-width:1240px;padding-left:24px;padding-right:24px}
+    html[data-layout="auto"] .detailwrap,html[data-layout="pc"] .detailwrap{max-width:1000px}
+    html[data-layout="auto"] .applist,html[data-layout="pc"] .applist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    html[data-layout="auto"] .applist .card,html[data-layout="pc"] .applist .card{margin-bottom:0}
+    html[data-layout="auto"] .glassnav,html[data-layout="pc"] .glassnav{max-width:1216px}
+    html[data-layout="auto"] .so-inner,html[data-layout="pc"] .so-inner{max-width:1240px}
+  }
+  @media (min-width:1500px){
+    html[data-layout="auto"] .wrap,html[data-layout="pc"] .wrap{max-width:1440px}
+    html[data-layout="auto"] .applist,html[data-layout="pc"] .applist{grid-template-columns:1fr 1fr 1fr}
+    html[data-layout="auto"] .glassnav,html[data-layout="pc"] .glassnav{max-width:1416px}
+    html[data-layout="auto"] .so-inner,html[data-layout="pc"] .so-inner{max-width:1440px}
+  }
   /* Mac mode: frosted window look */
   html[data-layout="mac"]{--bg:#E8E6F0;--aurora:#DCD8EA;--card:rgba(255,255,255,.72);--text:#1D1D2B;--muted:#5A5A6E;--hint:#8A8A9E;--divider:rgba(29,29,43,.12);--accent:#FF6B4A;--star:#E8910C;--gold:#B7791F;--searchbg:rgba(255,255,255,.8);--violet:#6D28D9;--tile:#EDE7F6;--ink:#1D1D2B}
   html[data-layout="mac"] body{font-family:-apple-system,'SF Pro Text','Sora',system-ui,sans-serif}
