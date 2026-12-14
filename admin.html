@@ -221,18 +221,24 @@ function renderDevRequests(el, countEl, rows){
     return;
   }
   var pending = rows.filter(function(r){ return r.status === "pending"; }).length;
-  countEl.textContent = rows.length + " requests (" + pending + " pending)";
+  countEl.textContent = pending + " pending requests • " + rows.length + " total";
   el.innerHTML = rows.map(function(r){
     var actions = r.status === "pending"
       ? '<div style="margin-top:8px;display:flex;gap:8px"><button type="button" data-dev-approve="' + esc(r.id) + '">Approve &amp; Publish</button>'
         + '<button type="button" class="ghost" data-dev-reject="' + esc(r.id) + '">Reject</button></div>' : "";
+    var shots = (r.screenshots || []).map(function(u){
+      return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="preview" style="width:72px;height:128px;object-fit:cover;border-radius:8px;margin:4px 4px 0 0"></a>';
+    }).join("");
     return '<div class="row"><div><b>' + esc(r.name) + '</b> v' + esc(r.version)
       + ' <span class="meta">[' + esc(r.status) + ']</span></div>'
+      + '<div><b>From: ' + esc(r.developer_email) + '</b>' + (r.developer_name ? ' (' + esc(r.developer_name) + ')' : "") + '</div>'
       + '<div class="meta">' + esc(r.package_name) + ' &middot; ' + esc(r.category) + ' &middot; ' + esc(r.size_text || "")
-      + ' &middot; by ' + esc(r.developer_name || "") + ' (' + esc(r.developer_email) + ') &middot; ' + esc(fmtTime(r.submitted_at)) + '</div>'
+      + ' &middot; ' + esc(fmtTime(r.submitted_at)) + '</div>'
       + '<div>' + esc(r.description) + '</div>'
-      + '<div class="meta">APK: <a href="' + esc(r.apk_url) + '" target="_blank" rel="noopener">' + esc(r.apk_url) + '</a>'
-      + (r.icon_url ? ' &middot; Icon: <a href="' + esc(r.icon_url) + '" target="_blank" rel="noopener">view</a>' : "") + '</div>'
+      + (r.icon_url ? '<div><img src="' + esc(r.icon_url) + '" alt="icon" style="width:56px;height:56px;border-radius:12px;margin-top:4px"></div>' : "")
+      + (shots ? '<div>' + shots + '</div>' : "")
+      + '<div style="margin-top:8px"><a href="' + esc(r.apk_url) + '" download><button type="button">⬇ Download APK / Check</button></a>'
+      + ' <span class="meta">Download kore install kore check koro, tarpor approve koro.</span></div>'
       + actions + '</div>';
   }).join("");
   el.querySelectorAll("[data-dev-approve]").forEach(function(b){
