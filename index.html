@@ -429,6 +429,42 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
   .fsocial{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
   .hidden{display:none !important}
 
+  /* === Premium polish + developer (2026-12-14) === */
+  @keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes featShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .rail .compact,.applist .card,.featured,.chips{animation:riseIn .45s ease both}
+  .rail .compact:nth-child(2){animation-delay:.04s}.rail .compact:nth-child(3){animation-delay:.08s}
+  .rail .compact:nth-child(4){animation-delay:.12s}.rail .compact:nth-child(5){animation-delay:.16s}
+  .rail .compact:nth-child(6){animation-delay:.2s}
+  .featured{background:linear-gradient(120deg,#01875F,#0B57D0,#7B1FA2,#DB2777);background-size:220% 220%;animation:featShift 9s ease infinite,riseIn .45s ease both;box-shadow:0 18px 40px rgba(11,87,208,.35)}
+  .featured .fbtn{box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .compact .appicon,.compact .icontile{box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .2s ease,box-shadow .2s ease}
+  .compact:hover .appicon,.compact:hover .icontile{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 30px rgba(0,0,0,.34)}
+  .card{transition:background .18s ease,transform .18s ease}
+  .card:hover{background:var(--searchbg)}
+  .card .appicon,.card .icontile{box-shadow:0 6px 16px rgba(0,0,0,.24)}
+  .dlbtn{background:linear-gradient(135deg,#00A878,#01875F);box-shadow:0 6px 16px rgba(1,135,95,.4);transition:transform .15s ease,box-shadow .15s ease}
+  .dlbtn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(1,135,95,.5)}
+  .bigdl{background:linear-gradient(135deg,#00A878,#01875F);box-shadow:0 10px 26px rgba(1,135,95,.45)}
+  .chip{transition:all .18s ease;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .searchpill{transition:box-shadow .2s ease,transform .2s ease}
+  .searchpill:hover{box-shadow:0 4px 18px rgba(0,0,0,.28);transform:translateY(-1px)}
+  .topbar h1{background:linear-gradient(90deg,var(--text),var(--play));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .devhero{border-radius:22px;padding:26px 22px;color:#fff;margin-top:14px;background:linear-gradient(120deg,#0B57D0,#7B1FA2,#DB2777);background-size:220% 220%;animation:featShift 9s ease infinite;box-shadow:0 18px 40px rgba(123,31,162,.35)}
+  .devhero h2{font-size:26px;font-weight:700;line-height:1.15}
+  .devhero p{font-size:14px;opacity:.94;margin-top:8px;line-height:1.5}
+  .devcard{background:var(--card);border:1px solid var(--divider);border-radius:18px;padding:18px;margin-top:16px;box-shadow:0 10px 28px rgba(0,0,0,.16)}
+  html[data-theme="light"] .devcard{background:#fff}
+  .devcard h3{font-size:17px;font-weight:700}
+  .devlabel{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:14px}
+  .devstatus{display:inline-block;font-size:12px;font-weight:700;border-radius:12px;padding:3px 10px}
+  .devstatus.pending{background:rgba(245,166,35,.18);color:#B7791F}
+  .devstatus.approved{background:rgba(1,135,95,.16);color:#01875F}
+  .devstatus.rejected{background:rgba(219,39,119,.14);color:#DB2777}
+  .devrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--divider)}
+  .devrow:last-child{border-bottom:none}
+  @media (prefers-reduced-motion: reduce){.rail .compact,.applist .card,.featured,.chips,.devhero{animation:none}}
+
   /* === Play Store style interface (2026-12-14) === */
   :root{--play:#01875F;--play-soft:rgba(1,135,95,.16)}
   html[data-theme="light"]{--bg:#FFFFFF;--aurora:#FFFFFF;--card:#FFFFFF;--text:#1F1F1F;--muted:#5F6368;--hint:#80868B;--divider:#E0E3E7;--searchbg:#F0F4F9;--violet:#01875F}
@@ -557,7 +593,7 @@ let authMsgOk = false;
 function fbReady(){ return (typeof firebase !== "undefined") && firebase.apps && firebase.apps.length; }
 try {
   firebase.initializeApp(FB_CONFIG);
-  firebase.auth().onAuthStateChanged(u => { fbUser = u; if (view === "tabs" && tab === "profile") render(); });
+  firebase.auth().onAuthStateChanged(u => { fbUser = u; if ((view === "tabs" && tab === "profile") || view === "developer") render(); });
 } catch(e) { /* Firebase CDN blocked: auth stays unavailable, store still works */ }
 function authErrText(e){
   const c = (e && e.code) || "";
@@ -1050,7 +1086,8 @@ function footerHtml(){
     + '<button class="flink press" data-page="terms">Terms</button><span class="fsep">•</span>'
     + '<button class="flink press" data-page="about">About</button><span class="fsep">•</span>'
     + '<button class="flink press" data-page="contact">Contact</button><span class="fsep">•</span>'
-    + '<button class="flink press" data-page="videos">YouTube</button>'
+    + '<button class="flink press" data-page="videos">YouTube</button><span class="fsep">•</span>'
+    + '<button class="flink press" data-page="developer">Developer</button>'
     + '<div class="fguides"><span class="fguide-label fd">Guides:</span> <button class="flink press" data-page="guide-how-to-install-apk">How to install an APK</button><span class="fsep">•</span><button class="flink press" data-page="guide-is-apk-safe">Is an APK safe?</button><span class="fsep">•</span><button class="flink press" data-page="guide-how-to-update-apps">How to update apps</button></div>'
     + '<p class="fcopy">Senori — Murshid Store • Free Android apps &amp; games</p></footer>';
 }
@@ -1063,6 +1100,90 @@ const ABOUT_HTML = `<h3 class="dsec fd">What Senori is</h3><p class="dbody">Seno
 <h3 class="dsec fd">Contact</h3><p class="dbody">Questions, suggestions, or takedown requests: email dbibi698@gmail.com. To report a single app, use the Report button on that app's page. To follow the owner, use the Instagram and YouTube links at the top of the home page.</p>
 <p class="dbody" style="color:var(--muted)">Senori — Murshid Store. Free Android apps and games, and videos from AIGALAXY.</p>`;
 const CONTACT_TEXT = "Questions, suggestions, reports or takedown requests — email dbibi698@gmail.com. Please include the app or video name and a short description of the problem. To report a single app, you can also use the Report button on that app's page. We read every message, but as a one-person store we may take a few days to reply.";
+
+/* ---------- Senori Developer ---------- */
+async function devToken(){
+  if (fbUser) { try { return await fbUser.getIdToken(); } catch(e){} }
+  if (fpUser && fpUser.token) return fpUser.token;
+  return "";
+}
+async function devApi(path, method, body){
+  const token = await devToken();
+  const res = await fetch(API + "/" + path, { method: method || "GET",
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+    body: body ? JSON.stringify(body) : undefined });
+  const t = await res.text();
+  let j = null; try { j = t ? JSON.parse(t) : null; } catch(e){}
+  if (!res.ok) throw new Error((j && j.error) || ("Server error (HTTP " + res.status + ")"));
+  return j;
+}
+let devMine = null, devMsg = "";
+function renderDeveloper(){
+  const me = fbUser ? { name: fbUser.displayName || "", email: fbUser.email || "" }
+    : (fpUser ? { name: "", email: fpUser.email || "" } : null);
+  const cats = CATEGORIES.filter(c => c !== "All").concat(["Apps"]);
+  let html = '<div class="wrap"><main style="padding:8px 0 0">'
+    + '<button class="backbtn fd press" id="btnBack">← Back</button>'
+    + '<div class="devhero"><h2>Senori Developer</h2><p>Publish your Android app on Senori — free. Submit your app, the store owner reviews it, and once approved it goes live for everyone to download.</p></div>';
+  if (!me) {
+    html += '<div class="devcard"><h3>Sign in to publish</h3>'
+      + '<p class="dbody">Use your Senori account — email, Google, or fingerprint. Then come back here to submit your app.</p>'
+      + '<button class="bigdl fd press" id="devSignIn">Sign in / Register</button></div>';
+  } else {
+    html += '<div class="devcard"><h3>Developer profile</h3>'
+      + '<p class="dbody">' + esc(me.name || "Developer") + '<br><span style="color:var(--muted)">' + esc(me.email) + '</span></p></div>'
+      + '<div class="devcard"><h3>Submit your app for review</h3>'
+      + '<label class="devlabel">Your name</label><input class="field" id="devName" value="' + esc(me.name) + '" placeholder="Developer name">'
+      + '<label class="devlabel">App name *</label><input class="field" id="devAppName" placeholder="My App">'
+      + '<label class="devlabel">Package name *</label><input class="field" id="devPkg" placeholder="com.yourname.app">'
+      + '<label class="devlabel">Version *</label><input class="field" id="devVer" placeholder="1.0">'
+      + '<label class="devlabel">Category</label><select class="field" id="devCat">' + cats.map(c => '<option>' + esc(c) + '</option>').join("") + '</select>'
+      + '<label class="devlabel">Size</label><input class="field" id="devSize" placeholder="12 MB">'
+      + '<label class="devlabel">Description *</label><textarea class="field" id="devDesc" rows="4" placeholder="What does your app do?"></textarea>'
+      + '<label class="devlabel">Icon link (https)</label><input class="field" id="devIcon" placeholder="https://.../icon.png">'
+      + '<label class="devlabel">APK download link * (https)</label><input class="field" id="devApk" placeholder="https://.../app.apk">'
+      + '<label class="devlabel">Screenshot links (optional, one per line)</label><textarea class="field" id="devShots" rows="2" placeholder="https://.../shot1.png"></textarea>'
+      + (devMsg ? '<p class="err" style="color:var(--play)">' + esc(devMsg) + '</p>' : '')
+      + '<button class="bigdl fd press" id="devSubmit">Submit for review</button>'
+      + '<p class="note">Only submit apps you own or have permission to publish. The APK stays on your hosting link; Senori lists it after approval.</p></div>'
+      + '<div class="devcard"><h3>My submissions</h3><div id="devMine"><p class="sub">Loading…</p></div></div>';
+  }
+  html += '<div class="devcard"><h3>How it works</h3><p class="dbody">1. Sign in and submit your app with its APK link.<br>2. The owner checks it in the admin panel.<br>3. Approved apps appear on Senori instantly with their own page, ready to download. Rejected apps show the reason here.</p></div>'
+    + footerHtml() + '</main></div>';
+  $view.innerHTML = html;
+  document.getElementById("btnBack").addEventListener("click", () => { wantPush = true; view = "tabs"; tab = "home"; render(); });
+  const si = document.getElementById("devSignIn");
+  if (si) si.addEventListener("click", () => { wantPush = true; view = "tabs"; tab = "profile"; loginAlias = true; render(); window.scrollTo(0,0); });
+  const sub = document.getElementById("devSubmit");
+  if (sub) sub.addEventListener("click", async () => {
+    const v = id => (document.getElementById(id) || {}).value || "";
+    sub.disabled = true; sub.textContent = "Submitting…";
+    try {
+      await devApi("api/developer/submit", "POST", {
+        developer_name: v("devName").trim(), name: v("devAppName").trim(),
+        package_name: v("devPkg").trim(), version: v("devVer").trim(),
+        category: v("devCat"), size_text: v("devSize").trim(),
+        description: v("devDesc").trim(), icon_url: v("devIcon").trim(),
+        apk_url: v("devApk").trim(),
+        screenshots: v("devShots").split("\n").map(x => x.trim()).filter(Boolean)
+      });
+      devMsg = "Submitted! Your app is in the review queue.";
+      devMine = null; render();
+    } catch(e) { devMsg = e.message || "Submit failed."; render(); }
+  });
+  const mineEl = document.getElementById("devMine");
+  if (mineEl) {
+    devApi("api/developer/my").then(rows => {
+      if (!Array.isArray(rows) || !rows.length) { mineEl.innerHTML = '<p class="sub">No submissions yet.</p>'; return; }
+      mineEl.innerHTML = rows.map(r => '<div class="devrow">'
+        + (r.icon_url ? '<img class="appicon" src="' + esc(r.icon_url) + '" alt="" width="44" height="44" style="width:44px;height:44px;border-radius:10px" onerror="this.outerHTML=window.__tile(this.dataset.n,44)" data-n="' + esc(r.name) + '">' : tileHtml(r.name, 44))
+        + '<div style="flex:1;min-width:0"><p style="font-weight:700;font-size:14px">' + esc(r.name) + ' <span style="color:var(--muted);font-weight:500">v' + esc(r.version) + '</span></p>'
+        + '<p class="meta">' + esc(r.package_name) + (r.status_note ? ' • ' + esc(r.status_note) : '') + '</p></div>'
+        + '<span class="devstatus ' + esc(r.status) + '">' + esc(r.status) + '</span></div>').join("");
+    }).catch(e => { mineEl.innerHTML = '<p class="sub">' + esc(e.message || "Could not load submissions.") + '</p>'; });
+  }
+  $view.querySelectorAll("[data-page]").forEach(el => el.addEventListener("click", () => { const pg = el.getAttribute("data-page"); wantPush = true; if (pg === "videos") { view = "tabs"; tab = "videos"; } else if (pg.indexOf("guide-") === 0) { view = "guide"; guideSlug = pg.slice(6); } else { view = pg; } render(); window.scrollTo(0, 0); }));
+}
 function renderGuide(){
   const g = GUIDES[guideSlug] || GUIDES["how-to-install-apk"];
   $view.innerHTML = '<div class="wrap"><main style="padding:8px 4px 0">'
@@ -2194,6 +2315,7 @@ function urlForState(){
   if (view === "terms") return "/terms";
   if (view === "about") return "/about";
   if (view === "contact") return "/contact";
+  if (view === "developer") return "/developer";
   if (tab === "videos") return "/videos";
   if (tab === "games") return "/games";
   if (tab === "tools") return "/tools";
@@ -2237,6 +2359,7 @@ function routeFromUrl(){
   else if (p === "/terms") { view = "terms"; }
   else if (p === "/about") { view = "about"; }
   else if (p === "/contact") { view = "contact"; }
+  else if (p === "/developer") { view = "developer"; }
   else if (p === "/admin" || p === "/admin.html") { view = "tabs"; tab = "home"; }
   else {
     const m = p.match(/^\/(?:app\/)?([A-Za-z0-9][A-Za-z0-9._-]*)$/);
@@ -2265,6 +2388,7 @@ function render(){
     contact: ["Contact — Senori", "Contact Senori — support, app requests and feedback for the free APK store."],
     policy: ["Privacy Policy — Senori", "Senori privacy policy — what data is collected, cookies, analytics and your choices."],
     terms: ["Terms & Conditions — Senori", "Senori terms and conditions for downloading APKs and using the store and videos."],
+    developer: ["Senori Developer — Publish your app", "Senori Developer — publish your Android app on Senori for free. Submit your APK, get reviewed, and go live on the Senori store."],
     guide: ["Guides — Senori", "Senori guides: how to install APK files, whether APKs are safe, and how to update apps."]
   };
   const mk = view === "tabs" ? tab : view;
@@ -2280,6 +2404,7 @@ function render(){
   if (view === "terms") return renderTerms();
   if (view === "about") return renderAbout();
   if (view === "contact") return renderContact();
+  if (view === "developer") return renderDeveloper();
   renderNav();
   if (tab === "home") renderHome();
   else if (tab === "games") renderCategory("Games", "Games", "All apps in the Games category");

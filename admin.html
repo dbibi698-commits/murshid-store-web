@@ -87,6 +87,12 @@ details pre{background:var(--searchbg);border:1px solid var(--divider);border-ra
   <p class="sub">Signed in as <span id="ownerEmail"></span>. Visitors, downloads and reviews from the store backend.</p>
 
   <div class="card">
+    <h2>Developer Requests</h2>
+    <div class="count" id="devCount"></div>
+    <div id="devRequests" class="loading">Loading…</div>
+  </div>
+
+  <div class="card">
     <h2>Visitors</h2>
     <div class="count" id="visitsCount"></div>
     <div id="visits" class="loading">Loading…</div>
@@ -137,12 +143,12 @@ function fbReady(){ return (typeof firebase !== "undefined") && firebase.apps &&
    in this file. The backend (murshid-store-backend) talks to the database. */
 const API = "https://murshid-store-backend.onrender.com";
 
-async function sb(path){
+async function sb(path, opts){
   const headers = { "Content-Type": "application/json" };
-  if (path.indexOf("api/visits") === 0 && fbUser) {
+  if (fbUser) {
     try { headers.Authorization = "Bearer " + await fbUser.getIdToken(); } catch(e){}
   }
-  const res = await fetch(API + "/" + path, { headers: headers });
+  const res = await fetch(API + "/" + path, { method: (opts && opts.method) || "GET", headers: headers, body: opts && opts.body });
   if (!res.ok) throw new Error("HTTP " + res.status);
   const t = await res.text();
   return t ? JSON.parse(t) : null;
@@ -207,6 +213,44 @@ function renderReviews(el, countEl, rows){
   }).join("");
 }
 
+
+function renderDevRequests(el, countEl, rows){
+  if (!rows || !rows.length){
+    countEl.textContent = "0 developer requests";
+    el.innerHTML = '<div class="empty">No developer submissions yet. Developers submit at senori.web.app/developer</div>';
+    return;
+  }
+  var pending = rows.filter(function(r){ return r.status === "pending"; }).length;
+  countEl.textContent = rows.length + " requests (" + pending + " pending)";
+  el.innerHTML = rows.map(function(r){
+    var actions = r.status === "pending"
+      ? '<div style="margin-top:8px;display:flex;gap:8px"><button type="button" data-dev-approve="' + esc(r.id) + '">Approve &amp; Publish</button>'
+        + '<button type="button" class="ghost" data-dev-reject="' + esc(r.id) + '">Reject</button></div>' : "";
+    return '<div class="row"><div><b>' + esc(r.name) + '</b> v' + esc(r.version)
+      + ' <span class="meta">[' + esc(r.status) + ']</span></div>'
+      + '<div class="meta">' + esc(r.package_name) + ' &middot; ' + esc(r.category) + ' &middot; ' + esc(r.size_text || "")
+      + ' &middot; by ' + esc(r.developer_name || "") + ' (' + esc(r.developer_email) + ') &middot; ' + esc(fmtTime(r.submitted_at)) + '</div>'
+      + '<div>' + esc(r.description) + '</div>'
+      + '<div class="meta">APK: <a href="' + esc(r.apk_url) + '" target="_blank" rel="noopener">' + esc(r.apk_url) + '</a>'
+      + (r.icon_url ? ' &middot; Icon: <a href="' + esc(r.icon_url) + '" target="_blank" rel="noopener">view</a>' : "") + '</div>'
+      + actions + '</div>';
+  }).join("");
+  el.querySelectorAll("[data-dev-approve]").forEach(function(b){
+    b.addEventListener("click", async function(){
+      b.disabled = true; b.textContent = "Publishing…";
+      try { await sb("api/developer/approve", { method: "POST", body: JSON.stringify({ id: b.getAttribute("data-dev-approve") }) }); loadLists(); }
+      catch(e){ b.disabled = false; b.textContent = "Approve failed — retry"; }
+    });
+  });
+  el.querySelectorAll("[data-dev-reject]").forEach(function(b){
+    b.addEventListener("click", async function(){
+      b.disabled = true; b.textContent = "Rejecting…";
+      try { await sb("api/developer/reject", { method: "POST", body: JSON.stringify({ id: b.getAttribute("data-dev-reject"), note: "" }) }); loadLists(); }
+      catch(e){ b.disabled = false; b.textContent = "Reject failed — retry"; }
+    });
+  });
+}
+
 async function loadLists(){
   var vEl = document.getElementById("visits"), vC = document.getElementById("visitsCount");
   var dEl = document.getElementById("downloads"), dC = document.getElementById("downloadsCount");
@@ -220,6 +264,9 @@ async function loadLists(){
   renderDownloads(dEl, dC, d);
   var r = await sb("api/reviews?full=1&limit=200").catch(function(){ return null; });
   renderReviews(rEl, rC, r);
+  var devEl = document.getElementById("devRequests"), devC = document.getElementById("devCount");
+  var dev = await sb("api/developer/requests").catch(function(){ return null; });
+  renderDevRequests(devEl, devC, dev);
 }
 
 function authErrText(e){
