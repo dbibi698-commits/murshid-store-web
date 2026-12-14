@@ -948,12 +948,12 @@ async function loadApps(){
   });
   /* Offline PWA: remember the last app list, so the store can open
      with no internet and show the saved apps. */
-  try { localStorage.setItem("ms-apps-cache", JSON.stringify({ savedAt: Date.now(), apps: apps })); } catch(e){}
+  try { localStorage.setItem("ms-apps-cache-v3", JSON.stringify({ savedAt: Date.now(), apps: apps })); } catch(e){}
 }
 
 function loadCachedApps(){
   try {
-    const c = JSON.parse(localStorage.getItem("ms-apps-cache") || "null");
+    const c = JSON.parse(localStorage.getItem("ms-apps-cache-v3") || "null");
     if (c && Array.isArray(c.apps) && c.apps.length) { apps = c.apps; return true; }
   } catch(e){}
   return false;
@@ -2740,13 +2740,17 @@ function skeletonHtml(){
   renderNav();
   /* Instant show: render saved apps immediately, refresh in background. */
   let instantShown = false;
-  if (loadCachedApps()) { routeFromUrl(); hideSplash(); render(); instantShown = true; }
-  else {
-    try {
-      const seed = await (await fetch("/apps.json?v=" + Date.now(), {cache:"no-store"})).json();
-      if (Array.isArray(seed) && seed.length) { apps = seed; routeFromUrl(); hideSplash(); render(); instantShown = true; }
-    } catch(e){}
-  }
+  try { localStorage.removeItem("ms-apps-cache"); } catch(e){}
+  const hadCache = loadCachedApps();
+  if (hadCache) { routeFromUrl(); hideSplash(); render(); instantShown = true; }
+  try {
+    const seed = await (await fetch("/apps.json?v=" + Date.now(), {cache:"no-store"})).json();
+    if (Array.isArray(seed) && seed.length > apps.length) {
+      apps = seed;
+      try { localStorage.setItem("ms-apps-cache-v3", JSON.stringify({ savedAt: Date.now(), apps: apps })); } catch(e){}
+      routeFromUrl(); hideSplash(); render(); instantShown = true;
+    }
+  } catch(e){}
   try {
     await loadApps();
     if (instantShown) { render(); return; }

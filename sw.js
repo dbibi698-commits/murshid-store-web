@@ -5,8 +5,8 @@
    anything that writes data still need internet. */
 "use strict";
 
-const CACHE = "senori-v2";
-const API_CACHE = "senori-api-v2";
+const CACHE = "senori-v3";
+const API_CACHE = "senori-api-v3";
 const VIDEO_CACHE = "senori-videos-offline-v1"; /* videos a visitor explicitly saved for offline viewing */
 const API_ORIGIN = "https://murshid-store-backend.onrender.com";
 const SHELL = ["/", "/index.html", "/app_logo.png", "/manifest.json"];
