@@ -1031,7 +1031,7 @@ function renderHome(){
     + '<div class="chips" role="tablist" aria-label="Categories">' + chips + '</div>'
     + '<h2 class="sec">Suggested for you</h2><div class="rail">' + trending.map(compactHtml).join("") + '</div>'
     + '<h2 class="sec">New &amp; updated</h2><p class="secsub">Fresh apps added to Senori</p><div class="rail">' + newest.map(compactHtml).join("") + '</div>'
-    + '<h2 class="sec">All apps</h2>'
+    + '<h2 class="sec">All apps (' + apps.length + ')</h2>'
     + '<div class="applist" style="margin-top:6px">' + listHtml(list) + '</div>'
     + HOME_CONTENT_HTML + '<p class="note">' + INSTALL_NOTE + '</p>' + footerHtml() + '</main></div>';
   bindCommon();
@@ -2743,7 +2743,7 @@ function skeletonHtml(){
   if (loadCachedApps()) { routeFromUrl(); hideSplash(); render(); instantShown = true; }
   else {
     try {
-      const seed = await (await fetch("/apps.json")).json();
+      const seed = await (await fetch("/apps.json?v=" + Date.now(), {cache:"no-store"})).json();
       if (Array.isArray(seed) && seed.length) { apps = seed; routeFromUrl(); hideSplash(); render(); instantShown = true; }
     } catch(e){}
   }

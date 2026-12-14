@@ -5,8 +5,8 @@
    anything that writes data still need internet. */
 "use strict";
 
-const CACHE = "senori-v1";
-const API_CACHE = "senori-api-v1";
+const CACHE = "senori-v2";
+const API_CACHE = "senori-api-v2";
 const VIDEO_CACHE = "senori-videos-offline-v1"; /* videos a visitor explicitly saved for offline viewing */
 const API_ORIGIN = "https://murshid-store-backend.onrender.com";
 const SHELL = ["/", "/index.html", "/app_logo.png", "/manifest.json"];
@@ -33,7 +33,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== API_CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== API_CACHE && k !== VIDEO_CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -104,6 +104,16 @@ self.addEventListener("fetch", (e) => {
         if (hit) return hit;
         throw err;
       }
+    })());
+    return;
+  }
+
+  /* apps.json seed: network first so new apps show immediately. */
+  if (url.origin === self.location.origin && url.pathname === "/apps.json") {
+    e.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      try { const res = await fetch(req); safePut(cache, req, res); return res; }
+      catch (err) { const hit = await cache.match(req); if (hit) return hit; throw err; }
     })());
     return;
   }
