@@ -1101,7 +1101,7 @@ const ABOUT_HTML = `<h3 class="dsec fd">What Senori is</h3><p class="dbody">Seno
 <p class="dbody" style="color:var(--muted)">Senori — Murshid Store. Free Android apps and games, and videos from AIGALAXY.</p>`;
 const CONTACT_TEXT = "Questions, suggestions, reports or takedown requests — email dbibi698@gmail.com. Please include the app or video name and a short description of the problem. To report a single app, you can also use the Report button on that app's page. We read every message, but as a one-person store we may take a few days to reply.";
 
-/* ---------- Senori Developer ---------- */
+/* ---------- Senori Developer (direct file upload) ---------- */
 async function devToken(){
   if (fbUser) { try { return await fbUser.getIdToken(); } catch(e){} }
   if (fpUser && fpUser.token) return fpUser.token;
@@ -1118,68 +1118,295 @@ async function devApi(path, method, body){
   return j;
 }
 let devMine = null, devMsg = "";
+let devApkFile = null, devIconFile = null, devPreviewFiles = [], devDetected = null, devIconFromApk = false;
+
+/* --- APK auto-detect: read the zip + binary AndroidManifest.xml in the browser --- */
+async function devZipEntries(file){
+  const buf = new Uint8Array(await file.arrayBuffer());
+  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 66000); i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error("not a zip");
+  const count = dv.getUint16(eocd + 10, true);
+  let off = dv.getUint32(eocd + 16, true);
+  const entries = {};
+  const dec = new TextDecoder();
+  for (let n = 0; n < count && off + 46 <= buf.length; n++) {
+    if (dv.getUint32(off, true) !== 0x02014b50) break;
+    const method = dv.getUint16(off + 10, true);
+    const compSize = dv.getUint32(off + 20, true);
+    const nameLen = dv.getUint16(off + 28, true);
+    const extraLen = dv.getUint16(off + 30, true);
+    const commentLen = dv.getUint16(off + 32, true);
+    const localOff = dv.getUint32(off + 42, true);
+    const name = dec.decode(buf.subarray(off + 46, off + 46 + nameLen));
+    entries[name] = { method, compSize, localOff };
+    off += 46 + nameLen + extraLen + commentLen;
+  }
+  async function extract(name){
+    const e = entries[name]; if (!e) return null;
+    const lo = e.localOff;
+    if (dv.getUint32(lo, true) !== 0x04034b50) return null;
+    const nl = dv.getUint16(lo + 26, true), xl = dv.getUint16(lo + 28, true);
+    const start = lo + 30 + nl + xl;
+    const comp = buf.subarray(start, start + e.compSize);
+    if (e.method === 0) return comp.slice();
+    if (e.method === 8 && typeof DecompressionStream !== "undefined") {
+      const stream = new Blob([comp]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    return null;
+  }
+  return { entries, extract };
+}
+function devParseAxml(bytes){
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  if (bytes.length < 8 || dv.getUint16(0, true) !== 0x0003) throw new Error("not axml");
+  let strings = [];
+  const out = {};
+  function readStringPool(off){
+    const headerSize = dv.getUint16(off + 2, true);
+    const count = dv.getUint32(off + 8, true);
+    const flags = dv.getUint32(off + 16, true);
+    const stringsStart = dv.getUint32(off + 20, true);
+    const utf8 = (flags & 0x100) !== 0;
+    const list = [];
+    for (let i = 0; i < count; i++) {
+      let p = off + stringsStart + dv.getUint32(off + headerSize + i * 4, true);
+      if (utf8) {
+        let len = bytes[p++]; if (len & 0x80) p++;
+        len = bytes[p++]; if (len & 0x80) len = ((len & 0x7f) << 8) | bytes[p++];
+        list.push(new TextDecoder().decode(bytes.subarray(p, p + len)));
+      } else {
+        let len = dv.getUint16(p, true); p += 2;
+        if (len & 0x8000) { len = ((len & 0x7fff) << 16) | dv.getUint16(p, true); p += 2; }
+        let s = "";
+        for (let k = 0; k < len; k++) s += String.fromCharCode(dv.getUint16(p + k * 2, true));
+        list.push(s);
+      }
+    }
+    return list;
+  }
+  let off = dv.getUint16(2, true);
+  while (off + 8 <= bytes.length) {
+    const type = dv.getUint16(off, true);
+    const size = dv.getUint32(off + 4, true);
+    if (size < 8) break;
+    if (type === 0x0001) strings = readStringPool(off);
+    else if (type === 0x0102) {
+      const nameIdx = dv.getUint32(off + 20, true);
+      const elName = strings[nameIdx] || "";
+      const attrStart = dv.getUint16(off + 24, true);
+      const attrCount = dv.getUint16(off + 28, true);
+      const attrs = {};
+      for (let i = 0; i < attrCount; i++) {
+        const a = off + 16 + attrStart + i * 20;
+        const aName = strings[dv.getUint32(a + 4, true)] || "";
+        const rawIdx = dv.getUint32(a + 8, true);
+        const dataType = bytes[a + 15];
+        const data = dv.getUint32(a + 16, true);
+        let val = null;
+        if (rawIdx !== 0xffffffff && strings[rawIdx] != null) val = strings[rawIdx];
+        else if (dataType === 0x03) val = strings[data];
+        else if (dataType === 0x10) val = data;
+        else if (dataType === 0x01) val = null;
+        if (aName) attrs[aName] = val;
+      }
+      if (elName === "manifest") {
+        if (attrs.package) out.package_name = String(attrs.package);
+        if (attrs.versionName) out.version = String(attrs.versionName);
+        if (attrs.versionCode != null) out.version_code = Number(attrs.versionCode) || 0;
+      }
+      if (elName === "application" && attrs.label && typeof attrs.label === "string" && !attrs.label.startsWith("@")) {
+        out.name = attrs.label;
+      }
+    }
+    off += size;
+  }
+  return out;
+}
+async function devDetectApk(file){
+  const zip = await devZipEntries(file);
+  const manifest = await zip.extract("AndroidManifest.xml");
+  if (!manifest) throw new Error("no manifest");
+  const info = devParseAxml(manifest);
+  let iconBlob = null;
+  const iconNames = Object.keys(zip.entries)
+    .filter(n => /(^|\/)(ic_launcher|icon)[^/]*\.(png|webp)$/i.test(n) && !/background|foreground/i.test(n))
+    .sort((a, b) => zip.entries[b].compSize - zip.entries[a].compSize);
+  for (const n of iconNames.slice(0, 4)) {
+    const data = await zip.extract(n);
+    if (data && data.length > 500) { iconBlob = new Blob([data], { type: /\.webp$/i.test(n) ? "image/webp" : "image/png" }); break; }
+  }
+  return { info, iconBlob };
+}
+
+/* --- chunked direct upload to the backend (server stores to GitHub) --- */
+async function devUploadFile(kind, file, filename, onProgress){
+  const start = await devApi("api/developer/upload/start", "POST", { kind, filename: filename || file.name || (kind + ".png"), size: file.size });
+  const chunkSize = start.chunk_size || 8 * 1024 * 1024;
+  const token = await devToken();
+  let sent = 0;
+  while (sent < file.size) {
+    const part = file.slice(sent, Math.min(file.size, sent + chunkSize));
+    const res = await fetch(API + "/api/developer/upload/chunk?id=" + encodeURIComponent(start.upload_id), {
+      method: "POST",
+      headers: { "Content-Type": "application/octet-stream", "Authorization": "Bearer " + token },
+      body: part,
+    });
+    const j = await res.json().catch(() => null);
+    if (!res.ok) throw new Error((j && j.error) || ("Upload failed (HTTP " + res.status + ")"));
+    sent += part.size;
+    if (onProgress) onProgress(sent / file.size);
+  }
+  const fin = await devApi("api/developer/upload/finish", "POST", { upload_id: start.upload_id });
+  return fin.url;
+}
+function devSizeText(bytes){
+  if (bytes >= 1048576) return (bytes / 1048576).toFixed(1).replace(/\.0$/, "") + " MB";
+  return Math.max(1, Math.round(bytes / 1024)) + " KB";
+}
+function devStatusLabel(r){
+  if (r.status === "approved") return "Approved & Published";
+  if (r.status === "rejected") return "Rejected";
+  return "Pending review";
+}
 function renderDeveloper(){
   const me = fbUser ? { name: fbUser.displayName || "", email: fbUser.email || "" }
     : (fpUser ? { name: "", email: fpUser.email || "" } : null);
   const cats = CATEGORIES.filter(c => c !== "All").concat(["Apps"]);
   let html = '<div class="wrap"><main style="padding:8px 0 0">'
     + '<button class="backbtn fd press" id="btnBack">← Back</button>'
-    + '<div class="devhero"><h2>Senori Developer</h2><p>Publish your Android app on Senori — free. Submit your app, the store owner reviews it, and once approved it goes live for everyone to download.</p></div>';
+    + '<div class="devhero"><h2>Senori Developer</h2><p>Publish your Android app on Senori — free. Upload your APK file directly, the store owner reviews it, and once approved it goes live for everyone to download.</p></div>';
   if (!me) {
-    html += '<div class="devcard"><h3>Sign in to publish</h3>'
-      + '<p class="dbody">Use your Senori account — email, Google, or fingerprint. Then come back here to submit your app.</p>'
-      + '<button class="bigdl fd press" id="devSignIn">Sign in / Register</button></div>';
+    html += '<div class="devcard"><h3>Register / sign in to publish</h3>'
+      + '<p class="dbody">Publishing is only for registered developers. Create your Senori account or sign in — email, Google, or fingerprint — then come back here to upload your app.</p>'
+      + '<button class="bigdl fd press" id="devSignIn">Register / Sign in</button></div>';
   } else {
     html += '<div class="devcard"><h3>Developer profile</h3>'
       + '<p class="dbody">' + esc(me.name || "Developer") + '<br><span style="color:var(--muted)">' + esc(me.email) + '</span></p></div>'
-      + '<div class="devcard"><h3>Submit your app for review</h3>'
+      + '<div class="devcard"><h3>Upload your app for review</h3>'
       + '<label class="devlabel">Your name</label><input class="field" id="devName" value="' + esc(me.name) + '" placeholder="Developer name">'
+      + '<label class="devlabel">APK file * (direct upload, max 200 MB)</label>'
+      + '<input class="field" type="file" id="devApkFile" accept=".apk,application/vnd.android.package-archive">'
+      + '<p class="note" id="devApkInfo">' + (devApkFile ? esc(devApkFile.name) + " • " + devSizeText(devApkFile.size) : "Choose the .apk file from your phone or computer. No download links.") + '</p>'
       + '<label class="devlabel">App name *</label><input class="field" id="devAppName" placeholder="My App">'
       + '<label class="devlabel">Package name *</label><input class="field" id="devPkg" placeholder="com.yourname.app">'
       + '<label class="devlabel">Version *</label><input class="field" id="devVer" placeholder="1.0">'
       + '<label class="devlabel">Category</label><select class="field" id="devCat">' + cats.map(c => '<option>' + esc(c) + '</option>').join("") + '</select>'
-      + '<label class="devlabel">Size</label><input class="field" id="devSize" placeholder="12 MB">'
       + '<label class="devlabel">Description *</label><textarea class="field" id="devDesc" rows="4" placeholder="What does your app do?"></textarea>'
-      + '<label class="devlabel">Icon link (https)</label><input class="field" id="devIcon" placeholder="https://.../icon.png">'
-      + '<label class="devlabel">APK download link * (https)</label><input class="field" id="devApk" placeholder="https://.../app.apk">'
-      + '<label class="devlabel">Screenshot links (optional, one per line)</label><textarea class="field" id="devShots" rows="2" placeholder="https://.../shot1.png"></textarea>'
+      + '<label class="devlabel">App icon (PNG/JPG/WebP, max 5 MB)</label>'
+      + '<input class="field" type="file" id="devIconFile" accept="image/png,image/jpeg,image/webp">'
+      + '<p class="note" id="devIconInfo">' + (devIconFile ? (devIconFromApk ? "Icon taken from your APK automatically — choose a file to change it." : esc(devIconFile.name || "Icon selected")) : "If you do not choose one, Senori tries to take the icon from your APK.") + '</p>'
+      + '<label class="devlabel">Preview screenshots (up to 5 images, max 10 MB each)</label>'
+      + '<input class="field" type="file" id="devPreviewFiles" accept="image/png,image/jpeg,image/webp" multiple>'
+      + '<p class="note" id="devPreviewInfo">' + (devPreviewFiles.length ? devPreviewFiles.length + " preview image(s) selected" : "Show users how your app looks.") + '</p>'
+      + '<div id="devProgressWrap" style="display:none;margin-top:14px"><div style="height:10px;border-radius:6px;background:var(--searchbg);overflow:hidden"><div id="devProgressBar" style="height:100%;width:0%;background:linear-gradient(90deg,#00A878,#0B57D0);transition:width .2s"></div></div><p class="note" id="devProgressText"></p></div>'
       + (devMsg ? '<p class="err" style="color:var(--play)">' + esc(devMsg) + '</p>' : '')
-      + '<button class="bigdl fd press" id="devSubmit">Submit for review</button>'
-      + '<p class="note">Only submit apps you own or have permission to publish. The APK stays on your hosting link; Senori lists it after approval.</p></div>'
-      + '<div class="devcard"><h3>My submissions</h3><div id="devMine"><p class="sub">Loading…</p></div></div>';
+      + '<button class="bigdl fd press" id="devSubmit">Upload &amp; submit for review</button>'
+      + '<p class="note">Only upload apps you own or have permission to publish. Your files are stored by Senori and listed after approval.</p></div>'
+      + '<div class="devcard"><h3>My submissions — status</h3><div id="devMine"><p class="sub">Loading…</p></div></div>';
   }
-  html += '<div class="devcard"><h3>How it works</h3><p class="dbody">1. Sign in and submit your app with its APK link.<br>2. The owner checks it in the admin panel.<br>3. Approved apps appear on Senori instantly with their own page, ready to download. Rejected apps show the reason here.</p></div>'
+  html += '<div class="devcard"><h3>How it works</h3><p class="dbody">1. Register / sign in, then upload your APK file, icon and preview screenshots here. App name, package and version are detected from the APK automatically.<br>2. The owner checks it in the admin panel.<br>3. Watch the status above: Pending review → Approved &amp; Published (with your store link) or Rejected with the reason.</p></div>'
     + footerHtml() + '</main></div>';
   $view.innerHTML = html;
   document.getElementById("btnBack").addEventListener("click", () => { wantPush = true; view = "tabs"; tab = "home"; render(); });
   const si = document.getElementById("devSignIn");
   if (si) si.addEventListener("click", () => { wantPush = true; view = "tabs"; tab = "profile"; loginAlias = true; render(); window.scrollTo(0,0); });
+  const apkInput = document.getElementById("devApkFile");
+  if (apkInput) apkInput.addEventListener("change", async () => {
+    const f = apkInput.files && apkInput.files[0];
+    if (!f) return;
+    devApkFile = f; devDetected = null;
+    const info = document.getElementById("devApkInfo");
+    info.textContent = f.name + " • " + devSizeText(f.size) + " — detecting app details…";
+    try {
+      const { info: det, iconBlob } = await devDetectApk(f);
+      devDetected = det;
+      const set = (id, val) => { const el = document.getElementById(id); if (el && val) el.value = val; };
+      set("devAppName", det.name);
+      set("devPkg", det.package_name);
+      set("devVer", det.version);
+      if (iconBlob && !devIconFile) {
+        devIconFile = new File([iconBlob], "icon.png", { type: iconBlob.type });
+        devIconFromApk = true;
+        document.getElementById("devIconInfo").textContent = "Icon taken from your APK automatically — choose a file to change it.";
+      }
+      const got = [det.name, det.package_name, det.version].filter(Boolean).length;
+      info.textContent = f.name + " • " + devSizeText(f.size) + (got
+        ? " — detected automatically: " + [det.name, det.package_name, det.version ? "v" + det.version : ""].filter(Boolean).join(" • ") + ". You can edit below."
+        : " — could not detect details, please type app name, package and version below.");
+    } catch(e) {
+      info.textContent = f.name + " • " + devSizeText(f.size) + " — could not detect details from this APK, please type app name, package and version below.";
+    }
+  });
+  const iconInput = document.getElementById("devIconFile");
+  if (iconInput) iconInput.addEventListener("change", () => {
+    const f = iconInput.files && iconInput.files[0];
+    if (!f) return;
+    devIconFile = f; devIconFromApk = false;
+    document.getElementById("devIconInfo").textContent = f.name + " • " + devSizeText(f.size);
+  });
+  const prevInput = document.getElementById("devPreviewFiles");
+  if (prevInput) prevInput.addEventListener("change", () => {
+    devPreviewFiles = Array.from(prevInput.files || []).slice(0, 5);
+    document.getElementById("devPreviewInfo").textContent = devPreviewFiles.length + " preview image(s) selected";
+  });
   const sub = document.getElementById("devSubmit");
   if (sub) sub.addEventListener("click", async () => {
-    const v = id => (document.getElementById(id) || {}).value || "";
-    sub.disabled = true; sub.textContent = "Submitting…";
+    const v = id => ((document.getElementById(id) || {}).value || "").trim();
+    const bar = document.getElementById("devProgressBar");
+    const ptext = document.getElementById("devProgressText");
+    const pwrap = document.getElementById("devProgressWrap");
+    const progress = (label, frac) => { pwrap.style.display = "block"; bar.style.width = Math.round(frac * 100) + "%"; ptext.textContent = label + " " + Math.round(frac * 100) + "%"; };
     try {
+      if (!devApkFile) throw new Error("Please choose your APK file first.");
+      if (!v("devAppName")) throw new Error("App name is required.");
+      if (!v("devPkg")) throw new Error("Package name is required.");
+      if (!v("devVer")) throw new Error("Version is required.");
+      if (!v("devDesc")) throw new Error("Description is required.");
+      sub.disabled = true; sub.textContent = "Uploading…";
+      const apkUrl = await devUploadFile("apk", devApkFile, devApkFile.name, f => progress("Uploading APK…", f * 0.8));
+      let iconUrl = "";
+      if (devIconFile) iconUrl = await devUploadFile("icon", devIconFile, devIconFile.name || "icon.png", f => progress("Uploading icon…", 0.8 + f * 0.08));
+      const shots = [];
+      for (let i = 0; i < devPreviewFiles.length; i++) {
+        shots.push(await devUploadFile("preview", devPreviewFiles[i], devPreviewFiles[i].name, f => progress("Uploading preview " + (i + 1) + "/" + devPreviewFiles.length + "…", 0.88 + ((i + f) / Math.max(1, devPreviewFiles.length)) * 0.1)));
+      }
+      progress("Submitting for review…", 0.99);
       await devApi("api/developer/submit", "POST", {
-        developer_name: v("devName").trim(), name: v("devAppName").trim(),
-        package_name: v("devPkg").trim(), version: v("devVer").trim(),
-        category: v("devCat"), size_text: v("devSize").trim(),
-        description: v("devDesc").trim(), icon_url: v("devIcon").trim(),
-        apk_url: v("devApk").trim(),
-        screenshots: v("devShots").split("\n").map(x => x.trim()).filter(Boolean)
+        developer_name: v("devName"), name: v("devAppName"),
+        package_name: v("devPkg"), version: v("devVer"),
+        version_code: (devDetected && devDetected.version_code) || 0,
+        category: v("devCat"), size_text: devSizeText(devApkFile.size),
+        description: v("devDesc"), icon_url: iconUrl,
+        apk_url: apkUrl, screenshots: shots
       });
-      devMsg = "Submitted! Your app is in the review queue.";
+      devMsg = "Submitted! Your app is in the review queue — watch its status below.";
+      devApkFile = null; devIconFile = null; devPreviewFiles = []; devDetected = null; devIconFromApk = false;
       devMine = null; render();
-    } catch(e) { devMsg = e.message || "Submit failed."; render(); }
+    } catch(e) {
+      sub.disabled = false; sub.textContent = "Upload & submit for review";
+      pwrap.style.display = "none";
+      devMsg = e.message || "Submit failed.";
+      const errEl = document.querySelector(".devcard .err");
+      if (errEl) errEl.textContent = devMsg;
+      else { const p = document.createElement("p"); p.className = "err"; p.style.color = "var(--play)"; p.textContent = devMsg; sub.parentNode.insertBefore(p, sub); }
+    }
   });
   const mineEl = document.getElementById("devMine");
   if (mineEl) {
     devApi("api/developer/my").then(rows => {
-      if (!Array.isArray(rows) || !rows.length) { mineEl.innerHTML = '<p class="sub">No submissions yet.</p>'; return; }
+      if (!Array.isArray(rows) || !rows.length) { mineEl.innerHTML = '<p class="sub">No submissions yet. Upload your first app above.</p>'; return; }
       mineEl.innerHTML = rows.map(r => '<div class="devrow">'
         + (r.icon_url ? '<img class="appicon" src="' + esc(r.icon_url) + '" alt="" width="44" height="44" style="width:44px;height:44px;border-radius:10px" onerror="this.outerHTML=window.__tile(this.dataset.n,44)" data-n="' + esc(r.name) + '">' : tileHtml(r.name, 44))
         + '<div style="flex:1;min-width:0"><p style="font-weight:700;font-size:14px">' + esc(r.name) + ' <span style="color:var(--muted);font-weight:500">v' + esc(r.version) + '</span></p>'
-        + '<p class="meta">' + esc(r.package_name) + (r.status_note ? ' • ' + esc(r.status_note) : '') + '</p></div>'
-        + '<span class="devstatus ' + esc(r.status) + '">' + esc(r.status) + '</span></div>').join("");
+        + '<p class="meta">' + esc(r.package_name) + (r.status_note ? ' • ' + esc(r.status_note) : '') + '</p>'
+        + (r.status === "approved" ? '<p class="meta"><a href="/app/' + esc(slugify(r.name)) + '" style="color:var(--play);font-weight:700">View on Senori store →</a></p>' : '')
+        + '</div>'
+        + '<span class="devstatus ' + esc(r.status) + '">' + esc(devStatusLabel(r)) + '</span></div>').join("");
     }).catch(e => { mineEl.innerHTML = '<p class="sub">' + esc(e.message || "Could not load submissions.") + '</p>'; });
   }
   $view.querySelectorAll("[data-page]").forEach(el => el.addEventListener("click", () => { const pg = el.getAttribute("data-page"); wantPush = true; if (pg === "videos") { view = "tabs"; tab = "videos"; } else if (pg.indexOf("guide-") === 0) { view = "guide"; guideSlug = pg.slice(6); } else { view = pg; } render(); window.scrollTo(0, 0); }));
