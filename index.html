@@ -432,7 +432,7 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
   /* === Premium polish + developer (2026-12-14) === */
   @keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
   @keyframes featShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-  .rail .compact,.applist .card,.featured,.chips{animation:riseIn .45s ease both}
+  .rail .compact,.featured,.chips{animation:riseIn .45s ease both}
   .rail .compact:nth-child(2){animation-delay:.04s}.rail .compact:nth-child(3){animation-delay:.08s}
   .rail .compact:nth-child(4){animation-delay:.12s}.rail .compact:nth-child(5){animation-delay:.16s}
   .rail .compact:nth-child(6){animation-delay:.2s}
@@ -965,7 +965,7 @@ function showOfflineBar(show){
 
 function iconHtml(app, size){
   const r = Math.round(size * .22), fs = Math.round(size * .42);
-  if (app.icon_url) return '<img class="appicon" src="' + esc(app.icon_url) + '" alt="" width="' + size + '" height="' + size + '" style="width:' + size + 'px;height:' + size + 'px;border-radius:' + r + 'px" onerror="this.outerHTML=window.__tile(this.dataset.n,' + size + ')" data-n="' + esc(app.name) + '">';
+  if (app.icon_url) return '<img class="appicon" loading="lazy" decoding="async" src="' + esc(app.icon_url) + '" alt="" width="' + size + '" height="' + size + '" style="width:' + size + 'px;height:' + size + 'px;border-radius:' + r + 'px" onerror="this.outerHTML=window.__tile(this.dataset.n,' + size + ')" data-n="' + esc(app.name) + '">';
   return tileHtml(app.name, size);
 }
 function tileHtml(name, size){
@@ -996,7 +996,29 @@ function compactHtml(app){
     + '<p class="dls">' + esc(app.size_text || "") + '</p></div>';
 }
 function emptyHtml(){ return '<p class="empty">No apps yet. Upload the first app from the Admin app.</p>'; }
-function listHtml(list){ return list.length ? list.map(cardHtml).join("") : emptyHtml(); }
+let __lazyList = [], __lazyIdx = 0, __lazyObs = null;
+function listHtml(list){
+  if (!list.length) return emptyHtml();
+  __lazyList = list; __lazyIdx = Math.min(48, list.length);
+  return list.slice(0, __lazyIdx).map(cardHtml).join("")
+    + (__lazyIdx < list.length ? '<div id="lazySentinel" style="height:1px"></div>' : "");
+}
+function bindLazy(){
+  const sent = document.getElementById("lazySentinel");
+  if (!sent) return;
+  if (__lazyObs) __lazyObs.disconnect();
+  __lazyObs = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return;
+    const next = __lazyList.slice(__lazyIdx, __lazyIdx + 48);
+    __lazyIdx += next.length;
+    const tmp = document.createElement("div");
+    tmp.innerHTML = next.map(cardHtml).join("");
+    bindCards(tmp);
+    while (tmp.firstChild) sent.parentNode.insertBefore(tmp.firstChild, sent);
+    if (__lazyIdx >= __lazyList.length) { __lazyObs.disconnect(); sent.remove(); }
+  }, { rootMargin: "900px" });
+  __lazyObs.observe(sent);
+}
 
 const IG_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#E1306C" stroke="none"/></svg>';
 const YT_SVG = '<svg width="20" height="20" viewBox="0 0 24 24"><path fill="#FF0000" d="M23 12s0-3.9-.5-5.6c-.3-1-1-1.7-2-2C18.9 4 12 4 12 4s-6.9 0-8.5.4c-1 .3-1.7 1-2 2C1 8.1 1 12 1 12s0 3.9.5 5.6c.3 1 1 1.7 2 2 1.6.4 8.5.4 8.5.4s6.9 0 8.5-.4c1-.3 1.7-1 2-2 .5-1.7.5-5.6.5-5.6z"/><path fill="#fff" d="M10 15.5v-7l6 3.5-6 3.5z"/></svg>';
@@ -1710,6 +1732,7 @@ function bindCards(root){
 }
 function bindCommon(){
   bindCards($view);
+  bindLazy();
   const s = document.getElementById("btnSearch");
   if (s) s.addEventListener("click", openSearchOverlay);
   const st = document.getElementById("btnSettings");
@@ -2707,7 +2730,7 @@ function runOverlaySearch(q){
   const res = apps.filter(a => a.name.toLowerCase().includes(query) || catName(a.category).toLowerCase().includes(query) || a.package_name.toLowerCase().includes(query));
   hint.textContent = "";
   count.textContent = res.length ? res.length + " result" + (res.length === 1 ? "" : "s") + " for \u201c" + q.trim() + "\u201d" : "";
-  box.innerHTML = res.length ? res.map(cardHtml).join("") : '<p class="empty">No apps match your search.</p>';
+  box.innerHTML = res.length ? res.slice(0, 60).map(cardHtml).join("") : '<p class="empty">No apps match your search.</p>';
   bindCards(box);
   box.querySelectorAll("[data-open]").forEach(el => el.addEventListener("click", closeSearchOverlay));
 }
@@ -2744,7 +2767,8 @@ function skeletonHtml(){
   const hadCache = loadCachedApps();
   if (hadCache) { routeFromUrl(); hideSplash(); render(); instantShown = true; }
   try {
-    const seed = await (await fetch("/apps.json?v=" + Date.now(), {cache:"no-store"})).json();
+    if (hadCache) throw new Error("cache shown");
+    const seed = await (await fetch("/apps.json?v=" + Date.now())).json();
     if (Array.isArray(seed) && seed.length > apps.length) {
       apps = seed;
       try { localStorage.setItem("ms-apps-cache-v3", JSON.stringify({ savedAt: Date.now(), apps: apps })); } catch(e){}
@@ -2752,8 +2776,9 @@ function skeletonHtml(){
     }
   } catch(e){}
   try {
+    const countBefore = apps.length;
     await loadApps();
-    if (instantShown) { render(); return; }
+    if (instantShown) { if (apps.length !== countBefore) render(); return; }
   } catch(e) {
     if (instantShown) return;
     /* Offline? Show the saved apps instead of the error screen. */
