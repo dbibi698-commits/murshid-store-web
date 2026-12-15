@@ -984,10 +984,25 @@ function showOfflineBar(show){
   if (b) b.hidden = !show;
 }
 
+const ICON_FALLBACK = {
+  "KineMaster MOD": "https://xiwlocrclppinyzlboip.supabase.co/storage/v1/object/public/store-apks/icons/com.nexstreaming.app.kinemasterfree_36869.png",
+  "Instagram MOD": "https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.instagram.lite.png",
+  "Picsart MOD": "https://xiwlocrclppinyzlboip.supabase.co/storage/v1/object/public/store-apks/icons/com.picsart.studio_993831206.png",
+  "YouTube MOD": "https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.google.android.youtube.png"
+};
+function iconSrc(u){
+  if (!u || u.indexOf("senori.web.app") >= 0) return u;
+  return "https://wsrv.nl/?url=" + encodeURIComponent(u) + "&w=128&h=128&fit=cover&output=webp&q=75";
+}
+window.__iconErr = function(img, size){
+  const orig = img.dataset.orig;
+  if (orig && img.src !== orig) { img.src = orig; img.dataset.orig = ""; return; }
+  img.outerHTML = window.__tile(img.dataset.n, size);
+};
 function iconHtml(app, size){
-  if (typeof LOW_END !== "undefined" && LOW_END) return tileHtml(app.name, size);
   const r = Math.round(size * .22), fs = Math.round(size * .42);
-  if (app.icon_url) return '<img class="appicon" loading="lazy" decoding="async" src="' + esc(app.icon_url) + '" alt="" width="' + size + '" height="' + size + '" style="width:' + size + 'px;height:' + size + 'px;border-radius:' + r + 'px" onerror="this.outerHTML=window.__tile(this.dataset.n,' + size + ')" data-n="' + esc(app.name) + '">';
+  const u = ICON_FALLBACK[app.name] || app.icon_url;
+  if (u) return '<img class="appicon" loading="lazy" decoding="async" src="' + esc(iconSrc(u)) + '" data-orig="' + esc(u) + '" alt="" width="' + size + '" height="' + size + '" style="width:' + size + 'px;height:' + size + 'px;border-radius:' + r + 'px" onerror="window.__iconErr(this,' + size + ')" data-n="' + esc(app.name) + '">';
   return tileHtml(app.name, size);
 }
 function tileHtml(name, size){
