@@ -997,10 +997,31 @@ function compactHtml(app){
     + '<p class="dls">' + esc(app.size_text || "") + '</p></div>';
 }
 function emptyHtml(){ return '<p class="empty">No apps yet. Upload the first app from the Admin app.</p>'; }
+const FAMOUS = ["youtube","instagram","tiktok","whatsapp","facebook","netflix","spotify","capcut","pubg","free fire","minecraft","telegram","snapchat","mx player","vlc","picsart","lightroom","kinemaster","remini","mobile legends","shadow fight","dream league","google maps"];
+function appPrio(a){
+  if (a.category === "Mod") return 0;
+  const n = String(a.name || "").toLowerCase();
+  return FAMOUS.some(f => n.indexOf(f) === 0) ? 1 : 2;
+}
+function sortPriority(list){
+  return list.map((a, i) => [appPrio(a), i, a]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map(x => x[2]);
+}
+/* How many apps this phone can show smoothly at once. */
+function devicePageSize(){
+  const mem = navigator.deviceMemory || 4, cores = navigator.hardwareConcurrency || 4;
+  let n = 36;
+  if (mem <= 2 || cores <= 4) n = 20;
+  else if (mem >= 6 && cores >= 8) n = 60;
+  if (Math.min(screen.width || 360, 900) >= 700) n = Math.round(n * 1.5);
+  const et = (navigator.connection || {}).effectiveType;
+  if (et === "2g" || et === "slow-2g") n = Math.min(n, 16);
+  return n;
+}
+const PAGE_SIZE = devicePageSize();
 let __lazyList = [], __lazyIdx = 0, __lazyObs = null;
 function listHtml(list){
   if (!list.length) return emptyHtml();
-  __lazyList = list; __lazyIdx = Math.min(48, list.length);
+  __lazyList = list; __lazyIdx = Math.min(PAGE_SIZE, list.length);
   return list.slice(0, __lazyIdx).map(cardHtml).join("")
     + (__lazyIdx < list.length ? '<div id="lazySentinel" style="height:1px"></div>' : "");
 }
@@ -1010,7 +1031,7 @@ function bindLazy(){
   if (__lazyObs) __lazyObs.disconnect();
   __lazyObs = new IntersectionObserver(es => {
     if (!es[0].isIntersecting) return;
-    const next = __lazyList.slice(__lazyIdx, __lazyIdx + 48);
+    const next = __lazyList.slice(__lazyIdx, __lazyIdx + PAGE_SIZE);
     __lazyIdx += next.length;
     const tmp = document.createElement("div");
     tmp.innerHTML = next.map(cardHtml).join("");
@@ -1037,7 +1058,7 @@ function topHtml(){
 }
 
 function renderHome(){
-  const trending = [...apps].sort((a, b) => b.rating_count - a.rating_count || (b.rating_avg || 0) - (a.rating_avg || 0)).slice(0, 12);
+  const trending = sortPriority([...apps]).slice(0, 12);
   const newest = [...apps].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).slice(0, 12);
   const list = chip === "All" ? apps : apps.filter(a => a.category === chip || (chip === "Tools" && a.category === "Illegal"));
   const chips = CATEGORIES.map(c => {
@@ -1054,7 +1075,7 @@ function renderHome(){
     + '<div class="chips" role="tablist" aria-label="Categories">' + chips + '</div>'
     + '<h2 class="sec">Suggested for you</h2><div class="rail">' + trending.map(compactHtml).join("") + '</div>'
     + '<h2 class="sec">New &amp; updated</h2><p class="secsub">Fresh apps added to Senori</p><div class="rail">' + newest.map(compactHtml).join("") + '</div>'
-    + '<h2 class="sec">All apps (' + (totalApps || apps.length) + ')</h2>'
+    + '<h2 class="sec">All apps (' + (totalApps || apps.length) + ')</h2><p class="secsub">Premium, MOD, YouTube, Instagram, TikTok first</p>'
     + '<div class="applist" style="margin-top:6px">' + listHtml(list) + '</div>'
     + HOME_CONTENT_HTML + '<p class="note">' + INSTALL_NOTE + '</p>' + footerHtml() + '</main></div>';
   bindCommon();
@@ -2728,7 +2749,7 @@ function runOverlaySearch(q){
   const count = document.getElementById("soCount");
   const query = q.trim().toLowerCase();
   if (!query) { box.innerHTML = ""; count.textContent = ""; hint.textContent = apps.length ? "Search " + apps.length + " apps \u2014 try a name, category or package." : "Type to search the store."; return; }
-  const res = apps.filter(a => a.name.toLowerCase().includes(query) || catName(a.category).toLowerCase().includes(query) || a.package_name.toLowerCase().includes(query));
+  const res = sortPriority(apps.filter(a => a.name.toLowerCase().includes(query) || catName(a.category).toLowerCase().includes(query) || a.package_name.toLowerCase().includes(query)));
   hint.textContent = "";
   count.textContent = res.length ? res.length + " result" + (res.length === 1 ? "" : "s") + " for \u201c" + q.trim() + "\u201d" : "";
   box.innerHTML = res.length ? res.slice(0, 60).map(cardHtml).join("") : '<p class="empty">No apps match your search.</p>';
@@ -2768,7 +2789,7 @@ function skeletonHtml(){
   try {
     const c = JSON.parse(localStorage.getItem("ms-apps-lite") || "null");
     if (c && Array.isArray(c.apps) && c.apps.length) {
-      apps = c.apps; totalApps = c.total || c.apps.length;
+      apps = sortPriority(c.apps); totalApps = c.total || c.apps.length;
       routeFromUrl(); hideSplash(); render(); instantShown = true;
     }
   } catch(e){}
@@ -2776,7 +2797,7 @@ function skeletonHtml(){
     try {
       const lite = await (await fetch("/apps-lite.json")).json();
       if (lite && Array.isArray(lite.apps) && lite.apps.length) {
-        apps = lite.apps; totalApps = lite.total || lite.apps.length;
+        apps = sortPriority(lite.apps); totalApps = lite.total || lite.apps.length;
         try { localStorage.setItem("ms-apps-lite", JSON.stringify(lite)); } catch(e){}
         routeFromUrl(); hideSplash(); render(); instantShown = true;
       }
@@ -2786,10 +2807,10 @@ function skeletonHtml(){
     try {
       const full = await (await fetch("/apps.json")).json();
       if (Array.isArray(full) && full.length > apps.length) {
-        apps = full.slice().reverse(); totalApps = full.length;
+        apps = sortPriority(full.slice().reverse()); totalApps = full.length;
         if (document.getElementById("lazySentinel") && chip === "All") __lazyList = apps;
         if (view === "detail" && !detailApp) { routeFromUrl(); render(); }
-        const lite = { total: full.length, apps: full.slice(-150).reverse() };
+        const lite = { total: full.length, apps: apps.slice(0, 150) };
         try { localStorage.setItem("ms-apps-lite", JSON.stringify(lite)); } catch(e){}
         if (!instantShown) { routeFromUrl(); hideSplash(); render(); instantShown = true; }
       }
