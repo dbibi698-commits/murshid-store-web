@@ -48,7 +48,7 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
 <link rel="apple-touch-icon" href="/app_logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   /* Murshid Store — Senori web store.
      Same screens as the Android app (v1.1.5 ULTRA): colors, fonts and
@@ -521,8 +521,7 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
   .dot{display:none}
   @media (min-width:900px){.glassnav{max-width:none}}
 </style>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<style>@media (max-width:900px){.orb{display:none!important}.glassnav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.featured,.searchpill{animation:none!important}.card,.compact,.chip,.dlbtn{transition:none!important}}.applist .card{content-visibility:auto;contain-intrinsic-size:auto 84px}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Senori","alternateName":"Murshid Store","url":"https://senori.web.app/"}</script>
 <style>html,body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
 </head>
@@ -591,10 +590,31 @@ let authMode = "in";
 let authMsg = "";
 let authMsgOk = false;
 function fbReady(){ return (typeof firebase !== "undefined") && firebase.apps && firebase.apps.length; }
-try {
-  firebase.initializeApp(FB_CONFIG);
-  firebase.auth().onAuthStateChanged(u => { fbUser = u; if ((view === "tabs" && tab === "profile") || view === "developer") render(); });
-} catch(e) { /* Firebase CDN blocked: auth stays unavailable, store still works */ }
+let fbLoading = null;
+function loadFirebase(){
+  if (fbReady()) return Promise.resolve(true);
+  if (fbLoading) return fbLoading;
+  fbLoading = new Promise(res => {
+    const a = document.createElement("script");
+    a.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js";
+    a.onload = () => {
+      const b = document.createElement("script");
+      b.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js";
+      b.onload = () => {
+        try {
+          firebase.initializeApp(FB_CONFIG);
+          firebase.auth().onAuthStateChanged(u => { fbUser = u; if ((view === "tabs" && tab === "profile") || view === "developer") render(); });
+        } catch(e) {}
+        res(true);
+      };
+      b.onerror = () => res(false);
+      document.head.appendChild(b);
+    };
+    a.onerror = () => res(false);
+    document.head.appendChild(a);
+  });
+  return fbLoading;
+}
 function authErrText(e){
   const c = (e && e.code) || "";
   if (c === "auth/invalid-email") return "Please enter a valid email address.";
@@ -1009,9 +1029,9 @@ function sortPriority(list){
 /* How many apps this phone can show smoothly at once. */
 function devicePageSize(){
   const mem = navigator.deviceMemory || 4, cores = navigator.hardwareConcurrency || 4;
-  let n = 36;
-  if (mem <= 2 || cores <= 4) n = 20;
-  else if (mem >= 6 && cores >= 8) n = 60;
+  let n = 24;
+  if (mem <= 2 || cores <= 4) n = 16;
+  else if (mem >= 6 && cores >= 8) n = 40;
   if (Math.min(screen.width || 360, 900) >= 700) n = Math.round(n * 1.5);
   const et = (navigator.connection || {}).effectiveType;
   if (et === "2g" || et === "slow-2g") n = Math.min(n, 16);
@@ -1037,7 +1057,12 @@ function bindLazy(){
     tmp.innerHTML = next.map(cardHtml).join("");
     bindCards(tmp);
     while (tmp.firstChild) sent.parentNode.insertBefore(tmp.firstChild, sent);
-    if (__lazyIdx >= __lazyList.length) { __lazyObs.disconnect(); sent.remove(); }
+    if (__lazyIdx >= __lazyList.length) {
+      if (totalApps && apps.length < totalApps && window.__ensureFull) {
+        __lazyObs.disconnect();
+        window.__ensureFull().then(() => { __lazyList = chip === "All" ? apps : apps.filter(a => a.category === chip || (chip === "Tools" && a.category === "Illegal")); bindLazy(); });
+      } else { __lazyObs.disconnect(); sent.remove(); }
+    }
   }, { rootMargin: "900px" });
   __lazyObs.observe(sent);
 }
@@ -1088,6 +1113,7 @@ function renderCategory(cat, title, subtitle){
   bindCommon();
 }
 function renderProfile(){
+  if (!fbReady()) loadFirebase();
   const favs = getFavs();
   const favApps = apps.filter(a => favs.includes(a.package_name));
   const hist = getHistory();
@@ -1318,6 +1344,7 @@ function devStatusLabel(r){
   return "Pending review";
 }
 function renderDeveloper(){
+  if (!fbReady()) loadFirebase();
   const me = fbUser ? { name: fbUser.displayName || "", email: fbUser.email || "" }
     : (fpUser ? { name: "", email: fpUser.email || "" } : null);
   const cats = CATEGORIES.filter(c => c !== "All").concat(["Apps"]);
@@ -1761,7 +1788,7 @@ function bindCommon(){
   if (st) st.addEventListener("click", showSettings);
   const r = document.getElementById("btnRefresh");
   if (r) r.addEventListener("click", async () => { $view.innerHTML = ""; try { await loadApps(); render(); } catch(e) { toast(e.message); } });
-  $view.querySelectorAll("[data-chip]").forEach(el => el.addEventListener("click", () => { chip = el.getAttribute("data-chip"); render(); }));
+  $view.querySelectorAll("[data-chip]").forEach(el => el.addEventListener("click", () => { chip = el.getAttribute("data-chip"); render(); if (chip !== "All" && totalApps && apps.length < totalApps && window.__ensureFull) { const c = chip; window.__ensureFull().then(() => { if (chip === c) render(); }); } }));
   $view.querySelectorAll("[data-page]").forEach(el => el.addEventListener("click", () => { const pg = el.getAttribute("data-page"); wantPush = true; if (pg === "videos") { view = "tabs"; tab = "videos"; } else if (pg.indexOf("guide-") === 0) { view = "guide"; guideSlug = pg.slice(6); } else { view = pg; } render(); window.scrollTo(0, 0); }));
 }
 
@@ -2737,6 +2764,7 @@ function openSearchOverlay(){
   count.textContent = "";
   hint.textContent = apps.length ? "Search " + apps.length + " apps \u2014 try a name, category or package." : "Type to search the store.";
   setTimeout(() => input.focus(), 60);
+  if (totalApps && apps.length < totalApps && window.__ensureFull) window.__ensureFull().then(() => { if (searchOpen && input.value.trim()) runOverlaySearch(input.value); });
 }
 function closeSearchOverlay(){
   document.getElementById("searchOverlay").classList.add("hidden");
@@ -2824,7 +2852,8 @@ function skeletonHtml(){
       }
     }
   };
-  if (instantShown) { setTimeout(loadFull, 1500); return; }
+  window.__ensureFull = loadFull;
+  if (instantShown) return;
   await loadFull();
   return;
 })();
