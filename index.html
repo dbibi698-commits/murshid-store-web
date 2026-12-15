@@ -885,6 +885,7 @@ const NAV = [
 ];
 
 let apps = [];
+let totalApps = 0;
 let tab = "home";
 let chip = "All";
 let view = "tabs";           // tabs | detail | policy | terms | about | contact | guide | watch
@@ -1053,7 +1054,7 @@ function renderHome(){
     + '<div class="chips" role="tablist" aria-label="Categories">' + chips + '</div>'
     + '<h2 class="sec">Suggested for you</h2><div class="rail">' + trending.map(compactHtml).join("") + '</div>'
     + '<h2 class="sec">New &amp; updated</h2><p class="secsub">Fresh apps added to Senori</p><div class="rail">' + newest.map(compactHtml).join("") + '</div>'
-    + '<h2 class="sec">All apps (' + apps.length + ')</h2>'
+    + '<h2 class="sec">All apps (' + (totalApps || apps.length) + ')</h2>'
     + '<div class="applist" style="margin-top:6px">' + listHtml(list) + '</div>'
     + HOME_CONTENT_HTML + '<p class="note">' + INSTALL_NOTE + '</p>' + footerHtml() + '</main></div>';
   bindCommon();
@@ -2761,42 +2762,50 @@ function skeletonHtml(){
   if (!navigator.onLine) showOfflineBar(true);
   $view.innerHTML = "";
   renderNav();
-  /* Instant show: render saved apps immediately, refresh in background. */
+  /* Speed: show a tiny lite list first (newest apps), load the full
+     4200-app list quietly in the background. No backend wait on open. */
   let instantShown = false;
-  try { localStorage.removeItem("ms-apps-cache"); } catch(e){}
-  const hadCache = loadCachedApps();
-  if (hadCache) { routeFromUrl(); hideSplash(); render(); instantShown = true; }
   try {
-    if (hadCache) throw new Error("cache shown");
-    const seed = await (await fetch("/apps.json?v=" + Date.now())).json();
-    if (Array.isArray(seed) && seed.length > apps.length) {
-      apps = seed;
-      try { localStorage.setItem("ms-apps-cache-v3", JSON.stringify({ savedAt: Date.now(), apps: apps })); } catch(e){}
+    const c = JSON.parse(localStorage.getItem("ms-apps-lite") || "null");
+    if (c && Array.isArray(c.apps) && c.apps.length) {
+      apps = c.apps; totalApps = c.total || c.apps.length;
       routeFromUrl(); hideSplash(); render(); instantShown = true;
     }
   } catch(e){}
-  try {
-    const countBefore = apps.length;
-    await loadApps();
-    if (instantShown) { if (apps.length !== countBefore) render(); return; }
-  } catch(e) {
-    if (instantShown) return;
-    /* Offline? Show the saved apps instead of the error screen. */
-    if (loadCachedApps()) {
-      hideSplash();
-      showOfflineBar(true);
-      toast("You are offline \u2014 showing saved apps.");
-      routeFromUrl();
-      render();
-      return;
-    }
-    hideSplash();
-    $view.innerHTML = '<div class="wrap"><div style="padding:56px 0;text-align:center"><p class="sub">' + esc(e.message || "The store could not be loaded.") + '</p>'
-      + '<button class="dlbtn fd press" style="margin-top:16px" onclick="location.reload()">Retry</button></div></div>';
-    return;
+  if (!instantShown) {
+    try {
+      const lite = await (await fetch("/apps-lite.json")).json();
+      if (lite && Array.isArray(lite.apps) && lite.apps.length) {
+        apps = lite.apps; totalApps = lite.total || lite.apps.length;
+        try { localStorage.setItem("ms-apps-lite", JSON.stringify(lite)); } catch(e){}
+        routeFromUrl(); hideSplash(); render(); instantShown = true;
+      }
+    } catch(e){}
   }
-  routeFromUrl();
-  hideSplash(); render();
+  const loadFull = async () => {
+    try {
+      const full = await (await fetch("/apps.json")).json();
+      if (Array.isArray(full) && full.length > apps.length) {
+        apps = full.slice().reverse(); totalApps = full.length;
+        if (document.getElementById("lazySentinel") && chip === "All") __lazyList = apps;
+        if (view === "detail" && !detailApp) { routeFromUrl(); render(); }
+        const lite = { total: full.length, apps: full.slice(-150).reverse() };
+        try { localStorage.setItem("ms-apps-lite", JSON.stringify(lite)); } catch(e){}
+        if (!instantShown) { routeFromUrl(); hideSplash(); render(); instantShown = true; }
+      }
+    } catch(e){}
+    if (!instantShown) {
+      try { await loadApps(); totalApps = apps.length; routeFromUrl(); hideSplash(); render(); }
+      catch(e) {
+        hideSplash();
+        $view.innerHTML = '<div class="wrap"><div style="padding:56px 0;text-align:center"><p class="sub">' + esc(e.message || "The store could not be loaded.") + '</p>'
+          + '<button class="dlbtn fd press" style="margin-top:16px" onclick="location.reload()">Retry</button></div></div>';
+      }
+    }
+  };
+  if (instantShown) { setTimeout(loadFull, 1500); return; }
+  await loadFull();
+  return;
 })();
 </script>
 <!-- Cookie consent banner + Terms & Conditions (Senori) -->

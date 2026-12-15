@@ -5,8 +5,8 @@
    anything that writes data still need internet. */
 "use strict";
 
-const CACHE = "senori-v3";
-const API_CACHE = "senori-api-v3";
+const CACHE = "senori-v4";
+const API_CACHE = "senori-api-v4";
 const VIDEO_CACHE = "senori-videos-offline-v1"; /* videos a visitor explicitly saved for offline viewing */
 const API_ORIGIN = "https://murshid-store-backend.onrender.com";
 const SHELL = ["/", "/index.html", "/app_logo.png", "/manifest.json"];
@@ -94,22 +94,19 @@ self.addEventListener("fetch", (e) => {
      first, fall back to the cached shell when offline. */
   if (url.origin === self.location.origin && (req.mode === "navigate" || req.destination === "document")) {
     e.respondWith((async () => {
-      try {
-        const res = await fetch(req);
-        const cache = await caches.open(CACHE);
-        safePut(cache, "/index.html", res);
-        return res;
-      } catch (err) {
-        const hit = await caches.match("/index.html");
-        if (hit) return hit;
-        throw err;
-      }
+      const cache = await caches.open(CACHE);
+      const hit = await cache.match("/index.html");
+      const net = fetch(req).then((res) => { safePut(cache, "/index.html", res); return res; }).catch(() => null);
+      if (hit) return hit;
+      const res = await net;
+      if (res) return res;
+      throw new Error("offline");
     })());
     return;
   }
 
   /* apps.json seed: network first so new apps show immediately. */
-  if (url.origin === self.location.origin && url.pathname === "/apps.json") {
+  if (url.origin === self.location.origin && url.pathname === "/apps.json" || url.pathname === "/apps-lite.json") {
     e.respondWith((async () => {
       const cache = await caches.open(CACHE);
       try { const res = await fetch(req); safePut(cache, req, res); return res; }
