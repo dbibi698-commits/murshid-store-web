@@ -553,7 +553,18 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
     f.setAttribute('scrolling','no'); f.title='Advertisement';
     f.srcdoc='<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:0;overflow:hidden">'
       + '<scr'+'ipt data-cfasync="false">atOptions={\'key\':\'9d672131a9203df95cef88b5a3acce77\',\'format\':\'iframe\',\'height\':250,\'width\':300,\'params\':{}};</scr'+'ipt>'
-      + '<scr'+'ipt data-cfasync="false" src="https://bellnewyork.org/22/9d672131a9203df95cef88b5a3acce77"></scr'+'ipt><!-- PWA Install App (Senori) -->
+      + '<scr'+'ipt data-cfasync="false" src="https://bellnewyork.org/22/9d672131a9203df95cef88b5a3acce77"></scr'+'ipt>'+'</body></html>';
+    el.appendChild(f);
+  }
+  if(el && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ load(); io.disconnect(); } });
+    },{rootMargin:'400px'});
+    io.observe(el);
+  } else { load(); }
+})();
+</script>
+<!-- PWA Install App (Senori) -->
 <style>
 #senoriInstallBtn{position:fixed;right:14px;bottom:86px;z-index:90;display:none;align-items:center;gap:8px;background:var(--accent,#6C5CE7);color:#fff;font-weight:700;font-size:14px;border:none;border-radius:999px;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer}
 #senoriInstallHint{position:fixed;left:12px;right:12px;bottom:86px;z-index:91;display:none;background:var(--card,#1B1930);color:var(--text,#fff);border:1px solid var(--divider,#333);border-radius:14px;padding:14px;font-size:13px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.5)}
@@ -576,17 +587,6 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
     else if(isIOS){hint.innerHTML='Senori install korte: niche <b>Share</b> button chap dao, tarpor <b>Add to Home Screen</b> chap dao.';hint.style.display='block';}
     else{hint.innerHTML='Chrome menu (⋮) theke <b>Install app</b> / <b>Add to Home screen</b> chap dao.';hint.style.display='block';}
   });
-})();
-</script>
-</body></html>';
-    el.appendChild(f);
-  }
-  if(el && 'IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ load(); io.disconnect(); } });
-    },{rootMargin:'400px'});
-    io.observe(el);
-  } else { load(); }
 })();
 </script>
 <script>
