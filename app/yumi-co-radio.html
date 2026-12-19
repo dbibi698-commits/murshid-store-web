@@ -24,4 +24,28 @@ a.home{color:#FFD36A;font-size:14px}</style></head>
 <p class="meta">Version 1.0.0312 &middot; 14.1 MB<br>Category: Apps<br>Free APK download from Senori (Murshid Store). No login needed.</p>
 <a class="dl" href="https://f-droid.org/repo/net.yumicoradio.android_187.apk" download>Download Yumi Co. Radio APK</a>
 <p><a class="home" href="https://senori.web.app/">More free apps on Senori</a></p>
-</div></body></html>
+</div>
+<div style="margin:28px auto 8px;text-align:center" aria-label="Advertisement">
+<p style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin:0 0 6px">Advertisement</p>
+<div id="adBannerSlot" style="width:300px;height:250px;max-width:100%;margin:0 auto;overflow:hidden"></div>
+</div>
+<script>
+(function(){
+  var loaded=false;
+  function load(){
+    if(loaded) return; loaded=true;
+    window.atOptions={'key':'a8a1a7e8b4ac8e5a6d2fe2f6d9c7f7fa','format':'iframe','height':250,'width':300,'params':{}};
+    var s=document.createElement('script');
+    s.src='https://bellnewyork.org/a8/a1/a7e8b4ac8e5a6d2fe2f6d9c7f7fa.js';
+    document.getElementById('adBannerSlot').appendChild(s);
+  }
+  var el=document.getElementById('adBannerSlot');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ load(); io.disconnect(); } });
+    },{rootMargin:'400px'});
+    io.observe(el);
+  } else { load(); }
+})();
+</script>
+</body></html>
