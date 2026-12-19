@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /profile
+Disallow: /developer
 
 Sitemap: https://senori.web.app/sitemap.xml

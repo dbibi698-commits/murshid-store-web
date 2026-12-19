@@ -19,24 +19,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://senori.web.app/profile</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://senori.web.app/login</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://senori.web.app/admin</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://senori.web.app/terms</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>yearly</changefreq>
@@ -65,12 +47,6 @@
     <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://senori.web.app/youtube</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://senori.web.app/guides/how-to-install-apk</loc>
@@ -5797,6 +5773,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/metronome-968</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/minimalsf</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -5936,6 +5918,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/trireme-for-deluge</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/tuner-993</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -6121,6 +6109,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/mahjong-solitaire-1024</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/cubit</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -6230,6 +6224,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/fairy-mahjong</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/minesweeper-1044</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -7153,6 +7153,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/baresip-1198</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/basicsync</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -7855,6 +7861,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/messages-1316</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/nextcloud-news</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -7994,6 +8006,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/openvpn-for-android</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/feeder-1341</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -8743,6 +8761,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/keep-alive-1466</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/neodb-you</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -9031,6 +9055,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/app-1515</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/simpleemail</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -9056,6 +9086,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/shadowsocks</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/shadowsocks-1521</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -10310,6 +10346,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/smartcookieweb</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/app-1731</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -11935,6 +11977,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/app-2002</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/accessibility-button-launcher</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -12410,6 +12458,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/webinspector</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/app-2083</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -13057,6 +13111,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/freeotp-2191</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/launch-minimalist-launcher</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -13262,6 +13322,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/quicktiles</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/candle-2227</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -13610,6 +13676,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/secureyourchats</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/password-generator-2286</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -14317,6 +14389,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/dozeoff-2404</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/clipboard-cleaner</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -14642,6 +14720,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/miracast-shortcut</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/port-knocker-2460</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -15757,6 +15841,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/nudge-2646</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/openwatch</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -16447,6 +16537,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/whisper-2762</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/why-mindful-unlocks</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -16700,6 +16796,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/ausha</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/linwood-butterfly-nightly-2806</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -17150,6 +17252,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/secondsclock</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/shelf-2882</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -18373,6 +18481,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/mirror-3086</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/money-manager-ex</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -18440,6 +18554,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/read-me-offline</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/screen-time-3099</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -19183,6 +19303,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/compass-3223</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/deskilo</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -19849,6 +19975,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/slate-3335</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/veil</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -20269,6 +20401,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/app-3406</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/deepwave-binaural-beats</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -20492,6 +20630,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/my-price-log</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/opentracks-3445</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -20780,6 +20924,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/nocean</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/pockettracker-3494</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -21451,6 +21601,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/pulse-3606</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/brick-blast</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -21470,6 +21626,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/macat</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/app-3611</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -22087,6 +22249,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/scrib-3714</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/taison</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -22603,6 +22771,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/app-3801</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/al-quran-simple</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -22723,6 +22897,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/metronome-3822</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/moldqueen</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -22748,6 +22928,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/chora</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/ciphernotes-3828</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -22915,7 +23101,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/bluetooth-remote-3856</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/focusbuddy</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/inner-breeze-3858</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -23329,6 +23527,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/flare-3927</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/greenstash-track-your-savings</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -23600,6 +23804,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/democracy</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/hebrew-calendar-3974</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -24199,6 +24409,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/app-4074</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/click-switch</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -24302,6 +24518,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/savapage-print-service</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/silence-4093</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -24817,6 +25039,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/tuner-4179</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/boinc</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -25118,6 +25346,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/dungeon-crawl-stone-soup-for-android</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/regex-crossword-4231</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -25501,6 +25735,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/sleeptimer-4295</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/to-don-t</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -25580,6 +25820,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/logseq</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/streak-4310</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -25886,6 +26132,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/wikireader</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/shoppinglist-4362</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -26329,6 +26581,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/logger-4436</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/poker-tracker</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -26557,6 +26815,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/bhagavad-gita-4475</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/simple-frame</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -26714,6 +26978,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/mpd</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/lotus-4503</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -27151,6 +27421,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/mirror-4576</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/k-nele</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -27206,6 +27482,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/irex-mobile-app</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/nextcloud-cookbook-4587</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -27865,6 +28147,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/forgetmenot-4697</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/qonvert</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -28009,6 +28297,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/app-4722</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/cdlc-player</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -28147,7 +28441,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/calculator-4746</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/activity-diary</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/rpn-4748</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -28244,6 +28550,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/singal-dictionary</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/compass-4765</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -29011,6 +29323,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/balance-4893</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/simpleadvancedmetronome</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -29191,7 +29509,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/pitch-pipe-4924</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/private-lock</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/nori-4926</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -29317,7 +29647,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://senori.web.app/app/mars-live-wallpaper-4947</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://senori.web.app/app/xia-express</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/bmi-calculator-4949</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -29330,6 +29672,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/aruba-networks-login</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/turtl-4952</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -29354,6 +29702,12 @@
   </url>
   <url>
     <loc>https://senori.web.app/app/beamcontrol-for-smart-interface</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://senori.web.app/app/shopping-list-4957</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
