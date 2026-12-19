@@ -5,4 +5,5 @@ Disallow: /login
 Disallow: /profile
 Disallow: /developer
 
+Sitemap: https://senori.web.app/sitemap-index.xml
 Sitemap: https://senori.web.app/sitemap.xml
