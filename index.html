@@ -532,6 +532,61 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
 <div class="orb orb-p" id="orbP"></div>
 <div class="orb orb-b" id="orbB"></div>
 <main id="view"><noscript><div style="padding:16px 4px"><h1>Senori — Free APK Store</h1><p>Senori (Murshid Store) is a free Android app store. Browse and download Android apps and games as APK files — no login is needed to download. Every app has its own page with its name, version, file size, category, and reviews. New apps are added every day.</p><h2>How to download and install an APK</h2><p>Find the app you want and tap Download. When the download finishes, open the APK file from your Downloads folder. The first time, Android asks you to allow installs from this source — switch it on for your browser, then go back. Tap Install. Google Play Protect scans the file while it installs. Then tap Open to run the app. No account and no payment are needed.</p><h2>Stay safe</h2><p>Keep Google Play Protect switched on. Check the permissions an app asks for before installing it. Only download from places you trust, and never install an APK sent by a stranger. If an app looks fake or broken, use the Report button on its page or email dbibi698@gmail.com.</p><h2>Guides</h2><p>How to install an APK on Android: https://senori.web.app/guides/how-to-install-apk — Is an APK safe? https://senori.web.app/guides/is-apk-safe — How to update apps: https://senori.web.app/guides/how-to-update-apps</p><h2>Videos</h2><p>Watch videos from the AIGALAXY channel on the YouTube page: https://senori.web.app/videos — watch, like, comment, share, and save videos for offline viewing inside the site.</p><h2>Frequently asked questions</h2><p><b>Is Senori free?</b> Yes — browsing, downloading apps, and watching videos are completely free.</p><p><b>Do I need an account to download?</b> No. An account is only needed to write a review.</p><p><b>What is an APK file?</b> The installation package for an Android app. Opening it installs the app with Android's own installer.</p><p><b>Is it safe to download APKs from Senori?</b> Every app is reviewed by the store admin, and Play Protect scans each file when you install it. Always check permissions yourself.</p><p><b>How do I update an app?</b> When a newer version appears on Senori, download it and install it over the old version — your data is normally kept.</p><p>About: https://senori.web.app/about — Privacy Policy: https://senori.web.app/privacy-policy — Terms: https://senori.web.app/terms — Contact: dbibi698@gmail.com</p></div></noscript></main>
+<style>.adwrap{max-width:1100px;margin:18px auto 96px;padding:0 16px;text-align:center}.adlabel{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin:0 0 6px}.adslot-native{min-height:120px;max-width:100%;overflow:hidden}.adslot-banner{width:300px;height:250px;max-width:100%;margin:0 auto;overflow:hidden}</style>
+<section class="adwrap" id="adNativeWrap" aria-label="Advertisement">
+<p class="adlabel">Advertisement</p>
+<div class="adslot-native" id="adNativeSlot"><div id="container-582c5c61ab23e1910e3569c634083842"></div></div>
+</section>
+<section class="adwrap" aria-label="Advertisement">
+<p class="adlabel">Advertisement</p>
+<div class="adslot-banner" id="adBannerSlot"></div>
+</section>
+<script>
+(function(){
+  var nativeLoaded=false, bannerLoaded=false;
+  function loadNative(){
+    if(nativeLoaded) return; nativeLoaded=true;
+    var s=document.createElement('script');
+    s.async=true; s.setAttribute('fetchpriority','high'); s.setAttribute('data-cfasync','false');
+    s.src='https://bellnewyork.org/21/582c5c61ab23e1910e3569c634083842';
+    document.getElementById('adNativeSlot').appendChild(s);
+  }
+  function loadBanner(){
+    if(bannerLoaded) return; bannerLoaded=true;
+    window.atOptions={'key':'a8a1a7e8b4ac8e5a6d2fe2f6d9c7f7fa','format':'iframe','height':250,'width':300,'params':{}};
+    var s=document.createElement('script');
+    s.src='https://bellnewyork.org/a8/a1/a7e8b4ac8e5a6d2fe2f6d9c7f7fa.js';
+    document.getElementById('adBannerSlot').appendChild(s);
+  }
+  function watch(el,fn){
+    if(!el) return;
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ fn(); io.disconnect(); } });
+      },{rootMargin:'400px'});
+      io.observe(el);
+    } else { fn(); }
+  }
+  watch(document.getElementById('adNativeWrap'),loadNative);
+  watch(document.getElementById('adBannerSlot'),loadBanner);
+  // Place the native ad inside the homepage content, right after the
+  // featured banner and well away from any download button. The SPA
+  // re-renders #view, so re-insert the same node when home renders.
+  var wrap=document.getElementById('adNativeWrap');
+  function place(){
+    var feat=document.querySelector('#view .featured');
+    if(feat && wrap.parentNode!==feat.parentNode){
+      wrap.style.marginBottom='8px';
+      feat.parentNode.insertBefore(wrap, feat.nextSibling);
+    }
+  }
+  var view=document.getElementById('view');
+  if(view && 'MutationObserver' in window){
+    new MutationObserver(place).observe(view,{childList:true});
+  }
+  place();
+})();
+</script>
 <nav class="glassnav" id="glassnav" aria-label="Store sections">
   <div class="shine"></div>
   <div class="indicator" id="indicator"></div>
@@ -844,7 +899,7 @@ const PRIVACY_HTML = `<h3 class="dsec fd">What this store is</h3><p class="dbody
 <h3 class="dsec fd">Reviews and comments</h3><p class="dbody">Only signed-in users can write app reviews, and your name is shown next to your review. Video comments and likes are saved only on your own device, in your browser, and are never uploaded anywhere.</p>
 <h3 class="dsec fd">Videos, camera and offline videos</h3><p class="dbody">The camera and microphone are used only when you choose to record a video or go live, and only on your own device. A video you upload is stored on GitHub so other visitors can watch it, together with the title and description you write. Videos you save for offline viewing are stored inside your own browser on your own device, using the browser cache. They are not downloadable files and cannot be shared or exported from the site. You can delete them at any time in Settings under Offline videos.</p>
 <h3 class="dsec fd">Live streaming</h3><p class="dbody">When the store owner goes live, the live video is delivered through the 100ms live streaming service. To watch a live stream you do not need an account. The live service may process your connection data (such as your IP address) to deliver the stream, as described in the 100ms privacy policy. Live streams are not recorded by this site unless the owner chooses to publish the recording as a normal video afterwards.</p>
-<h3 class="dsec fd">Advertising</h3><p class="dbody">This site may show ads from Google AdSense. Google and its partners may use cookies to show ads based on your visits to this and other sites. You can opt out of personalised ads in your Google Ad Settings. We never ask you to click ads.</p>
+<h3 class="dsec fd">Advertising</h3><p class="dbody">This site shows ads from third-party advertising networks, including Google AdSense and Adsterra. These networks and their partners may use cookies and similar technologies to serve and measure ads, including ads based on your visits to this and other sites. You can opt out of personalised Google ads in your Google Ad Settings, and you can block or delete cookies in your browser settings. Ads are labelled "Advertisement" and are separate from download buttons. We never ask you to click ads.</p>
 <h3 class="dsec fd">Cookies</h3><p class="dbody">We use cookies to remember your cookie choice, your theme and layout settings, and (only after you accept) to count visits with Google Analytics. You can change your choice by clearing this site's cookies in your browser and reloading the page.</p>
 <h3 class="dsec fd">Children's privacy</h3><p class="dbody">This store is intended for users aged 13 and over. If you are under 13, please use the store with a parent or guardian. We do not knowingly collect personal information from children under 13.</p>
 <h3 class="dsec fd">Changes</h3><p class="dbody">This policy may change. The latest version is always shown here, with the date it was last updated.</p>
