@@ -654,12 +654,20 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
     var feat=view.querySelector('.featured');
     var rowbtns=view.querySelector('.rowbtns');
     var h2s=view.querySelectorAll('h2.sec,h2.page');
-    if(feat) insertAfter(nativeWrap,feat);
-    else if(rowbtns) insertAfter(nativeWrap,rowbtns);
-    else if(h2s.length) insertAfter(nativeWrap,h2s[0]);
-    else main.insertBefore(nativeWrap,main.firstChild);
     var more=null;
     view.querySelectorAll('h3.dsec').forEach(function(h){ if(h.textContent.trim()==='More apps') more=h; });
+    if(rowbtns){
+      /* app detail: labelled 300x250 banner below Download/Favourite/Report,
+         above Description; native before More apps. Max 2 slots. */
+      insertAfter(bannerWrap,rowbtns);
+      if(more) insertBefore(nativeWrap,more);
+      else if(footer) insertBefore(nativeWrap,footer);
+      else main.appendChild(nativeWrap);
+      return;
+    }
+    if(feat) insertAfter(nativeWrap,feat);
+    else if(h2s.length) insertAfter(nativeWrap,h2s[0]);
+    else main.insertBefore(nativeWrap,main.firstChild);
     if(more) insertBefore(bannerWrap,more);
     else if(feat && h2s.length>1) insertBefore(bannerWrap,h2s[1]);
     else if(footer) insertBefore(bannerWrap,footer);
