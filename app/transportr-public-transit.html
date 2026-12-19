@@ -33,21 +33,64 @@ a.home{color:#FFD36A;font-size:14px}</style></head>
 </div>
 <script>
 (function(){
-  var loaded=false;
-  function load(){
-    if(loaded) return; loaded=true;
-    window.atOptions={'key':'9d672131a9203df95cef88b5a3acce77','format':'iframe','height':250,'width':300,'params':{}};
-    var s=document.createElement('script');
-    s.setAttribute('data-cfasync','false'); s.src='https://bellnewyork.org/22/9d672131a9203df95cef88b5a3acce77';
-    document.getElementById('adBannerSlot').appendChild(s);
-  }
   var el=document.getElementById('adBannerSlot');
-  if('IntersectionObserver' in window){
+  function load(){
+    if(!el || el.dataset.done) return; el.dataset.done='1';
+    var f=document.createElement('iframe');
+    f.width=300; f.height=250; f.style.cssText='border:0;max-width:100%';
+    f.setAttribute('scrolling','no'); f.title='Advertisement';
+    f.srcdoc='<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:0;overflow:hidden">'
+      + '<scr'+'ipt data-cfasync="false">atOptions={\'key\':\'9d672131a9203df95cef88b5a3acce77\',\'format\':\'iframe\',\'height\':250,\'width\':300,\'params\':{}};</scr'+'ipt>'
+      + '<scr'+'ipt data-cfasync="false" src="https://bellnewyork.org/22/9d672131a9203df95cef88b5a3acce77"></scr'+'ipt></body></html>';
+    el.appendChild(f);
+  }
+  if(el && 'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){ if(e.isIntersecting){ load(); io.disconnect(); } });
     },{rootMargin:'400px'});
     io.observe(el);
   } else { load(); }
+})();
+</script>
+
+<style>@media(max-width:759px){.ad728wrap{display:none}}</style>
+<section class="ad728wrap" aria-label="Advertisement" style="margin:18px auto 8px;text-align:center">
+<p style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin:0 0 6px">Advertisement</p>
+<div id="ad728Slot" style="width:728px;height:90px;max-width:100%;margin:0 auto;overflow:hidden"></div>
+</section>
+<section aria-label="Advertisement" style="margin:18px auto 96px;text-align:center">
+<p style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin:0 0 6px">Advertisement</p>
+<div id="ad320Slot" style="width:320px;height:50px;max-width:100%;margin:0 auto;overflow:hidden"></div>
+</section>
+<script>
+(function(){
+  function code(key,src,w,h){
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:0;overflow:hidden">'
+      + '<scr'+'ipt data-cfasync="false">atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};</scr'+'ipt>'
+      + '<scr'+'ipt data-cfasync="false" src="'+src+'"></scr'+'ipt></body></html>';
+  }
+  function load(id,key,src,w,h){
+    var el=document.getElementById(id);
+    if(!el || el.dataset.done) return; el.dataset.done='1';
+    var f=document.createElement('iframe');
+    f.width=w; f.height=h; f.style.cssText='border:0;max-width:100%';
+    f.setAttribute('scrolling','no'); f.title='Advertisement';
+    f.srcdoc=code(key,src,w,h);
+    el.appendChild(f);
+  }
+  function watch(id,fn){
+    var el=document.getElementById(id); if(!el) return;
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ fn(); io.disconnect(); } });
+      },{rootMargin:'400px'});
+      io.observe(el);
+    } else { fn(); }
+  }
+  if(window.innerWidth>=760){
+    watch('ad728Slot',function(){ load('ad728Slot','70f12327ff5b14b69cbd777dc442ee72','https://bellnewyork.org/70/f1/2327ff5b14b69cbd777dc442ee72.js',728,90); });
+  }
+  watch('ad320Slot',function(){ load('ad320Slot','a1bdc4c7b4ee6e9f9d3e4f6e9cfbaee0','https://bellnewyork.org/a1/bd/c4c7b4ee6e9f9d3e4f6e9cfbaee0.js',320,50); });
 })();
 </script>
 </body></html>
