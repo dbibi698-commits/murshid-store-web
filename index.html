@@ -535,7 +535,7 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
 <style>.adwrap{max-width:1100px;margin:18px auto 96px;padding:0 16px;text-align:center}.adlabel{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin:0 0 6px}.adslot-native{min-height:120px;max-width:100%;overflow:hidden}.adslot-banner{width:300px;height:250px;max-width:100%;margin:0 auto;overflow:hidden}</style>
 <section class="adwrap" id="adNativeWrap" aria-label="Advertisement">
 <p class="adlabel">Advertisement</p>
-<div class="adslot-native" id="adNativeSlot"><div id="container-582c5c61ab23e1910e3569c634083842"></div></div>
+<div class="adslot-native" id="adNativeSlot"><script async fetchpriority="high" data-cfasync="false" src="https://bellnewyork.org/21/582c5c61ab23e1910e3569c634083842"></script><div id="container-582c5c61ab23e1910e3569c634083842"></div></div>
 </section>
 <section class="adwrap" aria-label="Advertisement">
 <p class="adlabel">Advertisement</p>
@@ -543,35 +543,27 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
 </section>
 <script>
 (function(){
-  var nativeLoaded=false, bannerLoaded=false;
-  function loadNative(){
-    if(nativeLoaded) return; nativeLoaded=true;
-    var s=document.createElement('script');
-    s.async=true; s.setAttribute('fetchpriority','high'); s.setAttribute('data-cfasync','false');
-    s.src='https://bellnewyork.org/21/582c5c61ab23e1910e3569c634083842';
-    document.getElementById('adNativeSlot').appendChild(s);
+  var el=document.getElementById('adBannerSlot');
+  function load(){
+    if(!el || el.dataset.done) return; el.dataset.done='1';
+    var f=document.createElement('iframe');
+    f.width=300; f.height=250; f.style.cssText='border:0;max-width:100%';
+    f.setAttribute('scrolling','no'); f.title='Advertisement';
+    f.srcdoc='<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:0;overflow:hidden">'
+      + '<scr'+'ipt data-cfasync="false">atOptions={\'key\':\'9d672131a9203df95cef88b5a3acce77\',\'format\':\'iframe\',\'height\':250,\'width\':300,\'params\':{}};</scr'+'ipt>'
+      + '<scr'+'ipt data-cfasync="false" src="https://bellnewyork.org/22/9d672131a9203df95cef88b5a3acce77"></scr'+'ipt></body></html>';
+    el.appendChild(f);
   }
-  function loadBanner(){
-    if(bannerLoaded) return; bannerLoaded=true;
-    window.atOptions={'key':'9d672131a9203df95cef88b5a3acce77','format':'iframe','height':250,'width':300,'params':{}};
-    var s=document.createElement('script');
-    s.setAttribute('data-cfasync','false'); s.src='https://bellnewyork.org/22/9d672131a9203df95cef88b5a3acce77';
-    document.getElementById('adBannerSlot').appendChild(s);
-  }
-  function watch(el,fn){
-    if(!el) return;
-    if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){
-        es.forEach(function(e){ if(e.isIntersecting){ fn(); io.disconnect(); } });
-      },{rootMargin:'400px'});
-      io.observe(el);
-    } else { fn(); }
-  }
-  watch(document.getElementById('adNativeWrap'),loadNative);
-  watch(document.getElementById('adBannerSlot'),loadBanner);
-  // Place the native ad inside the homepage content, right after the
-  // featured banner and well away from any download button. The SPA
-  // re-renders #view, so re-insert the same node when home renders.
+  if(el && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ load(); io.disconnect(); } });
+    },{rootMargin:'400px'});
+    io.observe(el);
+  } else { load(); }
+})();
+</script>
+<script>
+(function(){
   var wrap=document.getElementById('adNativeWrap');
   function place(){
     var feat=document.querySelector('#view .featured');
