@@ -529,24 +529,23 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
   .navtab.active .lbl{font-weight:600;text-shadow:none}
   .navtab.active svg{filter:none}
   .dot{display:none}
-  @media (min-width:900px){.glassnav{max-width:none}}
+  @media (min-width:900px){.glassnav{max-width:1100px;width:calc(100% - 24px)}} .featured{padding:16px} @media (max-width:600px){.featured{padding:14px}}
 </style>
 <style>@media (max-width:900px){.orb{display:none!important}.glassnav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.featured,.searchpill{animation:none!important}.card,.compact,.chip,.dlbtn{transition:none!important}}.applist .card{content-visibility:auto;contain-intrinsic-size:auto 84px}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Senori","alternateName":"Murshid Store","url":"https://senori.web.app/"}</script>
 <style>html,body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
 </head>
 <body>
-  <p class="loader-status" id="loaderStatus">Connecting to the store&hellip;</p>
-</div>
+<div id="splash" role="status" aria-label="Loading Senori"><img src="app_logo.png" alt=""><p class="sname fd" style="font-size:28px;font-weight:700;margin-top:16px">Senori</p><div class="loader-bar"><div class="loader-fill"></div></div><p class="loader-status" id="loaderStatus">Connecting to the store&hellip;</p></div>
 <div class="orb orb-p" id="orbP"></div>
 <div class="orb orb-b" id="orbB"></div>
 <main id="view"><noscript><div style="padding:16px 4px"><h1>Senori — Free APK Store</h1><p>Senori (Murshid Store) is a free Android app store. Browse and download Android apps and games as APK files — no login is needed to download. Every app has its own page with its name, version, file size, category, and reviews. New apps are added every day.</p><h2>How to download and install an APK</h2><p>Find the app you want and tap Download. When the download finishes, open the APK file from your Downloads folder. The first time, Android asks you to allow installs from this source — switch it on for your browser, then go back. Tap Install. Google Play Protect scans the file while it installs. Then tap Open to run the app. No account and no payment are needed.</p><h2>Stay safe</h2><p>Keep Google Play Protect switched on. Check the permissions an app asks for before installing it. Only download from places you trust, and never install an APK sent by a stranger. If an app looks fake or broken, use the Report button on its page or email dbibi698@gmail.com.</p><h2>Guides</h2><p>How to install an APK on Android: https://senori.web.app/guides/how-to-install-apk — Is an APK safe? https://senori.web.app/guides/is-apk-safe — How to update apps: https://senori.web.app/guides/how-to-update-apps</p><h2>Videos</h2><p>Watch videos from the AIGALAXY channel on the YouTube page: https://senori.web.app/videos — watch, like, comment, share, and save videos for offline viewing inside the site.</p><h2>Frequently asked questions</h2><p><b>Is Senori free?</b> Yes — browsing, downloading apps, and watching videos are completely free.</p><p><b>Do I need an account to download?</b> No. An account is only needed to write a review.</p><p><b>What is an APK file?</b> The installation package for an Android app. Opening it installs the app with Android's own installer.</p><p><b>Is it safe to download APKs from Senori?</b> Every app is reviewed by the store admin, and Play Protect scans each file when you install it. Always check permissions yourself.</p><p><b>How do I update an app?</b> When a newer version appears on Senori, download it and install it over the old version — your data is normally kept.</p><p>About: https://senori.web.app/about — Privacy Policy: https://senori.web.app/privacy-policy — Terms: https://senori.web.app/terms — Contact: dbibi698@gmail.com</p></div></noscript></main>
-<style>.adwrap{max-width:1100px;margin:18px auto 96px;padding:0 16px;text-align:center}.adlabel{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin:0 0 6px}.adslot-native{min-height:120px;max-width:100%;overflow:hidden}.adslot-banner{width:300px;height:250px;max-width:100%;margin:0 auto;overflow:hidden}</style>
+<style>.adwrap{max-width:720px;margin:12px auto;padding:0 4px;text-align:center}.adlabel{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin:0 0 6px}.adslot-native{min-height:0;max-width:100%;overflow:hidden}.adslot-banner{width:300px;max-width:100%;margin:0 auto;overflow:hidden}.housepromo{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#1B1740,#2A1B4D);border:1px solid var(--divider,#3A3454);border-radius:16px;padding:14px 16px;text-align:left;text-decoration:none;color:#fff}.housepromo img{width:48px;height:48px;border-radius:12px}.housepromo b{display:block;font-size:15px}.housepromo span{font-size:12px;opacity:.8}#adHolder{display:none}</style><div id="adHolder" aria-hidden="true"></div>
 <section class="adwrap" id="adNativeWrap" aria-label="Advertisement">
 <p class="adlabel">Advertisement</p>
 <div class="adslot-native" id="adNativeSlot"><script async fetchpriority="high" data-cfasync="false" src="https://bellnewyork.org/21/582c5c61ab23e1910e3569c634083842"></script><div id="container-582c5c61ab23e1910e3569c634083842"></div></div>
 </section>
-<section class="adwrap" aria-label="Advertisement">
+<section class="adwrap" id="adBannerWrap" aria-label="Advertisement">
 <p class="adlabel">Advertisement</p>
 <div class="adslot-banner" id="adBannerSlot"></div>
 </section>
@@ -596,62 +595,76 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
   });
 })();
 </script>
-<script>
-(function(){
-  var wrap=document.getElementById('adNativeWrap');
-  function place(){
-    var feat=document.querySelector('#view .featured');
-    if(feat && wrap.parentNode!==feat.parentNode){
-      wrap.style.marginBottom='8px';
-      feat.parentNode.insertBefore(wrap, feat.nextSibling);
-    }
-  }
-  var view=document.getElementById('view');
-  if(view && 'MutationObserver' in window){
-    new MutationObserver(place).observe(view,{childList:true});
-  }
-  place();
-})();
-</script>
 
-<style>@media(max-width:759px){.ad728wrap{display:none}}</style>
-<section class="ad728wrap" aria-label="Advertisement" style="margin:18px auto 8px;text-align:center">
-<p style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin:0 0 6px">Advertisement</p>
-<div id="ad728Slot" style="width:728px;height:90px;max-width:100%;margin:0 auto;overflow:hidden"></div>
-</section>
-<section aria-label="Advertisement" style="margin:18px auto 96px;text-align:center">
-<p style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin:0 0 6px">Advertisement</p>
-<div id="ad320Slot" style="width:320px;height:50px;max-width:100%;margin:0 auto;overflow:hidden"></div>
-</section>
+
 <script>
 (function(){
-  function code(key,src,w,h){
-    return '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:0;overflow:hidden">'
-      + '<scr'+'ipt data-cfasync="false">atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};</scr'+'ipt>'
-      + '<scr'+'ipt data-cfasync="false" src="'+src+'"></scr'+'ipt></body></html>';
+  var nativeWrap=document.getElementById('adNativeWrap');
+  var bannerWrap=document.getElementById('adBannerWrap');
+  var holder=document.getElementById('adHolder');
+  var PROMO='<a class="housepromo" href="https://www.youtube.com/channel/UCNENpBDC8znf0QaiBvVqj9g" target="_blank" rel="noopener"><img src="app_logo.png" alt=""><span><b>Senori on YouTube — AIGALAXY</b><span>Watch new videos every day. Tap to open the channel.</span></span></a>';
+  function promoEl(wrap){
+    var d=wrap.querySelector('.housepromo-wrap');
+    if(!d){ d=document.createElement('div'); d.className='housepromo-wrap'; d.innerHTML=PROMO; d.style.display='none'; wrap.appendChild(d); }
+    return d;
   }
-  function load(id,key,src,w,h){
-    var el=document.getElementById(id);
-    if(!el || el.dataset.done) return; el.dataset.done='1';
-    var f=document.createElement('iframe');
-    f.width=w; f.height=h; f.style.cssText='border:0;max-width:100%';
-    f.setAttribute('scrolling','no'); f.title='Advertisement';
-    f.srcdoc=code(key,src,w,h);
-    el.appendChild(f);
+  function setPromo(wrap,on){
+    var d=promoEl(wrap), label=wrap.querySelector('.adlabel');
+    d.style.display=on?'block':'none';
+    if(label) label.style.display=on?'none':'';
+    var slot=wrap.querySelector('.adslot-native,.adslot-banner');
+    if(slot) slot.style.display=on?'none':'';
   }
-  function watch(id,fn){
-    var el=document.getElementById(id); if(!el) return;
-    if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){
-        es.forEach(function(e){ if(e.isIntersecting){ fn(); io.disconnect(); } });
-      },{rootMargin:'400px'});
-      io.observe(el);
-    } else { fn(); }
+  function nativeFilled(){
+    var c=document.getElementById('container-582c5c61ab23e1910e3569c634083842');
+    return !!(c && c.querySelector('iframe,img,a'));
   }
-  if(window.innerWidth>=760){
-    watch('ad728Slot',function(){ load('ad728Slot','70f12327ff5b14b69cbd777dc442ee72','https://bellnewyork.org/22/70f12327ff5b14b69cbd777dc442ee72',728,90); });
+  function bannerFilled(){
+    var f=document.querySelector('#adBannerSlot iframe');
+    if(!f) return false;
+    try{ var d=f.contentDocument; return !!(d && d.body && d.body.querySelector('iframe,img,a')); }catch(e){ return true; }
   }
-  watch('ad320Slot',function(){ load('ad320Slot','b7fd3d23cfa4eed2239349f8a75b5213','https://bellnewyork.org/22/b7fd3d23cfa4eed2239349f8a75b5213',320,50); });
+  function watchFill(wrap,filled,started){
+    var t0=Date.now(), promoShown=false;
+    var iv=setInterval(function(){
+      if(filled()){ if(promoShown) setPromo(wrap,false); clearInterval(iv); return; }
+      if(!promoShown && started() && Date.now()-t0>3500){ setPromo(wrap,true); promoShown=true; }
+      if(Date.now()-t0>60000) clearInterval(iv);
+    },500);
+  }
+  watchFill(nativeWrap,nativeFilled,function(){return true;});
+  watchFill(bannerWrap,bannerFilled,function(){return !!document.querySelector('#adBannerSlot iframe');});
+  window.__rescueAds=function(){
+    if(nativeWrap) holder.appendChild(nativeWrap);
+    if(bannerWrap) holder.appendChild(bannerWrap);
+  };
+  function insertAfter(node,ref){ if(ref&&ref.parentNode) ref.parentNode.insertBefore(node,ref.nextSibling); }
+  function insertBefore(node,ref){ if(ref&&ref.parentNode) ref.parentNode.insertBefore(node,ref); }
+  window.__placeAds=function(){
+    var view=document.getElementById('view'); if(!view) return;
+    var path=(location.pathname||'/').replace(/\/+$/,'')||'/';
+    var small=['/contact','/about','/terms','/privacy-policy','/dmca'].indexOf(path)>=0||path.indexOf('/guides/')===0;
+    var footer=view.querySelector('.footer');
+    var main=view.querySelector('main')||view;
+    if(small){
+      /* small text pages: max 1 slot */
+      if(footer) insertBefore(bannerWrap,footer); else main.appendChild(bannerWrap);
+      return;
+    }
+    var feat=view.querySelector('.featured');
+    var rowbtns=view.querySelector('.rowbtns');
+    var h2s=view.querySelectorAll('h2.sec,h2.page');
+    if(feat) insertAfter(nativeWrap,feat);
+    else if(rowbtns) insertAfter(nativeWrap,rowbtns);
+    else if(h2s.length) insertAfter(nativeWrap,h2s[0]);
+    else main.insertBefore(nativeWrap,main.firstChild);
+    var more=null;
+    view.querySelectorAll('h3.dsec').forEach(function(h){ if(h.textContent.trim()==='More apps') more=h; });
+    if(more) insertBefore(bannerWrap,more);
+    else if(feat && h2s.length>1) insertBefore(bannerWrap,h2s[1]);
+    else if(footer) insertBefore(bannerWrap,footer);
+    else main.appendChild(bannerWrap);
+  };
 })();
 </script>
 <nav class="glassnav" id="glassnav" aria-label="Store sections">
@@ -680,7 +693,7 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
   </div>
 </div>
 
-<script>window.__LITE={"total":4200,"apps":[{"id":167,"name":"TikTok MOD","package_name":"com.zhiliaoapp.musically.mod","version":"48.0.9","size_text":"216.5 MB","category":"Mod","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.zhiliaoapp.musically.png","apk_url":"https://drive.usercontent.google.com/download?id=1a_-NgM9ohYMkN5HU9x6gYq64USysr6IG&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":166,"name":"Spotify MOD","package_name":"com.spotify.music.mod","version":"9.1.94.1912","size_text":"165.0 MB","category":"Mod","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks-2/main/icons/com.spotify.music.png","apk_url":"https://drive.usercontent.google.com/download?id=1ion-nQ727eE2tqsaUTE2RibFWua9q_b2&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":165,"name":"KineMaster MOD","package_name":"com.nexstreaming.app.kinemaster.mod","version":"8.1.15.36566","size_text":"173.9 MB","category":"Mod","icon_url":"","apk_url":"https://drive.usercontent.google.com/download?id=1MMVN6-Ph7ZjQJCLA1WSHj2rQ4-TOhKdB&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":164,"name":"Shadow Fight 2 MOD","package_name":"com.nekki.shadowfight.mod","version":"2.46.0","size_text":"135.0 MB","category":"Mod","icon_url":"https://drive.usercontent.google.com/download?id=1qgMlT2SiBa8WZQy5rBAldq6SNiYhg0Oy&export=download&confirm=t","apk_url":"https://drive.usercontent.google.com/download?id=1EPPCO9ekpLXckcBy5qprcpZmcU6LHBwt&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":163,"name":"Minecraft MOD","package_name":"com.mojang.minecraftpe.mod","version":"1.26.70.3","size_text":"997.6 MB","category":"Mod","icon_url":"https://drive.usercontent.google.com/download?id=1JCxeqn17NSmpUxChij6IjshWbTiY9ugo&export=download&confirm=t","apk_url":"https://drive.usercontent.google.com/download?id=1pfDNAynBChDNsVkRHLzkqsqyoF2Vwv3R&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":162,"name":"Mobile Legends MOD","package_name":"com.mobile.legends.mod","version":"2.1.61.11705","size_text":"156.1 MB","category":"Mod","icon_url":"https://drive.usercontent.google.com/download?id=1T5IvnR3oOqXgTZ9u3emZxFJ66GLwkG9D&export=download&confirm=t","apk_url":"https://drive.usercontent.google.com/download?id=1FM3dJWb2dpASkgrh7oYzcsCJTj2bXuFk&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":161,"name":"Instagram MOD","package_name":"com.instagram.android.mod","version":"457.0.0.55.73","size_text":"178.1 MB","category":"Mod","icon_url":"","apk_url":"https://drive.usercontent.google.com/download?id=1z3_pd9q_6ooteg5CGkh2I1UVH16Pg26c&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":160,"name":"YouTube MOD","package_name":"com.google.android.youtube.mod","version":"21.47.483","size_text":"143.8 MB","category":"Mod","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks-2/main/icons/com.google.android.youtube.png","apk_url":"https://drive.usercontent.google.com/download?id=1a8anD2LJdjYy0ZGnYn9Eq5QDwDJEBfag&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":159,"name":"Dream League Soccer MOD","package_name":"com.firsttouchgames.dls7.mod","version":"12.120","size_text":"621.9 MB","category":"Mod","icon_url":"https://drive.usercontent.google.com/download?id=157QZElcY3HcHxmKkIOCBZOoRoW1Z-SFi&export=download&confirm=t","apk_url":"https://drive.usercontent.google.com/download?id=1fkDkyD4hN3RLrICuprB4YMD8QU50WqnK&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":158,"name":"Free Fire MOD","package_name":"com.dts.freefireth.mod","version":"1.122.1","size_text":"379.0 MB","category":"Mod","icon_url":"https://drive.usercontent.google.com/download?id=1FhKvMmNbnbMpB4ZJQf8YhboQlN3eGNoT&export=download&confirm=t","apk_url":"https://drive.usercontent.google.com/download?id=1X4XyYl4qhoO6BSNwKGfd9-0Qi3hIeRKi&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":157,"name":"Remini MOD","package_name":"com.bigwinepot.nemoremo.mod","version":"3.7.1481","size_text":"162.3 MB","category":"Mod","icon_url":"https://drive.usercontent.google.com/download?id=1ylCoVcjzyTAc_wHZycvG5mzPVgCuyCoL&export=download&confirm=t","apk_url":"https://drive.usercontent.google.com/download?id=1NXuhGbSQDGZufRQIhui6aYxIdI_EnuL2&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":156,"name":"Lightroom MOD","package_name":"com.adobe.lrmobile.mod","version":"12.0.11","size_text":"166.1 MB","category":"Mod","icon_url":"","apk_url":"https://drive.usercontent.google.com/download?id=17ZKCrE99-DQnsUVBKV5PCdcURuwXEC0z&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":132,"name":"Picsart MOD","package_name":"com.picsart.studio.mod","version":"31.3","size_text":"75.2 MB","category":"Mod","icon_url":"","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks-2/releases/download/com.picsart.studio.mod-v31.3/com.picsart.studio-31.3.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-11"},{"id":131,"name":"Netflix MOD","package_name":"com.netflix.mediaclient.mod","version":"9.83.0","size_text":"15.4 MB","category":"Mod","icon_url":"","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks-2/releases/download/com.netflix.mediaclient.mod-v9.83.0/com.netflix.mediaclient-9.83.0.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-11"},{"id":2101,"name":"WhatsAppCleaner","package_name":"com.vishnu.whatsappcleaner","version":"v1.4.1","size_text":"1.9 MB","category":"Tools","icon_url":"https://senori.web.app/app_logo.png","apk_url":"https://f-droid.org/repo/com.vishnu.whatsappcleaner_12.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-14"},{"id":1789,"name":"Youtube Video Listing App (By The Creative Team)","package_name":"tn.creativeteam.newyoutubelistingapp","version":"1.6","size_text":"2.6 MB","category":"Social","icon_url":"https://f-droid.org/repo/icons-640/tn.creativeteam.newyoutubelistingapp.6.png","apk_url":"https://f-droid.org/repo/tn.creativeteam.newyoutubelistingapp_6.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-14"},{"id":1549,"name":"WhatsApp Web To Go - Mobile Client for WhatsApp We","package_name":"io.kuenzler.whatsappwebtogo","version":"1.7.5","size_text":"1.8 MB","category":"Social","icon_url":"https://senori.web.app/app_logo.png","apk_url":"https://f-droid.org/repo/io.kuenzler.whatsappwebtogo_39.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-14"},{"id":168,"name":"VLC","package_name":"org.videolan.vlc","version":"3.7.2","size_text":"49.1 MB","category":"Apps","icon_url":"https://f-droid.org/repo/icons-640/org.videolan.vlc.13070208.png","apk_url":"https://f-droid.org/repo/org.videolan.vlc_13070208.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":122,"name":"TikTok New","package_name":"com.zhiliaoapp.musically.new","version":"48.1.4","size_text":"469.05 MB","category":"Apps","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks-2/main/icons/com.zhiliaoapp.musically.new.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks-2/releases/download/com.zhiliaoapp.musically.new-v48.1.4/com.zhiliaoapp.musically-48.1.4.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-09"},{"id":111,"name":"Instagram Lite New","package_name":"com.instagram.lite.new","version":"542.0.0.7.103","size_text":"3.83 MB","category":"Apps","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks-2/main/icons/com.instagram.lite.new.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks-2/releases/download/com.instagram.lite.new-v542.0.0.7.103/com.instagram.lite.new-542.0.0.7.103.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-09"},{"id":109,"name":"Spotify","package_name":"com.spotify.music","version":"9.2.8.2987","size_text":"153.88 MB","category":"Apps","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks-2/main/icons/com.spotify.music.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks-2/releases/download/com.spotify.music-v9.2.8.2987/com.spotify.music-9.2.8.2987.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-09"},{"id":82,"name":"Google Maps","package_name":"com.google.android.apps.maps","version":"26.49.00.1032234246","size_text":"296.31 MB","category":"Apps","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.google.android.apps.maps.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.google.android.apps.maps-v26.49.00.1032234246/com.google.android.apps.maps-26.49.00.1032234246.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-07"},{"id":61,"name":"PUBG Mobile","package_name":"com.tencent.ig","version":"4.7.0","size_text":"","category":"Apps","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.tencent.ig.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.tencent.ig-v4.7.0/com.tencent.ig-4.7.0.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-05"},{"id":59,"name":"TikTok","package_name":"com.zhiliaoapp.musically","version":"48.1.3","size_text":"","category":"Apps","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.zhiliaoapp.musically.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.zhiliaoapp.musically-v48.1.3/com.zhiliaoapp.musically-48.1.3.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-05"},{"id":55,"name":"YouTube New","package_name":"com.google.android.youtube.new","version":"21.49.124","size_text":"","category":"Apps","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.google.android.youtube.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.google.android.youtube.new-v21.49.124/com.google.android.youtube-21.49.124.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-05"},{"id":49,"name":"YouTube Music","package_name":"com.google.android.apps.youtube.music","version":"9.47.52","size_text":"","category":"Music","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.google.android.apps.youtube.music.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.google.android.apps.youtube.music-v9.47.52/com.google.android.apps.youtube.music-9.47.52.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-05"},{"id":48,"name":"MX Player","package_name":"com.mxtech.videoplayer.ad","version":"3.7.1","size_text":"","category":"Tools","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.mxtech.videoplayer.ad.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.mxtech.videoplayer.ad-v3.7.1/com.mxtech.videoplayer.ad-3.7.1.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-05"},{"id":46,"name":"Instagram Lite","package_name":"com.instagram.lite","version":"540.0.0.10.104","size_text":"","category":"Social","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.instagram.lite.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.instagram.lite-v540.0.0.10.104/com.instagram.lite-540.0.0.10.104.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-05"},{"id":45,"name":"Facebook Lite","package_name":"com.facebook.lite","version":"541.0.0.4.111","size_text":"","category":"Social","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.facebook.lite.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.facebook.lite-v541.0.0.4.111/com.facebook.lite-541.0.0.4.111.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-05"},{"id":39,"name":"Telegram X","package_name":"org.thunderdog.challegram","version":"11.12.0","size_text":"94.9 MB","category":"Other","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/org.thunderdog.challegram.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/org.thunderdog.challegram-v11.12.0/picked_1796473822354_0.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-05"},{"id":14,"name":"Remini","package_name":"com.bigwinepot.nwdn.international","version":"3.7.1367.202522290","size_text":"122.8 MB","category":"Games","icon_url":"https://xiwlocrclppinyzlboip.supabase.co/storage/v1/object/public/store-apks/icons/com.bigwinepot.nwdn.international_202522290.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.bigwinepot.nwdn.international-202522290/com.bigwinepot.nwdn.international_202522290.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-11-27"},{"id":12,"name":"KineMaster","package_name":"com.nexstreaming.app.kinemasterfree","version":"8.1.18.36869.GP","size_text":"185.4 MB","category":"Games","icon_url":"https://xiwlocrclppinyzlboip.supabase.co/storage/v1/object/public/store-apks/icons/com.nexstreaming.app.kinemasterfree_36869.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.nexstreaming.app.kinemasterfree-36869/com.nexstreaming.app.kinemasterfree_36869.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-11-27"},{"id":9,"name":"Picsart","package_name":"com.picsart.studio","version":"31.2.6","size_text":"","category":"Games","icon_url":"https://xiwlocrclppinyzlboip.supabase.co/storage/v1/object/public/store-apks/icons/com.picsart.studio_993831206.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.picsart.studio-993831206/com.picsart.studio_993831206.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-11-26"},{"id":8,"name":"Instagram","package_name":"com.instapro.android","version":"439.0.0.38.89","size_text":"","category":"Games","icon_url":"https://xiwlocrclppinyzlboip.supabase.co/storage/v1/object/public/store-apks/icons/com.instapro.android_999999999.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.instapro.android-999999999/com.instapro.android_999999999.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-11-26"},{"id":5,"name":"CapCut","package_name":"com.lemon.lvoverseas","version":"20.0.0","size_text":"","category":"Games","icon_url":"https://xiwlocrclppinyzlboip.supabase.co/storage/v1/object/public/store-apks/icons/com.lemon.lvoverseas_19600200.png","apk_url":"https://murshid-store-cache.dbibi698.workers.dev/dbibi698-commits/murshid-store-apks/releases/download/com.lemon.lvoverseas-19600200/com.lemon.lvoverseas_19600200.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-11-25"},{"id":4,"name":"YouTube","package_name":"com.gold.android.youtube","version":"21.42.243","size_text":"","category":"Games","icon_url":"https://xiwlocrclppinyzlboip.supabase.co/storage/v1/object/public/store-apks/icons/com.gold.android.youtube_2147483647.png","apk_url":"https://murshid-store-cache.dbibi698.workers.dev/dbibi698-commits/murshid-store-apks/releases/download/com.gold.android.youtube-2147483647/com.gold.android.youtube_2147483647.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-11-25"}]};</script>
+<script>window.__LITE={"total":5000,"apps":[{"id":167,"name":"TikTok MOD","package_name":"com.zhiliaoapp.musically.mod","version":"48.0.9","size_text":"216.5 MB","category":"Mod","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.zhiliaoapp.musically.png","apk_url":"https://drive.usercontent.google.com/download?id=1a_-NgM9ohYMkN5HU9x6gYq64USysr6IG&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":166,"name":"Spotify MOD","package_name":"com.spotify.music.mod","version":"9.1.94.1912","size_text":"165.0 MB","category":"Mod","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks-2/main/icons/com.spotify.music.png","apk_url":"https://drive.usercontent.google.com/download?id=1ion-nQ727eE2tqsaUTE2RibFWua9q_b2&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":165,"name":"KineMaster MOD","package_name":"com.nexstreaming.app.kinemaster.mod","version":"8.1.15.36566","size_text":"173.9 MB","category":"Mod","icon_url":"","apk_url":"https://drive.usercontent.google.com/download?id=1MMVN6-Ph7ZjQJCLA1WSHj2rQ4-TOhKdB&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":164,"name":"Shadow Fight 2 MOD","package_name":"com.nekki.shadowfight.mod","version":"2.46.0","size_text":"135.0 MB","category":"Mod","icon_url":"https://drive.usercontent.google.com/download?id=1qgMlT2SiBa8WZQy5rBAldq6SNiYhg0Oy&export=download&confirm=t","apk_url":"https://drive.usercontent.google.com/download?id=1EPPCO9ekpLXckcBy5qprcpZmcU6LHBwt&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":163,"name":"Minecraft MOD","package_name":"com.mojang.minecraftpe.mod","version":"1.26.70.3","size_text":"997.6 MB","category":"Mod","icon_url":"https://drive.usercontent.google.com/download?id=1JCxeqn17NSmpUxChij6IjshWbTiY9ugo&export=download&confirm=t","apk_url":"https://drive.usercontent.google.com/download?id=1pfDNAynBChDNsVkRHLzkqsqyoF2Vwv3R&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":162,"name":"Mobile Legends MOD","package_name":"com.mobile.legends.mod","version":"2.1.61.11705","size_text":"156.1 MB","category":"Mod","icon_url":"https://drive.usercontent.google.com/download?id=1T5IvnR3oOqXgTZ9u3emZxFJ66GLwkG9D&export=download&confirm=t","apk_url":"https://drive.usercontent.google.com/download?id=1FM3dJWb2dpASkgrh7oYzcsCJTj2bXuFk&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":161,"name":"Instagram MOD","package_name":"com.instagram.android.mod","version":"457.0.0.55.73","size_text":"178.1 MB","category":"Mod","icon_url":"","apk_url":"https://drive.usercontent.google.com/download?id=1z3_pd9q_6ooteg5CGkh2I1UVH16Pg26c&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":160,"name":"YouTube MOD","package_name":"com.google.android.youtube.mod","version":"21.47.483","size_text":"143.8 MB","category":"Mod","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks-2/main/icons/com.google.android.youtube.png","apk_url":"https://drive.usercontent.google.com/download?id=1a8anD2LJdjYy0ZGnYn9Eq5QDwDJEBfag&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":159,"name":"Dream League Soccer MOD","package_name":"com.firsttouchgames.dls7.mod","version":"12.120","size_text":"621.9 MB","category":"Mod","icon_url":"https://drive.usercontent.google.com/download?id=157QZElcY3HcHxmKkIOCBZOoRoW1Z-SFi&export=download&confirm=t","apk_url":"https://drive.usercontent.google.com/download?id=1fkDkyD4hN3RLrICuprB4YMD8QU50WqnK&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":158,"name":"Free Fire MOD","package_name":"com.dts.freefireth.mod","version":"1.122.1","size_text":"379.0 MB","category":"Mod","icon_url":"https://drive.usercontent.google.com/download?id=1FhKvMmNbnbMpB4ZJQf8YhboQlN3eGNoT&export=download&confirm=t","apk_url":"https://drive.usercontent.google.com/download?id=1X4XyYl4qhoO6BSNwKGfd9-0Qi3hIeRKi&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":157,"name":"Remini MOD","package_name":"com.bigwinepot.nemoremo.mod","version":"3.7.1481","size_text":"162.3 MB","category":"Mod","icon_url":"https://drive.usercontent.google.com/download?id=1ylCoVcjzyTAc_wHZycvG5mzPVgCuyCoL&export=download&confirm=t","apk_url":"https://drive.usercontent.google.com/download?id=1NXuhGbSQDGZufRQIhui6aYxIdI_EnuL2&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":156,"name":"Lightroom MOD","package_name":"com.adobe.lrmobile.mod","version":"12.0.11","size_text":"166.1 MB","category":"Mod","icon_url":"","apk_url":"https://drive.usercontent.google.com/download?id=17ZKCrE99-DQnsUVBKV5PCdcURuwXEC0z&export=download&confirm=t","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":132,"name":"Picsart MOD","package_name":"com.picsart.studio.mod","version":"31.3","size_text":"75.2 MB","category":"Mod","icon_url":"","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks-2/releases/download/com.picsart.studio.mod-v31.3/com.picsart.studio-31.3.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-11"},{"id":131,"name":"Netflix MOD","package_name":"com.netflix.mediaclient.mod","version":"9.83.0","size_text":"15.4 MB","category":"Mod","icon_url":"","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks-2/releases/download/com.netflix.mediaclient.mod-v9.83.0/com.netflix.mediaclient-9.83.0.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-11"},{"id":2101,"name":"WhatsAppCleaner","package_name":"com.vishnu.whatsappcleaner","version":"v1.4.1","size_text":"1.9 MB","category":"Tools","icon_url":"https://senori.web.app/app_logo.png","apk_url":"https://f-droid.org/repo/com.vishnu.whatsappcleaner_12.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-14"},{"id":1789,"name":"Youtube Video Listing App (By The Creative Team)","package_name":"tn.creativeteam.newyoutubelistingapp","version":"1.6","size_text":"2.6 MB","category":"Social","icon_url":"https://f-droid.org/repo/icons-640/tn.creativeteam.newyoutubelistingapp.6.png","apk_url":"https://f-droid.org/repo/tn.creativeteam.newyoutubelistingapp_6.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-14"},{"id":1549,"name":"WhatsApp Web To Go - Mobile Client for WhatsApp We","package_name":"io.kuenzler.whatsappwebtogo","version":"1.7.5","size_text":"1.8 MB","category":"Social","icon_url":"https://senori.web.app/app_logo.png","apk_url":"https://f-droid.org/repo/io.kuenzler.whatsappwebtogo_39.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-14"},{"id":168,"name":"VLC","package_name":"org.videolan.vlc","version":"3.7.2","size_text":"49.1 MB","category":"Apps","icon_url":"https://f-droid.org/repo/icons-640/org.videolan.vlc.13070208.png","apk_url":"https://f-droid.org/repo/org.videolan.vlc_13070208.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-13"},{"id":122,"name":"TikTok New","package_name":"com.zhiliaoapp.musically.new","version":"48.1.4","size_text":"469.05 MB","category":"Apps","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks-2/main/icons/com.zhiliaoapp.musically.new.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks-2/releases/download/com.zhiliaoapp.musically.new-v48.1.4/com.zhiliaoapp.musically-48.1.4.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-09"},{"id":111,"name":"Instagram Lite New","package_name":"com.instagram.lite.new","version":"542.0.0.7.103","size_text":"3.83 MB","category":"Apps","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks-2/main/icons/com.instagram.lite.new.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks-2/releases/download/com.instagram.lite.new-v542.0.0.7.103/com.instagram.lite.new-542.0.0.7.103.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-09"},{"id":109,"name":"Spotify","package_name":"com.spotify.music","version":"9.2.8.2987","size_text":"153.88 MB","category":"Apps","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks-2/main/icons/com.spotify.music.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks-2/releases/download/com.spotify.music-v9.2.8.2987/com.spotify.music-9.2.8.2987.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-09"},{"id":82,"name":"Google Maps","package_name":"com.google.android.apps.maps","version":"26.49.00.1032234246","size_text":"296.31 MB","category":"Apps","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.google.android.apps.maps.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.google.android.apps.maps-v26.49.00.1032234246/com.google.android.apps.maps-26.49.00.1032234246.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-07"},{"id":61,"name":"PUBG Mobile","package_name":"com.tencent.ig","version":"4.7.0","size_text":"","category":"Apps","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.tencent.ig.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.tencent.ig-v4.7.0/com.tencent.ig-4.7.0.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-05"},{"id":59,"name":"TikTok","package_name":"com.zhiliaoapp.musically","version":"48.1.3","size_text":"","category":"Apps","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.zhiliaoapp.musically.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.zhiliaoapp.musically-v48.1.3/com.zhiliaoapp.musically-48.1.3.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-05"},{"id":55,"name":"YouTube New","package_name":"com.google.android.youtube.new","version":"21.49.124","size_text":"","category":"Apps","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.google.android.youtube.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.google.android.youtube.new-v21.49.124/com.google.android.youtube-21.49.124.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-05"},{"id":49,"name":"YouTube Music","package_name":"com.google.android.apps.youtube.music","version":"9.47.52","size_text":"","category":"Music","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.google.android.apps.youtube.music.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.google.android.apps.youtube.music-v9.47.52/com.google.android.apps.youtube.music-9.47.52.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-05"},{"id":48,"name":"MX Player","package_name":"com.mxtech.videoplayer.ad","version":"3.7.1","size_text":"","category":"Tools","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.mxtech.videoplayer.ad.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.mxtech.videoplayer.ad-v3.7.1/com.mxtech.videoplayer.ad-3.7.1.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-05"},{"id":46,"name":"Instagram Lite","package_name":"com.instagram.lite","version":"540.0.0.10.104","size_text":"","category":"Social","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.instagram.lite.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.instagram.lite-v540.0.0.10.104/com.instagram.lite-540.0.0.10.104.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-05"},{"id":45,"name":"Facebook Lite","package_name":"com.facebook.lite","version":"541.0.0.4.111","size_text":"","category":"Social","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/com.facebook.lite.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.facebook.lite-v541.0.0.4.111/com.facebook.lite-541.0.0.4.111.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-05"},{"id":39,"name":"Telegram X","package_name":"org.thunderdog.challegram","version":"11.12.0","size_text":"94.9 MB","category":"Other","icon_url":"https://raw.githubusercontent.com/dbibi698-commits/murshid-store-apks/main/icons/org.thunderdog.challegram.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/org.thunderdog.challegram-v11.12.0/picked_1796473822354_0.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-12-05"},{"id":14,"name":"Remini","package_name":"com.bigwinepot.nwdn.international","version":"3.7.1367.202522290","size_text":"122.8 MB","category":"Games","icon_url":"https://xiwlocrclppinyzlboip.supabase.co/storage/v1/object/public/store-apks/icons/com.bigwinepot.nwdn.international_202522290.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.bigwinepot.nwdn.international-202522290/com.bigwinepot.nwdn.international_202522290.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-11-27"},{"id":12,"name":"KineMaster","package_name":"com.nexstreaming.app.kinemasterfree","version":"8.1.18.36869.GP","size_text":"185.4 MB","category":"Games","icon_url":"https://xiwlocrclppinyzlboip.supabase.co/storage/v1/object/public/store-apks/icons/com.nexstreaming.app.kinemasterfree_36869.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.nexstreaming.app.kinemasterfree-36869/com.nexstreaming.app.kinemasterfree_36869.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-11-27"},{"id":9,"name":"Picsart","package_name":"com.picsart.studio","version":"31.2.6","size_text":"","category":"Games","icon_url":"https://xiwlocrclppinyzlboip.supabase.co/storage/v1/object/public/store-apks/icons/com.picsart.studio_993831206.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.picsart.studio-993831206/com.picsart.studio_993831206.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-11-26"},{"id":8,"name":"Instagram","package_name":"com.instapro.android","version":"439.0.0.38.89","size_text":"","category":"Games","icon_url":"https://xiwlocrclppinyzlboip.supabase.co/storage/v1/object/public/store-apks/icons/com.instapro.android_999999999.png","apk_url":"https://github.com/dbibi698-commits/murshid-store-apks/releases/download/com.instapro.android-999999999/com.instapro.android_999999999.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-11-26"},{"id":5,"name":"CapCut","package_name":"com.lemon.lvoverseas","version":"20.0.0","size_text":"","category":"Games","icon_url":"https://xiwlocrclppinyzlboip.supabase.co/storage/v1/object/public/store-apks/icons/com.lemon.lvoverseas_19600200.png","apk_url":"https://murshid-store-cache.dbibi698.workers.dev/dbibi698-commits/murshid-store-apks/releases/download/com.lemon.lvoverseas-19600200/com.lemon.lvoverseas_19600200.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-11-25"},{"id":4,"name":"YouTube","package_name":"com.gold.android.youtube","version":"21.42.243","size_text":"","category":"Games","icon_url":"https://xiwlocrclppinyzlboip.supabase.co/storage/v1/object/public/store-apks/icons/com.gold.android.youtube_2147483647.png","apk_url":"https://murshid-store-cache.dbibi698.workers.dev/dbibi698-commits/murshid-store-apks/releases/download/com.gold.android.youtube-2147483647/com.gold.android.youtube_2147483647.apk","rating_avg":null,"rating_count":0,"download_count":0,"description":"","policy_text":"","created_at":"2026-11-25"}]};</script>
 <script>
 "use strict";
 /* All data comes from the store backend API — no database key ships
@@ -955,7 +968,9 @@ function bindAuth(){
 
 
 const CATEGORIES = ["All","Games","Social","Tools","Video","Music","Education","Business","Health","Shopping","Other"];
-function catName(c){ return c === "Illegal" ? "Tools" : (c || "Other"); } // maps the old category name to Tools for display
+function catName(c){ return c === "Illegal" ? "Tools" : (c || "Other"); }
+const NON_GAME = {"youtube":"Video","youtube mod":"Video","instagram":"Social","instagram mod":"Social","remini":"Tools","remini mod":"Tools","kinemaster":"Tools","kinemaster mod":"Tools","capcut":"Tools","picsart":"Tools","picsart mod":"Tools","alight motion":"Tools","photoroom":"Tools","snaptube":"Video","perplexity":"Tools","chatgpt":"Tools","proton vpn":"Tools","jarvis nova":"Tools","Muse":"Tools","special effect":"Tools","ai agnet power fulyy":"Tools","firefox fast & private browser":"Tools","ps app":"Tools","football.com":"Social"};
+function normCat(name, cat){ const k = String(name||"").trim().toLowerCase(); if (cat === "Games" && NON_GAME[k]) return NON_GAME[k]; return cat || "Other"; } // maps the old category name to Tools for display
 const CAT_COLORS = {All:"#FF6B4A",Games:"#22C55E",Social:"#3B82F6",Tools:"#F59E0B",Video:"#A855F7",Music:"#EC4899",Education:"#14B8A6",Business:"#6366F1",Health:"#84CC16",Shopping:"#F97316",Other:"#64748B"};
 const REPORT_REASONS = ["Broken APK — APK is broken / won't install","Wrong app","Harmful — harmful / suspicious","Other — another problem"];
 const INSTALL_NOTE = "When the download finishes, open the APK file to install it. No login needed.";
@@ -1048,7 +1063,9 @@ const $dialog = document.getElementById("dialog");
 
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function stars(r){ const f = Math.max(0, Math.min(5, Math.floor(r))); const half = r - f >= .5; let o = ""; for (let i = 1; i <= 5; i++) o += i <= f ? "★" : (i === f + 1 && half ? "⯨" : "☆"); return o; }
-function downloadsText(c){ return c <= 0 ? "⬇ No downloads yet" : c === 1 ? "⬇ 1 download" : "⬇ " + c + " downloads"; }
+function downloadsText(c){ return c <= 0 ? "" : c === 1 ? "⬇ 1 download" : "⬇ " + c + " downloads"; }
+function verText(v){ const t = String(v||"").trim().replace(/^v+/i,""); return t ? "v" + t : ""; }
+function metaLine(app){ return [catName(app.category), verText(app.version), app.size_text].filter(Boolean).join(" • "); }
 function slugify(n){ const s = String(n).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); return s || "app"; }
 function fmtDate(iso){ const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"}); }
 function toast(msg){ const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block"; if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.style.display = "none"; }, 2600); }
@@ -1084,7 +1101,7 @@ async function loadApps(){
     return {
       id: r.id, name: r.name || "", package_name: r.package_name || "",
       version: r.version || "", size_text: r.size_text || "",
-      category: r.category || "Other", description: r.description || "",
+      category: normCat(r.name, r.category), description: r.description || "",
       policy_text: r.policy_text || "", icon_url: r.icon_url || "",
       apk_url: r.apk_url || "", created_at: r.created_at || "",
       rating_avg: rt ? rt.avg : null, rating_count: rt ? rt.count : 0,
@@ -1147,9 +1164,9 @@ function cardHtml(app){
   return '<div class="card press" role="button" tabindex="0" data-open="' + app.id + '" aria-label="Open ' + esc(app.name) + '">'
     + iconHtml(app, 64)
     + '<div class="mid"><p class="name fd">' + esc(app.name) + '</p>'
-    + '<p class="meta">' + esc(catName(app.category)) + ' • v' + esc(app.version) + ' • ' + esc(app.size_text) + '</p>'
+    + '<p class="meta">' + esc(metaLine(app)) + '</p>'
     + '<p class="rating">' + ratingLine(app, false) + '</p>'
-    + '<p class="dls">' + downloadsText(app.download_count) + '</p></div>'
+    + (app.download_count > 0 ? '<p class="dls">' + downloadsText(app.download_count) + '</p>' : '') + '</div>'
     + '<button class="dlbtn fd press" data-dl="' + app.id + '" aria-label="Download ' + esc(app.name) + '">Download</button></div>';
 }
 function compactHtml(app){
@@ -1167,7 +1184,9 @@ function appPrio(a){
   return FAMOUS.some(f => n.indexOf(f) === 0) ? 1 : 2;
 }
 function sortPriority(list){
-  return list.map((a, i) => [appPrio(a), i, a]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map(x => x[2]);
+  const seen = new Set(), deduped = [];
+  list.forEach(a => { a.category = normCat(a.name, a.category); const k = String(a.name||"").trim().toLowerCase() + "|" + a.category; if (!seen.has(k)) { seen.add(k); deduped.push(a); } });
+  return deduped.map((a, i) => [appPrio(a), i, a]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map(x => x[2]);
 }
 /* How many apps this phone can show smoothly at once. */
 function devicePageSize(){
@@ -1218,7 +1237,7 @@ const YT_SVG = '<svg width="20" height="20" viewBox="0 0 24 24"><path fill="#FF0
 function socialLinksHtml(){ return '<a class="socialink press" href="https://www.instagram.com/murshidsk598" target="_blank" rel="noopener">' + IG_SVG + '<span>@murshidsk598</span></a>' + '<a class="socialink press" href="https://www.youtube.com/channel/UCNENpBDC8znf0QaiBvVqj9g" target="_blank" rel="noopener">' + YT_SVG + '<span>AIGALAXY</span></a>'; }
 
 function topHtml(){
-  return '<div class="topbar"><img src="app_logo.png" alt=""><h1 class="fd">Murshid Store</h1>'
+  return '<div class="topbar"><img src="app_logo.png" alt=""><h1 class="fd">Senori</h1>'
     + '<span class="maclights" aria-hidden="true"><i></i><i></i><i></i></span>'
     + '<button class="iconbtn press" id="btnSettings" aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15 a1.65 1.65 0 0 0 .33 1.82 l.06.06 a2 2 0 1 1 -2.83 2.83 l-.06-.06 a1.65 1.65 0 0 0 -1.82-.33 1.65 1.65 0 0 0 -1 1.51 V21 a2 2 0 1 1 -4 0 v-.09 A1.65 1.65 0 0 0 9 19.4 a1.65 1.65 0 0 0 -1.82.33 l-.06.06 a2 2 0 1 1 -2.83-2.83 l.06-.06 a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0 -1.51-1 H3 a2 2 0 1 1 0-4 h.09 A1.65 1.65 0 0 0 4.6 9 a1.65 1.65 0 0 0 -.33-1.82 l-.06-.06 a2 2 0 1 1 2.83-2.83 l.06.06 a1.65 1.65 0 0 0 1.82.33 H9 a1.65 1.65 0 0 0 1-1.51 V3 a2 2 0 0 1 4 0 v.09 a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33 l.06-.06 a2 2 0 1 1 2.83 2.83 l-.06.06 a1.65 1.65 0 0 0 -.33 1.82 V9 a1.65 1.65 0 0 0 1.51 1 H21 a2 2 0 1 1 0 4 h-.09 a1.65 1.65 0 0 0 -1.51 1z"/></svg></button>'
     + '<button class="iconbtn press" id="btnRefresh" aria-label="Refresh"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12 a9 9 0 1 1 -2.64 -6.36"/><path d="M21 3 v6 h-6"/></svg></button></div>'
@@ -1290,7 +1309,7 @@ function renderProfile(){
     + '<p style="font-size:12px;color:var(--muted)">Saved on this device — never uploaded anywhere.</p>'
     + '<div style="margin-top:8px">' + histHtml + '</div>'
     + '<button class="widebtn fd press" id="btnPolicy">Policy</button>'
-    + '<p class="version">Murshid Store — Web</p>' + footerHtml() + '</main></div>';
+    + '<p class="version">Senori — Web</p>' + footerHtml() + '</main></div>';
   bindCommon();
   bindAuth();
   const ch = document.getElementById("btnClearHistory");
@@ -1300,12 +1319,12 @@ function renderProfile(){
 function footerHtml(){
   return '<footer class="footer"><div class="fsocial"><span class="social-label fd">Follow Murshid</span>' + socialLinksHtml() + '</div><button class="flink press" data-page="policy">Privacy Policy</button><span class="fsep">•</span>'
     + '<button class="flink press" data-page="terms">Terms</button><span class="fsep">•</span>'
-    + '<button class="flink press" data-page="about">About</button><span class="fsep">•</span><span class="flink">Speed v9</span><span class="fsep">•</span>'
+    + '<button class="flink press" data-page="about">About</button><span class="fsep">•</span><button class="flink press" data-page="dmca">DMCA</button><span class="fsep">•</span>'
     + '<button class="flink press" data-page="contact">Contact</button><span class="fsep">•</span>'
     + '<button class="flink press" data-page="videos">YouTube</button><span class="fsep">•</span>'
     + '<button class="flink press" data-page="developer">Developer</button>'
     + '<div class="fguides"><span class="fguide-label fd">Guides:</span> <button class="flink press" data-page="guide-how-to-install-apk">How to install an APK</button><span class="fsep">•</span><button class="flink press" data-page="guide-is-apk-safe">Is an APK safe?</button><span class="fsep">•</span><button class="flink press" data-page="guide-how-to-update-apps">How to update apps</button></div>'
-    + '<p class="fcopy">Senori — Murshid Store • Free Android apps &amp; games</p></footer>';
+    + '<p class="fcopy">Senori • Free Android apps &amp; games</p></footer>';
 }
 const ABOUT_HTML = `<h3 class="dsec fd">What Senori is</h3><p class="dbody">Senori, also known as Murshid Store, is a free Android app store. It lists Android apps and games as APK files that you can download and install on your phone, and it has a video page called YouTube where you can watch videos from the AIGALAXY channel. You do not need an account to download an app or to watch a video. The store is run by one person, Murshid, from Murshidabad, India, and it is built for people who want a simple, fast way to find apps without a complicated store.</p>
 <h3 class="dsec fd">Why this store exists</h3><p class="dbody">Big app stores are not always available or convenient for everyone. Sometimes an app is not listed in your country, sometimes your phone cannot run the newest version from the official store, and sometimes you simply want the APK file itself so you can keep it, share it with your own device, or install it again later. Senori exists to solve that problem: one clear page per app, with its name, version, size, category, and a direct download button. No accounts, no payment, and no confusing steps in between.</p>
@@ -1647,11 +1666,45 @@ function renderAbout(){
     + '<h2 class="page fd">About Senori</h2>' + ABOUT_HTML + '</main></div>';
   document.getElementById("btnBack").addEventListener("click", () => { wantPush = true; view = "tabs"; render(); });
 }
+function mailFormHtml(subject){
+  return '<label class="hidden" for="cfName">Your name</label><input class="field" id="cfName" placeholder="Your name" maxlength="80">'
+    + '<label class="hidden" for="cfEmail">Your email</label><input class="field" id="cfEmail" type="email" placeholder="Your email" maxlength="120">'
+    + '<label class="hidden" for="cfMsg">Message</label><textarea class="field" id="cfMsg" placeholder="Your message (app name / link if reporting)" rows="5" maxlength="2000"></textarea>'
+    + '<button class="bigdl fd press" id="btnSendMail" style="margin-top:12px">Send message</button>'
+    + '<p class="sub" style="margin-top:8px">This opens your email app addressed to dbibi698@gmail.com — just press Send there.</p>';
+}
+function bindMailForm(subject){
+  const b = document.getElementById("btnSendMail");
+  if (!b) return;
+  b.addEventListener("click", () => {
+    const name = document.getElementById("cfName").value.trim();
+    const email = document.getElementById("cfEmail").value.trim();
+    const msg = document.getElementById("cfMsg").value.trim();
+    if (!msg) { toast("Please write a message first."); return; }
+    const body = "Name: " + name + "\nEmail: " + email + "\n\n" + msg;
+    location.href = "mailto:dbibi698@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
+}
 function renderContact(){
   $view.innerHTML = '<div class="wrap"><main style="padding:8px 4px 0">'
     + '<button class="backbtn fd press" id="btnBack">← Back</button>'
-    + '<h2 class="page fd">Contact</h2><p class="dbody" style="margin-top:12px">' + esc(CONTACT_TEXT) + '</p></main></div>';
+    + '<h2 class="page fd">Contact</h2><p class="dbody" style="margin-top:12px">' + esc(CONTACT_TEXT) + '</p>'
+    + mailFormHtml("Senori contact") + footerHtml() + '</main></div>';
   document.getElementById("btnBack").addEventListener("click", () => { wantPush = true; view = "tabs"; render(); });
+  bindMailForm("Senori contact");
+  bindFooterLinks();
+}
+const DMCA_HTML = `<h3 class="dsec fd">Copyright / DMCA takedown</h3><p class="dbody">Senori respects the rights of app developers and content owners. If you believe an app, icon, or video listed on Senori infringes your copyright, send a takedown request with: (1) your name and contact email, (2) the name of the work and proof you own it or act for the owner, (3) the exact Senori page URL of the listing, and (4) a statement that you believe in good faith that the use is not authorised. We review every request and remove or disable listings that infringe. Repeat-infringer listings are removed.</p><h3 class="dsec fd">Send a takedown request</h3><p class="dbody">Use the form below or email dbibi698@gmail.com with subject "DMCA takedown".</p>`;
+function renderDmca(){
+  $view.innerHTML = '<div class="wrap"><main style="padding:8px 4px 0">'
+    + '<button class="backbtn fd press" id="btnBack">← Back</button>'
+    + '<h2 class="page fd">DMCA</h2>' + DMCA_HTML + mailFormHtml("DMCA takedown") + footerHtml() + '</main></div>';
+  document.getElementById("btnBack").addEventListener("click", () => { wantPush = true; view = "tabs"; render(); });
+  bindMailForm("DMCA takedown");
+  bindFooterLinks();
+}
+function bindFooterLinks(){
+  $view.querySelectorAll("[data-page]").forEach(el => el.addEventListener("click", () => { const pg = el.getAttribute("data-page"); wantPush = true; if (pg === "videos") { view = "tabs"; tab = "videos"; } else if (pg.indexOf("guide-") === 0) { view = "guide"; guideSlug = pg.slice(6); } else { view = pg; } render(); window.scrollTo(0, 0); }));
 }
 function renderPolicy(){
   $view.innerHTML = '<div class="wrap"><main style="padding:8px 4px 0">'
@@ -1689,7 +1742,7 @@ function renderDetail(){
   if (!a) { $view.innerHTML = '<div class="detailbg"><p class="loading">Loading…</p></div>'; return; }
   const favs = getFavs();
   const isFav = favs.includes(a.package_name);
-  const others = apps.filter(x => x.id !== a.id).sort((x, y) => (x.category === a.category ? 0 : 1) - (y.category === a.category ? 0 : 1));
+  const others = apps.filter(x => x.id !== a.id).sort((x, y) => (x.category === a.category ? 0 : 1) - (y.category === a.category ? 0 : 1)).slice(0, 96);
   const ratingTop = (a.rating_count > 0 && a.rating_avg !== null) ? a.rating_avg.toFixed(1) + " ★" : "— ★";
   const ratingBot = a.rating_count > 0 ? a.rating_count + " reviews" : "New app";
   const ratingHead = (a.rating_count > 0 && a.rating_avg !== null)
@@ -1705,7 +1758,7 @@ function renderDetail(){
     + '<button class="backbtn fd press" id="btnBack">← Back</button>'
     + '<div class="dhead">' + iconHtml(a, 72)
     + '<div class="mid"><h1 class="fd">' + esc(a.name) + '</h1>'
-    + '<p class="dmeta">' + esc(catName(a.category)) + ' • v' + esc(a.version) + ' • ' + esc(a.size_text) + ' • ' + esc(a.package_name) + '</p>'
+    + '<p class="dmeta">' + esc([metaLine(a), a.package_name].filter(Boolean).join(" • ")) + '</p>'
     + '<p class="drating">' + ratingHead + '</p></div>'
     + '<div class="menuwrap"><button class="iconbtn press" id="btnMore" aria-label="More options" style="color:var(--text)">'
     + '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>'
@@ -1713,14 +1766,15 @@ function renderDetail(){
     + '<div class="stats"><div class="stat"><p class="top">' + ratingTop + '</p><p class="bot">' + ratingBot + '</p></div><div class="vdiv"></div>'
     + '<div class="stat"><p class="top">' + esc(a.size_text || "—") + '</p><p class="bot">Size</p></div><div class="vdiv"></div>'
     + '<div class="stat"><p class="top">' + esc(catName(a.category)) + '</p><p class="bot">Category</p></div><div class="vdiv"></div>'
-    + '<div class="stat"><p class="top">⬇ ' + a.download_count + '</p><p class="bot">Downloads</p></div></div>'
+    + '<div class="stat"><p class="top">' + (a.download_count > 0 ? '⬇ ' + a.download_count : 'New') + '</p><p class="bot">Downloads</p></div></div>'
     + '<button class="bigdl fd press" id="btnDownload">Download</button>'
     + '<div class="rowbtns"><button class="fd press" id="btnFav">' + (isFav ? "Remove favourite" : "Favourite") + '</button>'
     + '<button class="fd press" id="btnReport">Report</button></div>'
     + '<p class="note" style="margin-top:6px">' + INSTALL_NOTE + '</p>'
-    + '<h3 class="dsec fd">Description</h3><p class="dbody">' + esc(String(a.description || "").trim() ? a.description : "No description given.") + '</p>'
+    + (String(a.description || "").trim() ? '<h3 class="dsec fd">Description</h3><p class="dbody">' + esc(a.description) + '</p>' : '')
     + detailContentHtml(a)
-    + '<h3 class="dsec fd">This app\'s Privacy Policy</h3><p class="policycard">' + esc(String(a.policy_text || "").trim() ? a.policy_text : "No Privacy Policy given for this app.") + '</p>'
+    + '<h3 class="dsec fd">App information</h3><p class="dbody">' + esc([verText(a.version) ? "Version: " + verText(a.version) : "", a.size_text ? "Size: " + a.size_text : "", "Category: " + catName(a.category), a.package_name ? "Package: " + a.package_name : "", a.created_at ? "Added: " + fmtDate(a.created_at) : ""].filter(Boolean).join("\n")) + '</p>'
+    + (String(a.policy_text || "").trim() ? '<h3 class="dsec fd">This app\'s Privacy Policy</h3><p class="policycard">' + esc(a.policy_text) + '</p>' : '')
     + '<h3 class="dsec fd">Reviews</h3><div style="margin-top:6px">' + reviewsHtml + '</div>'
     + '<h3 class="dsec fd">Write a review</h3><p class="sub" style="margin-top:4px">Your name is shown next to your review.</p>'
     + '<div style="margin-top:8px" role="radiogroup" aria-label="Your star rating">' + starBtns + '</div>'
@@ -1728,16 +1782,18 @@ function renderDetail(){
     + '<label class="hidden" for="reviewText">Your review</label><textarea class="field" id="reviewText" placeholder="How did you like this app?" rows="2" maxlength="1000"></textarea>'
     + '<p class="err hidden" id="reviewErr"></p>'
     + '<button class="bigdl fd press" id="btnReview" style="margin-top:8px">Submit review</button>'
-    + (others.length ? '<h3 class="dsec fd">More apps</h3><div style="margin-top:8px">' + others.map(cardHtml).join("") + '</div>' : "")
+    + (others.length ? '<h3 class="dsec fd">More apps</h3><div id="moreApps" style="margin-top:8px">' + others.slice(0, 24).map(cardHtml).join("") + '</div>' + (others.length > 24 ? '<button class="widebtn fd press" id="btnMoreApps">Load more apps</button>' : '') : "")
     + footerHtml() + '</div></div>';
   bindCards($view);
+  const btnMore = document.getElementById("btnMoreApps");
+  if (btnMore) { let shown = 24; btnMore.addEventListener("click", () => { const box = document.getElementById("moreApps"); const next = others.slice(shown, shown + 24); shown += next.length; const tmp = document.createElement("div"); tmp.innerHTML = next.map(cardHtml).join(""); bindCards(tmp); while (tmp.firstChild) box.appendChild(tmp.firstChild); if (shown >= others.length) btnMore.remove(); }); }
   const rn = document.getElementById("reviewName");
   if (rn && fbUser && fbUser.displayName) rn.value = fbUser.displayName;
   document.getElementById("btnBack").addEventListener("click", () => { wantPush = true; view = "tabs"; render(); });
   document.getElementById("btnMore").addEventListener("click", () => document.getElementById("moreMenu").classList.toggle("hidden"));
   document.getElementById("btnShare").addEventListener("click", async () => {
     document.getElementById("moreMenu").classList.add("hidden");
-    const text = "Murshid Store - " + a.name + " https://senori.web.app/app/" + slugify(a.name);
+    const text = "Senori - " + a.name + " https://senori.web.app/app/" + slugify(a.name);
     try {
       if (navigator.share) await navigator.share({ text });
       else if (navigator.clipboard) { await navigator.clipboard.writeText(text); toast("Share text copied"); }
@@ -2092,7 +2148,7 @@ function renderVideoList(){
   let show = list;
   if (videoTab === "shorts") show = list.filter(v => v.kind === "short");
   if (!show.length) {
-    box.innerHTML = '<div class="vempty"><h3 class="fd">No videos yet</h3><p>' + (q ? "Nothing matches your search. Try a different word." : (videoTab === "shorts" ? "No Shorts yet. Short vertical videos under 60 seconds appear here automatically when the owner uploads one." : "The owner has not uploaded any videos yet. New videos from AIGALAXY will appear here as soon as they are uploaded.")) + '</p>' + (isOwnerUser() ? '<p>Use the Upload section below to add the first video.</p>' : "") + '</div>';
+    box.innerHTML = '<div class="vempty"><h3 class="fd">No videos yet</h3><p>' + (q ? "Nothing matches your search. Try a different word." : (videoTab === "shorts" ? "No Shorts yet. Short vertical videos under 60 seconds appear here automatically when the owner uploads one." : "No videos are uploaded here yet. Watching is free — new AIGALAXY videos will appear here as soon as they are uploaded. Meanwhile watch on YouTube: youtube.com/channel/UCNENpBDC8znf0QaiBvVqj9g")) + '</p>' + (isOwnerUser() ? '<p>Use the Upload section below to add the first video.</p>' : "") + '</div>';
     return;
   }
   box.innerHTML = '<div class="vidgrid">' + show.map(videoCardHtml).join("") + '</div>';
@@ -2760,6 +2816,7 @@ function urlForState(){
   if (view === "terms") return "/terms";
   if (view === "about") return "/about";
   if (view === "contact") return "/contact";
+  if (view === "dmca") return "/dmca";
   if (view === "developer") return "/developer";
   if (tab === "videos") return "/videos";
   if (tab === "games") return "/games";
@@ -2804,6 +2861,7 @@ function routeFromUrl(){
   else if (p === "/terms") { view = "terms"; }
   else if (p === "/about") { view = "about"; }
   else if (p === "/contact") { view = "contact"; }
+  else if (p === "/dmca") { view = "dmca"; }
   else if (p === "/developer") { view = "developer"; }
   else if (p === "/admin" || p === "/admin.html") { view = "tabs"; tab = "home"; }
   else {
@@ -2822,7 +2880,9 @@ function setPageMeta(title, desc){
   m.content = desc;
 }
 function render(){
+  if (window.__rescueAds) window.__rescueAds();
   syncUrl();
+  setTimeout(function(){ if (window.__placeAds) window.__placeAds(); }, 0);
   const META = {
     home: ["Senori — Free APK Store | Download Android Apps & Games", "Senori — free APK store. Download Android apps and games as APK files: trending apps, new apps, games and more. No login needed to download."],
     games: ["Games — Senori Free APK Store", "Download free Android games as APK files from Senori — action, racing, puzzle and more games, updated daily."],
@@ -2831,6 +2891,7 @@ function render(){
     profile: ["Profile — Senori", "Your Senori profile — favourites, downloads and account settings."],
     about: ["About Senori — Free APK Store", "About Senori, the free APK store by Murshid — what it is, how apps are added and how downloads work."],
     contact: ["Contact — Senori", "Contact Senori — support, app requests and feedback for the free APK store."],
+    dmca: ["DMCA — Senori", "Senori DMCA takedown policy — how copyright owners can request removal of a listing."],
     policy: ["Privacy Policy — Senori", "Senori privacy policy — what data is collected, cookies, analytics and your choices."],
     terms: ["Terms & Conditions — Senori", "Senori terms and conditions for downloading APKs and using the store and videos."],
     developer: ["Senori Developer — Publish your app", "Senori Developer — publish your Android app on Senori for free. Submit your APK, get reviewed, and go live on the Senori store."],
@@ -2849,6 +2910,7 @@ function render(){
   if (view === "terms") return renderTerms();
   if (view === "about") return renderAbout();
   if (view === "contact") return renderContact();
+  if (view === "dmca") return renderDmca();
   if (view === "developer") return renderDeveloper();
   renderNav();
   if (tab === "home") renderHome();
@@ -2908,7 +2970,7 @@ function openSearchOverlay(){
   input.value = "";
   box.innerHTML = "";
   count.textContent = "";
-  hint.textContent = apps.length ? "Search " + apps.length + " apps \u2014 try a name, category or package." : "Type to search the store.";
+  hint.textContent = apps.length ? "Search " + (totalApps || apps.length) + " apps \u2014 try a name, category or package." : "Type to search the store.";
   setTimeout(() => input.focus(), 60);
   if (totalApps && apps.length < totalApps && window.__ensureFull) window.__ensureFull().then(() => { if (searchOpen && input.value.trim()) runOverlaySearch(input.value); });
 }
@@ -2922,7 +2984,7 @@ function runOverlaySearch(q){
   const hint = document.getElementById("soHint");
   const count = document.getElementById("soCount");
   const query = q.trim().toLowerCase();
-  if (!query) { box.innerHTML = ""; count.textContent = ""; hint.textContent = apps.length ? "Search " + apps.length + " apps \u2014 try a name, category or package." : "Type to search the store."; return; }
+  if (!query) { box.innerHTML = ""; count.textContent = ""; hint.textContent = apps.length ? "Search " + (totalApps || apps.length) + " apps \u2014 try a name, category or package." : "Type to search the store."; return; }
   const res = sortPriority(apps.filter(a => a.name.toLowerCase().includes(query) || catName(a.category).toLowerCase().includes(query) || a.package_name.toLowerCase().includes(query)));
   hint.textContent = "";
   count.textContent = res.length ? res.length + " result" + (res.length === 1 ? "" : "s") + " for \u201c" + q.trim() + "\u201d" : "";
@@ -2963,7 +3025,7 @@ function skeletonHtml(){
   try {
     const c = JSON.parse(localStorage.getItem("ms-apps-lite") || "null");
     if (c && Array.isArray(c.apps) && c.apps.length) {
-      apps = sortPriority(c.apps); totalApps = c.total || c.apps.length;
+      apps = sortPriority(c.apps); totalApps = Math.max(c.total || 0, apps.length, 5000);
       routeFromUrl(); hideSplash(); render(); instantShown = true;
     }
   } catch(e){}
