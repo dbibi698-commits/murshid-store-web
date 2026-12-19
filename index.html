@@ -553,7 +553,32 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
     f.setAttribute('scrolling','no'); f.title='Advertisement';
     f.srcdoc='<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:0;overflow:hidden">'
       + '<scr'+'ipt data-cfasync="false">atOptions={\'key\':\'9d672131a9203df95cef88b5a3acce77\',\'format\':\'iframe\',\'height\':250,\'width\':300,\'params\':{}};</scr'+'ipt>'
-      + '<scr'+'ipt data-cfasync="false" src="https://bellnewyork.org/22/9d672131a9203df95cef88b5a3acce77"></scr'+'ipt></body></html>';
+      + '<scr'+'ipt data-cfasync="false" src="https://bellnewyork.org/22/9d672131a9203df95cef88b5a3acce77"></scr'+'ipt><!-- PWA Install App (Senori) -->
+<style>
+#senoriInstallBtn{position:fixed;right:14px;bottom:86px;z-index:90;display:none;align-items:center;gap:8px;background:var(--accent,#6C5CE7);color:#fff;font-weight:700;font-size:14px;border:none;border-radius:999px;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer}
+#senoriInstallHint{position:fixed;left:12px;right:12px;bottom:86px;z-index:91;display:none;background:var(--card,#1B1930);color:var(--text,#fff);border:1px solid var(--divider,#333);border-radius:14px;padding:14px;font-size:13px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+</style>
+<button id="senoriInstallBtn" type="button" aria-label="Install Senori app">⬇ Install App</button>
+<div id="senoriInstallHint" role="dialog" aria-label="Install instructions"></div>
+<script>
+(function(){
+  var btn=document.getElementById('senoriInstallBtn');
+  var hint=document.getElementById('senoriInstallHint');
+  var deferred=null;
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  if(standalone) return;
+  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;btn.style.display='flex';});
+  window.addEventListener('appinstalled',function(){btn.style.display='none';hint.style.display='none';deferred=null;});
+  if(isIOS){btn.style.display='flex';}
+  btn.addEventListener('click',function(){
+    if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;btn.style.display='none';});}
+    else if(isIOS){hint.innerHTML='Senori install korte: niche <b>Share</b> button chap dao, tarpor <b>Add to Home Screen</b> chap dao.';hint.style.display='block';}
+    else{hint.innerHTML='Chrome menu (⋮) theke <b>Install app</b> / <b>Add to Home screen</b> chap dao.';hint.style.display='block';}
+  });
+})();
+</script>
+</body></html>';
     el.appendChild(f);
   }
   if(el && 'IntersectionObserver' in window){
