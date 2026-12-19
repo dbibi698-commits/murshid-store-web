@@ -553,9 +553,9 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
   }
   function loadBanner(){
     if(bannerLoaded) return; bannerLoaded=true;
-    window.atOptions={'key':'a8a1a7e8b4ac8e5a6d2fe2f6d9c7f7fa','format':'iframe','height':250,'width':300,'params':{}};
+    window.atOptions={'key':'9d672131a9203df95cef88b5a3acce77','format':'iframe','height':250,'width':300,'params':{}};
     var s=document.createElement('script');
-    s.src='https://bellnewyork.org/a8/a1/a7e8b4ac8e5a6d2fe2f6d9c7f7fa.js';
+    s.setAttribute('data-cfasync','false'); s.src='https://bellnewyork.org/22/9d672131a9203df95cef88b5a3acce77';
     document.getElementById('adBannerSlot').appendChild(s);
   }
   function watch(el,fn){
