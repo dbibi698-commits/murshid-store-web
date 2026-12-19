@@ -1929,28 +1929,9 @@ function showDownloadAd(cb){
   document.getElementById("btnContinueDl").addEventListener("click", done);
   document.getElementById("btnCloseDlAd").addEventListener("click", done);
 }
-// Adsterra popunder (unit Popunder_1): loads only when a Download button is
-// clicked, at most once per user per day. Never blocks the download.
-let __popunderLoaded = false;
-function maybeLoadPopunder(){
-  if (__popunderLoaded) return;
-  try {
-    const d = new Date();
-    const today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-    if (localStorage.getItem("senori-popunder-date") === today) return;
-    localStorage.setItem("senori-popunder-date", today);
-    __popunderLoaded = true;
-    const s = document.createElement("script");
-    s.setAttribute("data-cfasync", "false");
-    s.async = true;
-    s.src = "https://accountut.com/1/02a6b61f4cc3fc6833e31edd9fe0bfff";
-    (document.head || document.documentElement).appendChild(s);
-  } catch (e) { /* ads must never break downloads */ }
-}
 async function handleDownload(a){
   if (!a.apk_url) { toast("No download link for this app yet."); return; }
   if (dlAbort) { toast("A download is already running — please wait or cancel it."); return; }
-  maybeLoadPopunder();
   showDownloadAd(function(){ startDownload(a); });
 }
 async function startDownload(a){
