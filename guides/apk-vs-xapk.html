@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APK vs XAPK vs APKS: What Is the Difference? | Senori Guides</title>
+<meta name="description" content="APK, XAPK, APKS and split APKs explained in plain language: what each format contains, when you will meet them, and how to install each one safely.">
+<link rel="canonical" href="https://senori.web.app/guides/apk-vs-xapk">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#12102A;color:#F4F2FF;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65}
+main{max-width:760px;margin:0 auto;padding:24px 18px 56px}
+.card{background:#1B1840;border:1px solid #322D66;border-radius:16px;padding:28px 26px}
+a{color:#B9A8FF}h1{font-size:1.9rem;line-height:1.25;margin:.2em 0 .5em}h2{font-size:1.3rem;margin:1.6em 0 .5em;color:#D9D2FF}
+.meta{color:#A79ED6;font-size:.92rem}.note{background:#241E55;border-left:4px solid #8B7CFF;border-radius:8px;padding:12px 16px;margin:18px 0}
+ol,ul{padding-left:1.3em}li{margin:.35em 0}nav{margin-bottom:18px;font-size:.95rem}footer{margin-top:28px;color:#A79ED6;font-size:.92rem}
+table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid #322D66;padding:8px 10px;text-align:left;vertical-align:top}th{background:#241E55}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="https://senori.web.app/">Senori home</a> · <a href="https://senori.web.app/guides/">All guides</a></nav>
+<article class="card">
+<h1>APK vs XAPK vs APKS: What Is the Difference?</h1>
+<p class="meta">The file formats behind Android apps, explained without jargon, from Senori.</p>
+<p>Download an Android app outside an app store and you may meet several file endings: <strong>.apk</strong>, <strong>.xapk</strong>, <strong>.apks</strong>, or even a plain <strong>.zip</strong>. They are not competing brands; they are different ways of packaging the same thing — an app and the extra files it needs. Knowing which is which saves you from failed installs, missing game data, and the "App not installed" message covered in <a href="https://senori.web.app/guides/fix-app-not-installed">our troubleshooting guide</a>.</p>
+
+<h2>APK: the standard package</h2>
+<p>APK stands for Android Package Kit. It is the original, official format: one file containing the app's code, resources, and manifest, signed by the developer. Android installs an APK directly — tap it, confirm, done. For most small and medium apps, a single APK is all you need, and it is the format Senori focuses on because it works with the phone's built-in installer and needs no extra tools. If you are new to this, start with <a href="https://senori.web.app/guides/how-to-install-apk">how to install an APK</a>.</p>
+
+<h2>Why split APKs exist</h2>
+<p>Modern apps contain parts that only some phones need: code for different processor types, images for different screen densities, and language packs. Shipping everything to everyone makes downloads huge. So Google introduced <strong>split APKs</strong> (also called app bundles on the developer side): a base APK plus smaller configuration APKs, and the store sends your phone only the pieces it needs. The result is smaller downloads, but it means an app may now consist of several APK files that must be installed together, in one session. Tapping just the base file often fails or produces an app that crashes because its other pieces are missing.</p>
+
+<h2>XAPK and APKS: bundles of splits</h2>
+<p>Because several loose files are awkward to share, third-party stores created container formats that wrap the splits — and sometimes extra data — into a single download:</p>
+<ul>
+<li><strong>XAPK</strong> is a ZIP-style container holding the base APK, any split APKs, and sometimes an OBB data folder (large extra assets, common in games). Android cannot open it natively; you need an installer app that understands the format, or you must extract it manually and place the OBB folder in the correct location under <em>Android/obb/</em>.</li>
+<li><strong>APKS</strong> is a similar container, created by the SAI (Split APKs Installer) tool. It holds the split APK files and is installed with SAI or a compatible installer.</li>
+<li><strong>APKM</strong> is another container of the same family, associated with APKMirror's installer.</li>
+</ul>
+<p>All three are essentially archives. The important point is that none of them install by simply tapping in a file manager unless an app on your phone has registered to handle them.</p>
+
+<h2>Quick comparison</h2>
+<table>
+<tr><th>Format</th><th>What is inside</th><th>How it installs</th></tr>
+<tr><td>APK</td><td>One complete app package</td><td>Directly, with Android's built-in installer</td></tr>
+<tr><td>Split APKs</td><td>Base APK + configuration APKs</td><td>Together, in one install session via an installer app</td></tr>
+<tr><td>XAPK</td><td>APKs plus possibly OBB game data</td><td>With a compatible installer, or manual extraction</td></tr>
+<tr><td>APKS / APKM</td><td>A set of split APKs</td><td>With SAI / APKMirror Installer or similar</td></tr>
+</table>
+
+<h2>Which one should you choose?</h2>
+<p>If a plain APK is offered and it matches your phone's architecture and Android version, prefer it: it is the simplest, most transparent option, and Android's own installer and Play Protect checks apply directly. Choose a bundle format when the app is only available that way — large games with OBB data are the typical case — and use a well-known installer app for it. Be careful about where the installer itself comes from; an unknown "XAPK installer" asking for broad permissions is a risk, as discussed in <a href="https://senori.web.app/guides/check-app-permissions">our permissions guide</a>.</p>
+<p>Also check sizes before downloading. A bundle that is far smaller than the same app elsewhere may be missing its data files, while one that is far larger may contain extras you did not ask for. On a slow connection, the smaller split-based download can be a real advantage — see <a href="https://senori.web.app/guides/download-apk-slow-internet">downloading on slow internet</a> for ways to avoid wasted data.</p>
+
+<div class="note"><strong>Safety note:</strong> The format tells you nothing about whether an app is safe. Whatever the container, only download from sources you trust, and read Android's install warnings. See <a href="https://senori.web.app/guides/is-apk-safe">Is installing APKs safe?</a></div>
+
+<h2>Frequently asked questions</h2>
+<h3>Can I rename an XAPK to APK and install it?</h3>
+<p>No. Renaming does not change the contents; Android will fail to parse it. It must be extracted or handled by a compatible installer.</p>
+<h3>Why does a game install but show a black screen or missing data?</h3>
+<p>Usually the OBB data folder was not copied to the right place, or the split files for your device were not installed with the base APK.</p>
+<h3>Are split APKs a sign of a modified app?</h3>
+<p>Not by themselves. Splits are Google's own delivery method; many legitimate apps use them. Judge safety by the source and the developer signature, not the format.</p>
+
+<footer>More help: <a href="https://senori.web.app/guides/how-to-update-apps">How to update apps</a> · <a href="https://senori.web.app/guides/backup-before-updating-apps">Back up before updating</a> · <a href="https://senori.web.app/">Browse free apps on Senori</a></footer>
+</article>
+</main>
+</body>
+</html>

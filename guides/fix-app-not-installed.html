@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix 'App not installed' Error on Android | Senori Guides</title>
+<meta name="description" content="Seeing 'App not installed' on Android? Work through the real causes — signature conflicts, low storage, wrong architecture, corrupt downloads — and fix each one safely.">
+<link rel="canonical" href="https://senori.web.app/guides/fix-app-not-installed">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#12102A;color:#F4F2FF;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65}
+main{max-width:760px;margin:0 auto;padding:24px 18px 56px}
+.card{background:#1B1840;border:1px solid #322D66;border-radius:16px;padding:28px 26px}
+a{color:#B9A8FF}h1{font-size:1.9rem;line-height:1.25;margin:.2em 0 .5em}h2{font-size:1.3rem;margin:1.6em 0 .5em;color:#D9D2FF}
+.meta{color:#A79ED6;font-size:.92rem}.note{background:#241E55;border-left:4px solid #8B7CFF;border-radius:8px;padding:12px 16px;margin:18px 0}
+ol,ul{padding-left:1.3em}li{margin:.35em 0}nav{margin-bottom:18px;font-size:.95rem}footer{margin-top:28px;color:#A79ED6;font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="https://senori.web.app/">Senori home</a> · <a href="https://senori.web.app/guides/">All guides</a></nav>
+<article class="card">
+<h1>Fix 'App not installed' Error on Android</h1>
+<p class="meta">A step-by-step troubleshooting guide from Senori, the free Android APK store.</p>
+<p>You tap an APK file, watch the progress bar, and then Android simply says <strong>"App not installed."</strong> The good news is that it almost always comes from a short list of causes, each with a safe fix. Work through the checks below in order, testing the install after each step.</p>
+
+<h2>1. Check whether an older or different copy is already installed</h2>
+<p>The single most common cause is a signature conflict. Every Android app is signed with a developer key. If a version of the same app is already on your phone but was signed with a different key — for example, one copy came from the Play Store and the new file came from somewhere else — Android refuses to replace it and shows "App not installed" instead of explaining why.</p>
+<p>Open <strong>Settings → Apps</strong>, find the app, and check whether it is already installed. If it is, decide which copy you want to keep. If you want the new file, back up anything important inside the app first (see our <a href="https://senori.web.app/guides/backup-before-updating-apps">backup guide</a>), then uninstall the old copy and install the new file fresh. Be aware that uninstalling usually deletes the app's local data, so do not skip the backup step for apps that store photos, documents, or game progress on the device.</p>
+
+<h2>2. Make sure you have enough free storage</h2>
+<p>Installing an app needs more space than the size of the APK itself, because Android unpacks and optimises the app during installation. A large game may need several gigabytes of temporary room even if the final installed size is smaller. Go to <strong>Settings → Storage</strong> and check the free space. If you are below roughly a gigabyte free, clear caches, remove downloads you no longer need, or move photos to a memory card or cloud storage. Our guide on <a href="https://senori.web.app/guides/free-up-space-android">freeing up space on Android</a> walks through the safest things to delete first.</p>
+
+<h2>3. Confirm the APK matches your phone</h2>
+<p>Many apps are built for a specific processor architecture, most commonly <strong>arm64-v8a</strong> on modern phones, and some require a minimum Android version. If the file was built for a different architecture, or your Android version is older than the app requires, installation fails with the same vague message. Check your Android version in <strong>Settings → About phone</strong>, and compare it with the requirements listed on the app's page before downloading. When a store offers several variants, choose the one labelled for your architecture; if you are unsure, the universal or arm64 build is usually the right choice for phones sold in the last several years.</p>
+
+<h2>4. Re-download a possibly corrupt file</h2>
+<p>A download that was interrupted — by a weak signal, a switched-off screen, or a full storage card — can leave a file that looks complete but is missing pieces. Android will try to parse it and fail. Delete the file, reconnect to a stable network, and download it again. If downloads keep failing on a slow connection, our tips for <a href="https://senori.web.app/guides/download-apk-slow-internet">downloading APKs on slow internet</a> can help. After re-downloading, compare the file size with the size shown on the download page; a noticeably smaller file is a sign the download did not finish.</p>
+
+<h2>5. Allow installs from your browser or file manager</h2>
+<p>Since Android 8, permission to install apps is granted per source app, not globally. If you downloaded the APK with your browser but only ever allowed installs from your file manager, the install may be blocked or fail silently. Go to <strong>Settings → Apps → Special app access → Install unknown apps</strong> and allow the app you are installing from. Only allow this for apps you trust, and consider turning it off again afterwards. Our guide on <a href="https://senori.web.app/guides/how-to-install-apk">how to install an APK</a> covers this setting in detail.</p>
+
+<h2>6. Restart, then try once more</h2>
+<p>Occasionally the package installer gets stuck after a failed attempt, and later installs fail too. A restart clears that state; then install the file before opening lots of other apps. If it still fails, the file is probably damaged or built for different hardware — download a fresh copy from the app's official page rather than trying random "installer fixer" apps.</p>
+
+<div class="note"><strong>Safety note:</strong> Never disable Play Protect or other security scanning just to force an install through. If Android warns that an app may be harmful, read the warning carefully. Our explainer on <a href="https://senori.web.app/guides/play-protect-explained">how Play Protect works</a> helps you judge those messages.</div>
+
+<h2>Frequently asked questions</h2>
+<h3>Will uninstalling the old app delete my data?</h3>
+<p>Usually, yes — local data stored inside the app is removed with it, unless the app syncs to an account or you back it up first. Data in shared folders such as Pictures or Download normally stays.</p>
+<h3>Why does the same APK install on my friend's phone but not mine?</h3>
+<p>The most likely reasons are a different processor architecture, an older Android version, less free storage, or an existing copy signed with a different key on your phone.</p>
+<h3>Is it safe to keep trying different APK files?</h3>
+<p>Only download from sources you trust, and check the app name, developer, and file size each time. Random re-uploads are a common way malware spreads.</p>
+
+<footer>More help: <a href="https://senori.web.app/guides/is-apk-safe">Is installing APKs safe?</a> · <a href="https://senori.web.app/guides/how-to-update-apps">How to update apps</a> · <a href="https://senori.web.app/">Browse free apps on Senori</a></footer>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Check and Manage App Permissions on Android | Senori Guides</title>
+<meta name="description" content="Learn how to see what each Android app can access — camera, microphone, location, contacts — and how to grant, limit, or revoke permissions safely.">
+<link rel="canonical" href="https://senori.web.app/guides/check-app-permissions">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#12102A;color:#F4F2FF;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65}
+main{max-width:760px;margin:0 auto;padding:24px 18px 56px}
+.card{background:#1B1840;border:1px solid #322D66;border-radius:16px;padding:28px 26px}
+a{color:#B9A8FF}h1{font-size:1.9rem;line-height:1.25;margin:.2em 0 .5em}h2{font-size:1.3rem;margin:1.6em 0 .5em;color:#D9D2FF}
+.meta{color:#A79ED6;font-size:.92rem}.note{background:#241E55;border-left:4px solid #8B7CFF;border-radius:8px;padding:12px 16px;margin:18px 0}
+ol,ul{padding-left:1.3em}li{margin:.35em 0}nav{margin-bottom:18px;font-size:.95rem}footer{margin-top:28px;color:#A79ED6;font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="https://senori.web.app/">Senori home</a> · <a href="https://senori.web.app/guides/">All guides</a></nav>
+<article class="card">
+<h1>How to Check and Manage App Permissions on Android</h1>
+<p class="meta">Take control of what your apps can see and do, with this plain-language guide from Senori.</p>
+<p>Permissions are Android's way of asking your approval before an app touches something sensitive: your camera, microphone, location, contacts, photos, or files. A flashlight app needs the camera flash; it does not need your contacts. A photo editor needs your pictures; it rarely needs your microphone. Checking permissions takes a couple of minutes, and it is one of the most effective privacy habits you can build. This guide shows where to look, what the choices mean, and which permissions deserve extra care.</p>
+
+<h2>See what one app can access</h2>
+<p>The quickest route is through the app itself:</p>
+<ol>
+<li>Long-press the app's icon on your home screen or app drawer.</li>
+<li>Tap <strong>App info</strong> (the small "i" icon on some phones).</li>
+<li>Tap <strong>Permissions</strong>.</li>
+</ol>
+<p>You will see two groups: permissions the app is currently allowed to use, and permissions it has asked for but not been granted. Tap any permission to change it. On newer versions of Android you often get three choices: <strong>Allow</strong>, <strong>Ask every time</strong>, or <strong>Don't allow</strong>. "Ask every time" is a good middle ground for things like location or the microphone, because the app must request access each time it needs it, and you stay aware of when that happens.</p>
+
+<h2>Review permissions by type instead</h2>
+<p>Sometimes it is easier to ask the question the other way round: "Which apps can use my microphone?" Go to <strong>Settings → Privacy → Permission manager</strong> (on some phones it is under <strong>Settings → Apps → Permissions</strong>). You will see a list of permission types — Location, Camera, Microphone, Contacts, Phone, SMS, Storage or Photos, and more. Tap one to see every app that has it, then tap an app to change its access. This view is ideal for a periodic clean-up: check Location, Microphone, and Camera first, because those reveal the most about your daily life.</p>
+
+<h2>Permissions that deserve extra care</h2>
+<ul>
+<li><strong>Location:</strong> Prefer "Only while using the app" over "Allow all the time" unless the app genuinely needs background location, such as a navigation or safety app. Many apps also offer an "approximate location" option, which is enough for weather and local news.</li>
+<li><strong>Microphone and camera:</strong> Grant these only to apps with an obvious reason — calls, recording, scanning, photography. Android shows a small indicator dot when either is active; if you see it when you are not using such an app, investigate.</li>
+<li><strong>Contacts, SMS, and call logs:</strong> These contain other people's information too. Be strict, especially with games and simple utilities that have no reason to read them.</li>
+<li><strong>Photos and files:</strong> Newer Android versions let you share only selected photos instead of your whole library. Choose the limited option when it is offered.</li>
+<li><strong>Accessibility and device admin:</strong> These are not ordinary permissions. Accessibility can read your screen and tap on your behalf; device admin can lock or wipe the phone. Only grant them to apps you fully trust and understand.</li>
+<li><strong>Install unknown apps:</strong> This lets an app install other apps. Keep it off except for your browser or file manager while you are deliberately installing something, as explained in our <a href="https://senori.web.app/guides/how-to-install-apk">APK installation guide</a>.</li>
+</ul>
+
+<h2>What happens when you revoke a permission?</h2>
+<p>Revoking is safe to try. The app simply loses that ability; if it truly needs it, it will ask again next time, and you can decide then. Some features may stop working — a maps app without location cannot show where you are — but the app itself will not break permanently, and no data is deleted. Android also has an automatic feature: if you do not use an app for a long time, its permissions may be removed automatically and the app may be put to sleep. You can check this under the app's info page.</p>
+
+<h2>A simple monthly routine</h2>
+<p>Once a month, open the Permission manager and spend two minutes on Location, Microphone, Camera, and Contacts. Remove anything you do not recognise or no longer use. When you install something new — from Senori or anywhere else — glance at the permissions it requests on first launch and decline anything that does not match its purpose. You can always grant it later if a feature needs it. Pair this habit with the checks in <a href="https://senori.web.app/guides/is-apk-safe">Is installing APKs safe?</a> and <a href="https://senori.web.app/guides/play-protect-explained">Play Protect explained</a> for a well-rounded approach.</p>
+
+<div class="note"><strong>Safety note:</strong> A permission request that appears out of nowhere, in an app you are not actively using, is a warning sign. Deny it, then check the app in Settings and consider uninstalling anything you do not recognise.</div>
+
+<h2>Frequently asked questions</h2>
+<h3>Can an app use my microphone without permission?</h3>
+<p>No. On modern Android, microphone and camera access require permission, and the system shows an indicator while they are in use.</p>
+<h3>Why does an app ask for a permission I already denied?</h3>
+<p>It may need that access for a feature you just opened. If it keeps asking without a clear reason, that is a sign to be cautious or remove the app.</p>
+<h3>Should I deny everything by default?</h3>
+<p>Not necessarily — many permissions are legitimate and make apps work. The goal is matching: each permission should make sense for what the app does.</p>
+
+<footer>More help: <a href="https://senori.web.app/guides/fix-app-not-installed">Fix 'App not installed'</a> · <a href="https://senori.web.app/guides/how-to-update-apps">How to update apps</a> · <a href="https://senori.web.app/">Browse free apps on Senori</a></footer>
+</article>
+</main>
+</body>
+</html>
