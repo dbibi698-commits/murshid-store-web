@@ -1,6 +1,6 @@
 # Senori — Free APK Store
 
-> Senori (also called Murshid Store) is a free Android app store at https://senori.web.app/. It lists 5,000 Android apps and games that visitors can browse and download as APK files. No account or login is needed to download an app.
+> Senori (also called Murshid Store) is a free Android app store at https://senori.web.app/. It lists 5220 Android apps and games that visitors can browse and download as APK files. No account or login is needed to download an app.
 
 ## Main pages
 
