@@ -89,63 +89,178 @@
     });
     if (kids.length < 2) return; /* view not rendered yet */
     lastPath = path;
-    function slot(type, id) {
-      var d = document.createElement('div');
-      d.id = id; d.setAttribute('data-adsterra', type);
-      return d;
+    var placed = [];
+    var types = ['responsive', '300x250', 'native', 'responsive', '300x250', 'responsive'];
+    /* Top slot, then in-feed slot after every 2 sections, bottom slot:
+       homepage/category/search SPA routes get up to 6 labelled placements,
+       all lazy-loaded below the fold via IntersectionObserver. */
+    var ti = 0;
+    function addSlot(type, ref, after) {
+      var d = slot(type, 'adsterraSpa' + placed.length);
+      if (after && ref.nextSibling) ref.parentNode.insertBefore(d, ref.nextSibling);
+      else if (after) ref.parentNode.appendChild(d);
+      else ref.parentNode.insertBefore(d, ref);
+      placed.push(d); watch(d);
     }
-    var top = slot('responsive', 'adsterraTop');
-    var mid = slot('native', 'adsterraNative');
+    addSlot(types[ti++], kids[0], false);
+    for (var i = 1; i < kids.length && ti < types.length - 1; i += 2) {
+      addSlot(types[ti++], kids[i], true);
+    }
     var bottom = slot('300x250', 'adsterraBottom');
-    var first = kids[Math.min(1, kids.length - 1)];
-    first.parentNode.insertBefore(top, first.nextSibling);
-    var midRef = kids[Math.floor(kids.length / 2)];
-    if (midRef && midRef !== first) midRef.parentNode.insertBefore(mid, midRef.nextSibling);
-    view.appendChild(bottom);
-    [top, mid, bottom].forEach(watch);
+    view.appendChild(bottom); placed.push(bottom); watch(bottom);
   }
 
-  /* Download-click popunder: inject Adsterra script only when the user
-     clicks a Download button/link (detail page a.dl, homepage .bigdl/.dlbtn,
-     or any direct .apk link). Frequency cap: once per 5 minutes across
-     pages (localStorage), once per page load. No preventDefault, so the
-     APK download always proceeds; script loads async, no lag. */
+  function slot(type, id) {
+    var d = document.createElement('div');
+    d.id = id; d.setAttribute('data-adsterra', type);
+    return d;
+  }
+
+  /* App detail pages (/app/<slug>): 5 placements on every page -
+     top banner, under title, below Download button, native mid-page,
+     bottom banner. JS-inserted so all existing + future pipeline pages
+     get them from this shared file; download button stays clear. */
+  var detailPlaced = false;
+  function placeDetailAds() {
+    if (detailPlaced) return;
+    var dl = document.querySelector('a.dl');
+    if (!dl) return;
+    detailPlaced = true;
+    var card = document.querySelector('.card') || dl.parentNode;
+    var head = document.querySelector('.head');
+    var src = document.querySelector('.src');
+    var shots = document.querySelector('.shots');
+    var slots = [];
+    var top = slot('responsive', 'adsterraDetailTop');
+    card.parentNode.insertBefore(top, card); slots.push(top);
+    if (head && head.nextSibling) {
+      var underTitle = slot('300x250', 'adsterraDetailTitle');
+      head.parentNode.insertBefore(underTitle, head.nextSibling); slots.push(underTitle);
+    }
+    var belowDl = slot('responsive', 'adsterraDetailBelowDl');
+    var ref = src || dl;
+    if (ref.nextSibling) ref.parentNode.insertBefore(belowDl, ref.nextSibling);
+    else ref.parentNode.appendChild(belowDl);
+    slots.push(belowDl);
+    var mid = slot('native', 'adsterraDetailNative');
+    if (shots) shots.parentNode.insertBefore(mid, shots);
+    else card.parentNode.appendChild(mid);
+    slots.push(mid);
+    var bottom = slot('300x250', 'adsterraDetailBottom');
+    document.body.appendChild(bottom); slots.push(bottom);
+    slots.forEach(watch);
+  }
+
+  /* Other static pages (categories, games, guides, about...): top, mid
+     and bottom placements. Admin/login/profile/developer excluded. */
+  var genericPlaced = false;
+  function placeGenericAds() {
+    if (genericPlaced) return;
+    if (document.getElementById('view') || document.querySelector('a.dl')) return;
+    if (/^\/(admin|login|profile|developer)/.test(location.pathname || '/')) return;
+    genericPlaced = true;
+    var main = document.querySelector('main') || document.body;
+    if (!main) return;
+    var kids = Array.prototype.filter.call(main.children, function (n) {
+      return n.nodeType === 1 && n.tagName !== 'SCRIPT' && n.tagName !== 'NOSCRIPT';
+    });
+    if (!kids.length) return;
+    var slots = [];
+    var top = slot('responsive', 'adsterraPageTop');
+    main.insertBefore(top, kids[0]); slots.push(top);
+    var midRef = kids[Math.floor(kids.length / 2)];
+    var mid = slot('native', 'adsterraPageNative');
+    if (midRef.nextSibling) main.insertBefore(mid, midRef.nextSibling);
+    else main.appendChild(mid);
+    slots.push(mid);
+    var bottom = slot('300x250', 'adsterraPageBottom');
+    main.appendChild(bottom); slots.push(bottom);
+    slots.forEach(watch);
+  }
+
+  /* Download popunder (fixed 2027-01-01): injecting the Adsterra script
+     ON the download click was too late - the script hooks mousedown/click
+     itself, so it missed that very click and no popup opened. Fix: arm it
+     BEFORE the click completes. On pointerdown/touchstart over a Download
+     button the script starts loading; the following click is intercepted
+     once, the button asks for one more tap, and that second tap is a real
+     user gesture the already-loaded script hooks, so the popunder fires
+     while the APK download proceeds. Frequency cap: once per 5 minutes
+     across pages (localStorage). If the script fails or times out, the
+     download proceeds automatically - never blocked permanently. */
   var POPUNDER_SRC = 'https://accountut.com/1/02a6b61f4cc3fc6833e31edd9fe0bfff';
   var POPUNDER_KEY = 'senori-popunder-last';
   var POPUNDER_CAP_MS = 5 * 60 * 1000;
-  var popunderInjected = false;
+  var popState = 'idle'; /* idle | loading | armed | done | failed */
+  var popArmedAt = 0;
 
-  function popunderAllowed() {
-    if (popunderInjected) return false;
+  function popunderCapped() {
     try {
       var last = parseInt(localStorage.getItem(POPUNDER_KEY) || '0', 10);
-      if (last && (Date.now() - last) < POPUNDER_CAP_MS) return false;
-    } catch (e) { /* storage unavailable: in-memory flag still caps */ }
-    return true;
+      return !!(last && (Date.now() - last) < POPUNDER_CAP_MS);
+    } catch (e) { return false; }
   }
 
-  function injectPopunder() {
-    if (!popunderAllowed()) return;
-    popunderInjected = true;
-    try { localStorage.setItem(POPUNDER_KEY, String(Date.now())); } catch (e) {}
+  function armPopunder() {
+    if (popState !== 'idle' || popunderCapped()) return;
+    popState = 'loading';
     var s = document.createElement('script');
     s.async = true;
     s.setAttribute('data-cfasync', 'false');
     s.src = POPUNDER_SRC;
+    s.onload = function () { if (popState === 'loading') { popState = 'armed'; popArmedAt = Date.now(); } };
+    s.onerror = function () { popState = 'failed'; };
     (document.head || document.documentElement).appendChild(s);
+    setTimeout(function () { if (popState === 'loading') { popState = 'armed'; popArmedAt = Date.now(); } }, 1500);
   }
 
-  function onDownloadClick(ev) {
-    if (/^\/(admin|login|profile|developer)/.test(location.pathname || '/')) return;
+  function downloadHit(ev) {
+    if (/^\/(admin|login|profile|developer)/.test(location.pathname || '/')) return null;
     var t = ev.target;
-    if (!t || !t.closest) return;
-    var hit = t.closest('a.dl, .bigdl, .dlbtn, a[href$=".apk"], a[href*=".apk?"], a[href*=".apk#"]');
-    if (hit) injectPopunder();
+    if (!t || !t.closest) return null;
+    return t.closest('a.dl, .bigdl, .dlbtn, a[href$=".apk"], a[href*=".apk?"], a[href*=".apk#"]');
+  }
+
+  function onDownloadPointer(ev) { if (downloadHit(ev)) armPopunder(); }
+
+  function onDownloadClick(ev) {
+    var hit = downloadHit(ev);
+    if (!hit) return;
+    if (popState === 'done' || popState === 'failed' || popunderCapped()) return;
+    if (popState === 'idle') armPopunder();
+    if (popState === 'armed' && (Date.now() - popArmedAt) > 400) {
+      /* Script was armed well before this tap (hover/pointerdown): it hooks
+         this very click, popup fires, download proceeds in one tap. */
+      popState = 'done';
+      try { localStorage.setItem(POPUNDER_KEY, String(Date.now())); } catch (e) {}
+      return;
+    }
+    if (popState === 'loading' || popState === 'armed') {
+      /* First tap: hold the download one beat so the loaded script can
+         hook the next real tap. Second tap passes through untouched. */
+      ev.preventDefault();
+      ev.stopPropagation();
+      popState = 'done';
+      try { localStorage.setItem(POPUNDER_KEY, String(Date.now())); } catch (e) {}
+      var old = hit.textContent;
+      hit.textContent = '⬇ Tap again to download';
+      setTimeout(function () { if (hit.textContent.indexOf('Tap again') > -1) hit.textContent = old; }, 8000);
+      /* Safety: if user does not tap again, start download anyway. */
+      var href = hit.getAttribute && hit.getAttribute('href');
+      if (href) setTimeout(function () {
+        if (document.visibilityState === 'visible') window.location.href = href;
+      }, 6000);
+    }
   }
 
   function init() {
+    document.addEventListener('pointerdown', onDownloadPointer, true);
+    document.addEventListener('touchstart', onDownloadPointer, true);
+    document.addEventListener('mouseover', onDownloadPointer, true);
     document.addEventListener('click', onDownloadClick, true);
     scan(document);
+    placeDetailAds();
+    placeGenericAds();
     placeInSpa();
     var view = document.getElementById('view');
     if (view && 'MutationObserver' in window) {
