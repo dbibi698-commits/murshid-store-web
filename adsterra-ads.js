@@ -1,6 +1,9 @@
-/* Senori Adsterra clean banner/native ads (adult OFF in dashboard).
-   Only Banner/Native units. No popunder/popup/smartlink/push/interstitial.
-   Banner units use iframe srcdoc isolation because atOptions is a global. */
+/* Senori Adsterra clean ads (adult OFF in dashboard).
+   Banner/Native units plus Popunder_1 (unit 32952832, website senori.web.app
+   6293331) injected ONLY on a Download button/link click, at most once per
+   5 minutes, never on page load or other clicks, and never blocking the
+   APK download. Banner units use iframe srcdoc isolation because
+   atOptions is a global. */
 (function () {
   'use strict';
   var BANNERS = {
@@ -102,7 +105,46 @@
     [top, mid, bottom].forEach(watch);
   }
 
+  /* Download-click popunder: inject Adsterra script only when the user
+     clicks a Download button/link (detail page a.dl, homepage .bigdl/.dlbtn,
+     or any direct .apk link). Frequency cap: once per 5 minutes across
+     pages (localStorage), once per page load. No preventDefault, so the
+     APK download always proceeds; script loads async, no lag. */
+  var POPUNDER_SRC = 'https://accountut.com/1/02a6b61f4cc3fc6833e31edd9fe0bfff';
+  var POPUNDER_KEY = 'senori-popunder-last';
+  var POPUNDER_CAP_MS = 5 * 60 * 1000;
+  var popunderInjected = false;
+
+  function popunderAllowed() {
+    if (popunderInjected) return false;
+    try {
+      var last = parseInt(localStorage.getItem(POPUNDER_KEY) || '0', 10);
+      if (last && (Date.now() - last) < POPUNDER_CAP_MS) return false;
+    } catch (e) { /* storage unavailable: in-memory flag still caps */ }
+    return true;
+  }
+
+  function injectPopunder() {
+    if (!popunderAllowed()) return;
+    popunderInjected = true;
+    try { localStorage.setItem(POPUNDER_KEY, String(Date.now())); } catch (e) {}
+    var s = document.createElement('script');
+    s.async = true;
+    s.setAttribute('data-cfasync', 'false');
+    s.src = POPUNDER_SRC;
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  function onDownloadClick(ev) {
+    if (/^\/(admin|login|profile|developer)/.test(location.pathname || '/')) return;
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var hit = t.closest('a.dl, .bigdl, .dlbtn, a[href$=".apk"], a[href*=".apk?"], a[href*=".apk#"]');
+    if (hit) injectPopunder();
+  }
+
   function init() {
+    document.addEventListener('click', onDownloadClick, true);
     scan(document);
     placeInSpa();
     var view = document.getElementById('view');
