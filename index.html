@@ -567,7 +567,7 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
 <p class="adlabel">Advertisement</p>
 <div class="adslot-banner" id="adBannerSlot"><script async src="https://ss.hokmnd.com/banner.js"></script><div data-mndbanid="93787d8e-a534-4274-916c-32349c048382"></div></div>
 </section>
-<script defer src="/adsterra-ads.js"></script>
+<script defer src="/adsterra-ads.js"></script><script defer src="/senori-growth.js"></script>
 <!-- PWA Install App (Senori) -->
 <style>
 #senoriInstallBtn{position:fixed;right:14px;bottom:86px;z-index:90;display:none;align-items:center;gap:8px;background:var(--accent,#6C5CE7);color:#fff;font-weight:700;font-size:14px;border:none;border-radius:999px;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer}
@@ -1264,8 +1264,8 @@ function renderHome(){
   $view.innerHTML = '<div class="wrap">' + topHtml()
     + '<main>' + featHtml
     + '<div class="chips" role="tablist" aria-label="Categories">' + chips + '</div>'
-    + '<h2 class="sec">Suggested for you</h2><div class="rail">' + trending.map(compactHtml).join("") + '</div>'
-    + '<h2 class="sec">New &amp; updated</h2><p class="secsub">Fresh apps added to Senori</p><div class="rail">' + newest.map(compactHtml).join("") + '</div>'
+    + '<h2 class="sec">🔥 Trending on Senori</h2><p class="secsub">Most popular free apps right now</p><div class="rail">' + trending.map(compactHtml).join("") + '</div>'
+    + '<h2 class="sec">🆕 New &amp; updated</h2><p class="secsub">Fresh apps added to Senori every day</p><div class="rail">' + newest.map(compactHtml).join("") + '</div>'
     + '<h2 class="sec">All apps (' + (totalApps || apps.length) + ')</h2><p class="secsub">YouTube, Instagram, TikTok first</p>'
     + '<div class="applist" style="margin-top:6px">' + listHtml(list) + '</div>'
     + (LOW_END ? '' : HOME_CONTENT_HTML) + '<p class="note">' + INSTALL_NOTE + '</p>' + footerHtml() + '</main></div>';
