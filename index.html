@@ -134,6 +134,17 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
   .note{margin-top:12px;text-align:center;font-size:12px;color:var(--muted)}
   .empty{padding:8px 4px;font-size:14px;color:var(--muted)}
   .loading{padding:56px 0;text-align:center;font-size:14px;color:var(--muted)}
+  /* Senori branded skeleton loading (app detail + lists) */
+  .skel{max-width:760px;margin:18px auto;padding:28px 24px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);text-align:center}
+  .skel img.logo{width:72px;height:72px;border-radius:18px;animation:skelPulse 1.2s ease-in-out infinite;box-shadow:0 12px 36px rgba(219,39,119,.35)}
+  .skel .brand{font-size:24px;font-weight:800;margin:12px 0 4px;background:linear-gradient(92deg,#FFD36A,#FF6B4A 50%,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .skel .bar{height:14px;border-radius:99px;margin:14px auto;max-width:420px;background:linear-gradient(100deg,rgba(255,255,255,.08) 30%,rgba(255,255,255,.28) 50%,rgba(255,255,255,.08) 70%);background-size:220% 100%;animation:skelShimmer 1.15s linear infinite}
+  .skel .bar.w60{max-width:260px}.skel .bar.w40{max-width:170px}
+  .skel .iconph{width:96px;height:96px;border-radius:24px;margin:20px auto 6px;background:linear-gradient(100deg,rgba(255,255,255,.08) 30%,rgba(255,255,255,.28) 50%,rgba(255,255,255,.08) 70%);background-size:220% 100%;animation:skelShimmer 1.15s linear infinite}
+  .skel .dlph{height:54px;max-width:340px;border-radius:99px;margin:20px auto 8px;background:linear-gradient(90deg,#6D28D9,#DB2777,#FF6B4A);opacity:.55;animation:skelPulse 1.2s ease-in-out infinite}
+  .skel .status{font-size:13px;color:var(--muted);margin-top:10px}
+  @keyframes skelShimmer{from{background-position:180% 0}to{background-position:-40% 0}}
+  @keyframes skelPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.06);opacity:1}}
 
   /* liquid glass nav */
   .glassnav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:696px;z-index:40;border-radius:27px;overflow:hidden;
@@ -543,6 +554,8 @@ try{var _mss=JSON.parse(localStorage.getItem("ms-settings")||"{}");document.docu
 <style>@media (max-width:900px){.orb{display:none!important}.glassnav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.featured,.searchpill{animation:none!important}.card,.compact,.chip,.dlbtn{transition:none!important}}.applist .card{content-visibility:auto;contain-intrinsic-size:auto 84px}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Senori","alternateName":"Murshid Store","url":"https://senori.web.app/"}</script>
 <style>html,body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
+<link rel="preload" href="/apps-lite.json" as="fetch" crossorigin>
+<link rel="preload" href="/app_logo.png" as="image">
 </head>
 <body>
 <div id="splash" role="status" aria-label="Loading Senori"><img src="app_logo.png" alt=""><p class="sname fd" style="font-size:28px;font-weight:700;margin-top:16px">Senori</p><div class="loader-bar"><div class="loader-fill"></div></div><p class="loader-status" id="loaderStatus">Connecting to the store&hellip;</p></div>
@@ -1728,7 +1741,7 @@ async function openDetail(id, push){
 
 function renderDetail(){
   const a = detailApp;
-  if (!a) { $view.innerHTML = '<div class="detailbg"><p class="loading">Loading…</p></div>'; return; }
+  if (!a) { $view.innerHTML = '<div class="detailbg"><div class="skel" role="status" aria-label="Loading app"><img class="logo" src="/app_logo.png" alt=""><div class="brand">Senori</div><div class="iconph"></div><div class="bar"></div><div class="bar w60"></div><div class="dlph"></div><div class="bar w40"></div><p class="status">Loading app…</p></div></div>'; return; }
   const favs = getFavs();
   const isFav = favs.includes(a.package_name);
   const others = apps.filter(x => x.id !== a.id).sort((x, y) => (x.category === a.category ? 0 : 1) - (y.category === a.category ? 0 : 1)).slice(0, 96);
