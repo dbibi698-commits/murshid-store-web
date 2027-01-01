@@ -1,26 +1,4 @@
 <!DOCTYPE html>
-<!--
-  Murshid Store Admin panel (Senori) — https://senori.web.app/admin.html
-  Lists visitors, downloads and reviews from the store backend API.
-  Nothing here changes the store.
-
-  !!! SETUP — create the store_visits table first !!!
-  The Visitors list reads table "store_visits", which does not exist yet.
-  Run this SQL once in the database dashboard's SQL Editor for the
-  store project (xiwlocrclppinyzlboip) — then visit logging in index.html starts working:
-    create table public.store_visits (
-      id bigint generated always as identity primary key,
-      page text,
-      device text,
-      browser text,
-      referrer text,
-      created_at timestamptz not null default now()
-    );
-    alter table public.store_visits enable row level security;
-    create policy "public read" on public.store_visits for select using (true);
-    create policy "public insert" on public.store_visits for insert with check (true);
-  Until then the Visitors section shows "No visit data yet" — that is normal.
--->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
