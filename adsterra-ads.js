@@ -24,7 +24,7 @@
     return p;
   }
 
-  function bannerFrame(u) {
+  function bannerFrame(type, u) {
     var f = document.createElement('iframe');
     f.title = 'Advertisement';
     f.width = u.w; f.height = u.h;
@@ -38,7 +38,12 @@
     /* Firebase cleanUrls 301-redirects /adframe.html -> /adframe and
        can drop the ?k= key, leaving a blank slot. Use the clean path
        on senori.web.app; GitHub Pages (senori.isroot.in) needs .html. */
-    f.src = (/\.web\.app$/.test(location.hostname) ? '/adframe?k=' : '/adframe.html?k=') + u.key;
+    /* Per-size static frame file, key hardcoded inside: no query string
+       for cleanUrls/rewrite to drop, no SPA fallback self-embed.
+       Cache-bust so browsers drop the old query-based frame. */
+    f.src = (/\.web\.app$/.test(location.hostname)
+      ? '/adframe-' + type + '?v=3'
+      : '/adframe-' + type + '.html?v=3');
     return f;
   }
 
@@ -49,13 +54,17 @@
     setTimeout(function () {
       try {
         var filled = false;
-        if (type === 'native') {
+        if (type === 'native' && document.querySelectorAll('#' + NATIVE_ID).length) {
+      type = '300x250';
+    }
+    if (type === 'native') {
           var c = el.querySelector('#' + NATIVE_ID);
           filled = !!(c && c.children.length);
         } else {
           var f = el.querySelector('iframe');
           var doc = f && f.contentDocument;
-          filled = !!(doc && doc.body && doc.body.querySelector('iframe,img,a,div'));
+          var inner = doc && doc.body && doc.body.querySelector('iframe[src^="http"],img[src^="http"]');
+          filled = !!inner;
         }
         if (!filled) el.style.display = 'none';
       } catch (e) { /* cross-origin creative present: keep slot */ }
@@ -86,7 +95,7 @@
       el.appendChild(box);
     } else if (BANNERS[type]) {
       el.style.minHeight = (BANNERS[type].h + 24) + 'px';
-      el.appendChild(bannerFrame(BANNERS[type]));
+      el.appendChild(bannerFrame(type, BANNERS[type]));
     }
     collapseIfEmpty(el, type);
   }
