@@ -16,6 +16,29 @@
   };
   var NATIVE_SRC = 'https://bellnewyork.org/21/582c5c61ab23e1910e3569c634083842';
   var NATIVE_ID = 'container-582c5c61ab23e1910e3569c634083842';
+  /* SocialBar_1 (unit 33231196, Active, adult OFF) - sitewide, loaded
+     once per page with a short delay so first paint/content is not
+     slowed. Exact Adsterra code:
+     <script data-cfasync="false"
+       src="https://bellnewyork.org/14/027b5a89dfb89a8863984cc29901bad6"></script> */
+  var SOCIAL_BAR_SRC = 'https://bellnewyork.org/14/027b5a89dfb89a8863984cc29901bad6';
+  var socialBarLoaded = false;
+
+  function loadSocialBar() {
+    if (socialBarLoaded) return;
+    if (/^\/(admin|login|profile|developer)/.test(location.pathname || '/')) return;
+    if (document.querySelector('script[src="' + SOCIAL_BAR_SRC + '"]')) {
+      socialBarLoaded = true;
+      return;
+    }
+    socialBarLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.setAttribute('data-cfasync', 'false');
+    s.src = SOCIAL_BAR_SRC;
+    /* Above </body> equivalent. */
+    (document.body || document.documentElement).appendChild(s);
+  }
 
   function label() {
     var p = document.createElement('p');
@@ -364,6 +387,8 @@
     placeDetailAds();
     placeGenericAds();
     placeInSpa();
+    /* Social Bar sitewide (homepage + detail + static), delayed 3s. */
+    setTimeout(loadSocialBar, 3000);
     var view = document.getElementById('view');
     if (view && 'MutationObserver' in window) {
       var t = null;
