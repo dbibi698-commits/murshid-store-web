@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Advertisement</title>
+<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style>
+</head><body>
+<script>
+/* Same-origin Adsterra banner frame. Loading the unit from a real
+   senori.web.app URL (instead of an about:srcdoc iframe) lets the
+   network verify the publisher domain; srcdoc frames have no proper
+   referrer and returned no fill. Only whitelisted unit keys/sizes. */
+(function () {
+  /* Correct senori.web.app (6293331) banner units only. */
+  var UNITS = {
+    '9d672131a9203df95cef88b5a3acce77': [300, 250],
+    '70f12327e7d6c0a1fa9cd6d02b3d9d60': [728, 90],
+    'b7fd3d236e4e30f2dece9e8ebff1ba1c': [320, 50]
+  };
+  var q = new URLSearchParams(location.search);
+  var key = q.get('k') || '';
+  var size = UNITS[key];
+  if (!size) return;
+  window.atOptions = { key: key, format: 'iframe', height: size[1], width: size[0], params: {} };
+  var s = document.createElement('script');
+  s.setAttribute('data-cfasync', 'false');
+  /* Exact script host/path from Adsterra GET CODE for this website. */
+  s.src = 'https://bellnewyork.org/22/' + key;
+  document.body.appendChild(s);
+})();
+</script>
+</body></html>

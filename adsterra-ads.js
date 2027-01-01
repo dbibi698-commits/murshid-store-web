@@ -6,10 +6,13 @@
    atOptions is a global. */
 (function () {
   'use strict';
+  /* Correct units for website senori.web.app (ID 6293331, Approved),
+     verified in Adsterra account 2027-01-01. Previous banner keys
+     belonged to another website and returned 0 fill (blank slots). */
   var BANNERS = {
-    '300x250': { key: '4dc3f5c2b8cfb9c4aa4e2e7b3c4c51de', w: 300, h: 250 },
-    '728x90': { key: '5c24ed9fc0bcf0b8b1ffed5c2c6cccd5', w: 728, h: 90 },
-    '320x50': { key: '4e9b02ebcbf9d9d7cd9b1a5a5a6d2ea9', w: 320, h: 50 }
+    '300x250': { key: '9d672131a9203df95cef88b5a3acce77', w: 300, h: 250 },
+    '728x90': { key: '70f12327e7d6c0a1fa9cd6d02b3d9d60', w: 728, h: 90 },
+    '320x50': { key: 'b7fd3d236e4e30f2dece9e8ebff1ba1c', w: 320, h: 50 }
   };
   var NATIVE_SRC = 'https://bellnewyork.org/21/582c5c61ab23e1910e3569c634083842';
   var NATIVE_ID = 'container-582c5c61ab23e1910e3569c634083842';
@@ -28,13 +31,35 @@
     f.loading = 'lazy';
     f.setAttribute('scrolling', 'no');
     f.style.cssText = 'border:0;max-width:100%;display:block;margin:0 auto;overflow:hidden;background:transparent';
-    f.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"></head>' +
-      '<body style="margin:0;padding:0;overflow:hidden;text-align:center">' +
-      '<script>atOptions={\'key\':\'' + u.key + '\',\'format\':\'iframe\',\'height\':' + u.h +
-      ',\'width\':' + u.w + ',\'params\':{}};<\/script>' +
-      '<script src="https://bellnewyork.org/' + u.key + '/invoke.js"><\/script>' +
-      '</body></html>';
+    /* Same-origin /adframe.html (not srcdoc): srcdoc iframes have an
+       about:srcdoc origin and no publisher referrer. The frame loads
+       the exact bellnewyork.org/22/<key> script from Adsterra GET CODE
+       for senori.web.app; wrong-website keys caused 0 fill before. */
+    /* Firebase cleanUrls 301-redirects /adframe.html -> /adframe and
+       can drop the ?k= key, leaving a blank slot. Use the clean path
+       on senori.web.app; GitHub Pages (senori.isroot.in) needs .html. */
+    f.src = (/\.web\.app$/.test(location.hostname) ? '/adframe?k=' : '/adframe.html?k=') + u.key;
     return f;
+  }
+
+  /* Collapse a slot that got no creative, so users never see a blank
+     ADVERTISEMENT label. Banner: same-origin frame, check for ad
+     content after a grace period. Native: check container children. */
+  function collapseIfEmpty(el, type) {
+    setTimeout(function () {
+      try {
+        var filled = false;
+        if (type === 'native') {
+          var c = el.querySelector('#' + NATIVE_ID);
+          filled = !!(c && c.children.length);
+        } else {
+          var f = el.querySelector('iframe');
+          var doc = f && f.contentDocument;
+          filled = !!(doc && doc.body && doc.body.querySelector('iframe,img,a,div'));
+        }
+        if (!filled) el.style.display = 'none';
+      } catch (e) { /* cross-origin creative present: keep slot */ }
+    }, 6000);
   }
 
   function fill(el) {
@@ -61,6 +86,7 @@
       el.style.minHeight = (BANNERS[type].h + 24) + 'px';
       el.appendChild(bannerFrame(BANNERS[type]));
     }
+    collapseIfEmpty(el, type);
   }
 
   var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
@@ -90,12 +116,15 @@
     if (kids.length < 2) return; /* view not rendered yet */
     lastPath = path;
     var placed = [];
-    var types = ['responsive', '300x250', 'native', 'responsive', '300x250', 'responsive'];
-    /* Top slot, then in-feed slot after every 2 sections, bottom slot:
-       homepage/category/search SPA routes get up to 6 labelled placements,
-       all lazy-loaded below the fold via IntersectionObserver. */
+    /* Ad balance (user rule): homepage FEWER ads - max 2 placements
+       (one top/in-feed + one bottom). Category/search SPA routes are
+       moderate - max 3. App detail pages keep 5 (placeDetailAds). */
+    var isHome = (path === '/');
+    var maxSlots = isHome ? 2 : 3;
+    var types = isHome ? ['responsive'] : ['responsive', 'native'];
     var ti = 0;
     function addSlot(type, ref, after) {
+      if (placed.length >= maxSlots) return;
       var d = slot(type, 'adsterraSpa' + placed.length);
       if (after && ref.nextSibling) ref.parentNode.insertBefore(d, ref.nextSibling);
       else if (after) ref.parentNode.appendChild(d);
@@ -103,8 +132,8 @@
       placed.push(d); watch(d);
     }
     addSlot(types[ti++], kids[0], false);
-    for (var i = 1; i < kids.length && ti < types.length - 1; i += 2) {
-      addSlot(types[ti++], kids[i], true);
+    if (!isHome && kids.length > 2) {
+      addSlot(types[ti++], kids[Math.floor(kids.length / 2)], true);
     }
     var bottom = slot('300x250', 'adsterraBottom');
     view.appendChild(bottom); placed.push(bottom); watch(bottom);
@@ -116,10 +145,13 @@
     return d;
   }
 
-  /* App detail pages (/app/<slug>): 5 placements on every page -
+  /* App detail pages (/app/<slug>): 8 placements on every page -
      top banner, under title, below Download button, native mid-page,
-     bottom banner. JS-inserted so all existing + future pipeline pages
-     get them from this shared file; download button stays clear. */
+     in-description banner between long-text sections, related-apps
+     in-feed banner, bottom banner, sticky bottom mobile banner with
+     a real close button. JS-inserted so all existing + future pipeline
+     pages get them from this shared file; download button stays clear.
+     Homepage stays at max 2 placements (placeInSpa). */
   var detailPlaced = false;
   function placeDetailAds() {
     if (detailPlaced) return;
@@ -146,9 +178,61 @@
     if (shots) shots.parentNode.insertBefore(mid, shots);
     else card.parentNode.appendChild(mid);
     slots.push(mid);
+    /* In-description banner between long-text sections (after the
+       second h2 in the card, e.g. before How to download). */
+    var h2s = card.querySelectorAll('h2');
+    if (h2s.length >= 3) {
+      var inDesc = slot('300x250', 'adsterraDetailInDesc');
+      h2s[2].parentNode.insertBefore(inDesc, h2s[2]);
+      slots.push(inDesc);
+    }
+    /* Related-apps in-feed banner before the More free apps footer. */
+    var more = null;
+    card.querySelectorAll('a').forEach(function (a) {
+      if (!more && /More free apps/.test(a.textContent || '')) more = a;
+    });
+    var related = slot('responsive', 'adsterraDetailRelated');
+    if (more && more.parentNode) more.parentNode.parentNode.insertBefore(related, more.parentNode);
+    else card.appendChild(related);
+    slots.push(related);
     var bottom = slot('300x250', 'adsterraDetailBottom');
     document.body.appendChild(bottom); slots.push(bottom);
     slots.forEach(watch);
+    placeStickyMobile();
+  }
+
+  /* Sticky bottom mobile banner (320x50) on detail pages only.
+     Real close button: removes the banner and remembers the choice
+     for the session. Never covers the Download button (page gets
+     bottom padding while it is visible). */
+  function placeStickyMobile() {
+    if (window.innerWidth >= 760) return;
+    try { if (sessionStorage.getItem('senori-sticky-closed')) return; } catch (e) {}
+    if (document.getElementById('adsterraSticky')) return;
+    var bar = document.createElement('div');
+    bar.id = 'adsterraSticky';
+    bar.setAttribute('aria-label', 'Advertisement');
+    bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9990;' +
+      'background:rgba(18,16,42,.96);border-top:1px solid rgba(255,255,255,.18);' +
+      'padding:4px 36px 6px 8px;text-align:center';
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = '×';
+    close.setAttribute('aria-label', 'Close advertisement');
+    close.style.cssText = 'position:absolute;right:6px;top:6px;width:28px;height:28px;' +
+      'border-radius:99px;border:1px solid rgba(255,255,255,.35);background:transparent;' +
+      'color:#fff;font-size:18px;line-height:1;cursor:pointer';
+    close.addEventListener('click', function () {
+      bar.remove();
+      document.body.style.paddingBottom = '';
+      try { sessionStorage.setItem('senori-sticky-closed', '1'); } catch (e) {}
+    });
+    var inner = slot('320x50', 'adsterraStickySlot');
+    bar.appendChild(close);
+    bar.appendChild(inner);
+    document.body.appendChild(bar);
+    document.body.style.paddingBottom = '96px';
+    watch(inner);
   }
 
   /* Other static pages (categories, games, guides, about...): top, mid
