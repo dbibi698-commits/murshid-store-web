@@ -69,7 +69,9 @@
     el.setAttribute('aria-label', 'Advertisement');
     el.style.cssText += ';margin:24px auto;text-align:center;max-width:100%';
     el.appendChild(label());
-    if (type === 'responsive') type = (window.innerWidth >= 760) ? '728x90' : '320x50';
+    /* Big banners everywhere (user rule): desktop 728x90 leaderboard,
+       mobile large 300x250 rectangle instead of small 320x50. */
+    if (type === 'responsive') type = (window.innerWidth >= 760) ? '728x90' : '300x250';
     if (type === 'native') {
       var box = document.createElement('div');
       box.style.cssText = 'max-width:720px;margin:0 auto;overflow:hidden';
@@ -145,7 +147,7 @@
     return d;
   }
 
-  /* App detail pages (/app/<slug>): 8 placements on every page -
+  /* App detail pages (/app/<slug>): 10 big placements on every page -
      top banner, under title, below Download button, native mid-page,
      in-description banner between long-text sections, related-apps
      in-feed banner, bottom banner, sticky bottom mobile banner with
@@ -195,8 +197,15 @@
     if (more && more.parentNode) more.parentNode.parentNode.insertBefore(related, more.parentNode);
     else card.appendChild(related);
     slots.push(related);
+    if (h2s.length >= 5) {
+      var preFaq = slot('300x250', 'adsterraDetailPreFaq');
+      h2s[4].parentNode.insertBefore(preFaq, h2s[4]);
+      slots.push(preFaq);
+    }
     var bottom = slot('300x250', 'adsterraDetailBottom');
     document.body.appendChild(bottom); slots.push(bottom);
+    var bottomBig = slot('responsive', 'adsterraDetailBottomBig');
+    document.body.appendChild(bottomBig); slots.push(bottomBig);
     slots.forEach(watch);
     placeStickyMobile();
   }
