@@ -1,0 +1,206 @@
+Senori today 2027-01-01: 200 apps (morning 100 + night 100)
+Categories: {'Tools': 39, 'Music': 5, 'Apps': 137, 'Social': 10, 'Education': 8, 'Games': 1}
+
+MORNING 100
+1. Droidspaces | com.droidspaces.app | Tools
+2. [lWS.QR] lightweight Web Server QR code | net.basov.lws.qr.fdroid | Tools
+3. CyberJuke | io.github.iamandelib.cyberjuke | Music
+4. MPx Player | com.mpx.player | Apps
+5. Plektra | rocks.pkb.plektra | Apps
+6. Llama Chat | io.github.sigmasd.llamachat | Apps
+7. MY OSM | org.osmlocal.plans | Tools
+8. Ledgedroid | app.ledgedroid | Apps
+9. Body Signal | com.bodysignal.app | Apps
+10. Mycorrhizal | com.mycorrhizal.crm | Apps
+11. hometty - CLI Shell Launcher | io.luftaquila.hometty | Tools
+12. Zon2 | org.vanbest.zon2 | Social
+13. Nook | com.devparadise.nook | Apps
+14. OpenLauncher | io.github.bonfiglioalessio.openlauncher | Apps
+15. Prosto: Fast Browser & Adblock | com.jestk.browser | Apps
+16. Texto | app.texto.sms | Social
+17. Monohop: Calm Slingshot Jump | com.sidhant.monohop | Apps
+18. Little File Explorer | com.martinmimigames.simplefileexplorer | Apps
+19. Shovey | xyz.waozi.shovey | Apps
+20. Rescripto | com.rescripto.rescripto | Tools
+21. OrangTask | lt.oranges.orangtask | Apps
+22. MAI App | ru.lavafrai.maiapp | Education
+23. Mobile Maia | com.dash1971.maia_chess | Apps
+24. Fetchling | de.froehlichmedia.fetchling | Apps
+25. SyncMe - WebDAV Cloud Sync | org.vahak.syncme | Apps
+26. GeoTag Camera | com.geotagcamera.geotagginglocationonphoto | Apps
+27. MJ Gallery | com.mudlej.mjgallery | Apps
+28. Sofabell: Gym Interval Timer | fi.nikosavola.sofabell | Apps
+29. MajesticTab | net.zathu.majestictab | Apps
+30. Mahlzeit | org.mensaplan.app | Apps
+31. Arithmeticus Calculator | com.vortessence.arithmeticus | Apps
+32. Kill My Apps | dedeadend.killmyapps | Apps
+33. ShardQuorum | com.lcdcode.shardquorum | Tools
+34. Countersink | com.superdavelab.countersink | Apps
+35. Tiwee | com.tiwee.media | Apps
+36. Menzomat | st.misa.menzomat | Apps
+37. Bouncy | io.github.ebraminio.bouncy | Apps
+38. idTech4A++ | com.karin.idTech4Amm | Apps
+39. Bramble: Password Manager | app.bramble.mobile | Apps
+40. Violentomètre: violence, help | fr.cooplib.util | Apps
+41. Klipino | app.klipino | Apps
+42. Tentako: Client for GitHub | io.github.professorengineergit.tentako | Apps
+43. PDFshelf | com.qomarhsn.pdfshelf | Apps
+44. SMS to Email | app.kotowski.sms2email.vanilla | Apps
+45. Purga: Nature Sounds | com.leonidshutov.purga.app | Apps
+46. OpenBanners | org.openbanners.app | Apps
+47. Focus Fence | com.flyboybyte.focusfence | Apps
+48. Aloha Social | social.aloha.android | Apps
+49. Zangbundel | nl.pe1mew.zangbundel.app | Apps
+50. Widgets by Numio | com.rr.numio.widgets | Apps
+51. ADBlocker | li.mercury.adblocker | Apps
+52. Muajjin | org.muslimtechnician.muajjin | Apps
+53. ChargeWatt | com.aipos.chargewatt | Apps
+54. What Color Is This? | one.whatcoloristhis.offline | Apps
+55. Partyspiele | de.joeld.partyspiele | Apps
+56. Posture Guard | com.prashantsachan.postureguard | Apps
+57. S File Encryptor | com.lukestudio.fileencryptor2 | Apps
+58. Hume | com.sidhant.hume | Apps
+59. txtshr | run.txtshr.txtshr | Apps
+60. Wallwidgy | com.notayan.wallwidgy | Apps
+61. FeatherTranskript | com.feathertranskript.app | Apps
+62. Haven SSH Client | sh.haven.app | Apps
+63. OpenPlants | com.domai_tb.openplants | Apps
+64. Veil | org.veil.app | Apps
+65. Chromatika | am.norayr.chromatika | Tools
+66. Clock31 | com.dosse.clock31 | Apps
+67. Sound Quick Settings | fr.smarquis.soundquicksettings | Apps
+68. ActivityWatch | net.activitywatch.android | Apps
+69. Katawa Shoujo: Re-Engineered | sh.fhs.ksre | Apps
+70. croc | com.github.howeyc.crocgui | Apps
+71. Komodo Wallet | com.komodoplatform.komodowallet | Apps
+72. OneHZ | io.github.nevesz.onehz | Tools
+73. Input Leaf | com.inputleaf.android | Tools
+74. 8mb.local | com.jms1717.eightmblocal | Music
+75. C64 Commander | uk.gleissner.c64commander | Apps
+76. Offline Voice Input | dev.notune.transcribe | Apps
+77. Ari | dev.heyari.ari | Apps
+78. ScootRadar: E-Scooter Map | com.plhery.scootradar | Tools
+79. CashPilotClub | com.cashpilot.android | Apps
+80. HydroTracker | com.cemcakmak.hydrotracker | Apps
+81. Tithi | app.tithi.pro | Apps
+82. API Flow | io.github.jeffin_v.apiflow | Tools
+83. KuroMusic | com.kuromusic | Social
+84. PdfCraft X | io.github.mohamedref.pdfcraft | Apps
+85. Home | su.myt.home | Apps
+86. Titanium | io.github.jqssun.helium | Apps
+87. Parley | app.parley | Social
+88. Daily Word | com.sidhant.dailyword | Apps
+89. Butler - File Explorer | eu.darken.butler | Apps
+90. Album Jigsaw Puzzle | dev.daniel.jigsaw | Apps
+91. Signboard: big text display | com.veszelovszki.signboard | Tools
+92. Jotter | io.github.simon123h.jotter | Apps
+93. A*Untis | com.webuntis.dashboard | Education
+94. Brixy: Block Jam Puzzle | com.sidhant.brixy | Apps
+95. MediaSave | com.mediasave | Apps
+96. Ente Photos - Open source, end-to-end encrypted al | io.ente.photos.fdroid | Apps
+97. Aspicio Camera | com.fearmikey.camera | Apps
+98. ImgEdt | com.imgedt.app | Apps
+99. Sleep Timer | fr.smarquis.sleeptimer | Apps
+100. Stringlings | app.stringlings.fdroid | Apps
+
+NIGHT 100
+1. Kanade | io.alexrintt.kanade | Tools
+2. UPnP Kino by naiveHA | acab.naiveha.upnpkino | Music
+3. SysAdmin - Linux Server Management | dev.prathameshkhade.sysadmin | Tools
+4. TetherFuseNet | com.pyamsoft.tetherfi | Social
+5. SimRa | de.tuberlin.mcc.simra.app | Education
+6. Berlin-Vegan | org.berlin_vegan.bvapp | Tools
+7. Calculator - Hide Files | devs.org.calculator | Tools
+8. HealthLog | com.jucktion.healthlog | Apps
+9. SilentNotes | ch.martinstoeckli.silentnotes | Tools
+10. Global Icon Pack | com.richardluo.globalIconPack | Apps
+11. Jaliscope | com.audiosoftware.jaliscope | Tools
+12. Fomodoro | com.arijit.pomodoro | Tools
+13. Ox Shell | com.OxGames.OxShell | Apps
+14. OSS Card Wallet | com.akylas.cardwallet | Apps
+15. CryptoTracker | jdm.apps.cryptotracker | Tools
+16. Conty | com.akylas.conty | Education
+17. Prism File Explorer | com.raival.compose.file.explorer | Tools
+18. DresSecureComms | com.dresos.dressecurecomms | Social
+19. Overmorrow weather | com.marotidev.Overmorrow | Apps
+20. Nostros | com.nostros | Apps
+21. PhoneProfilesPlus | sk.henrichg.phoneprofilesplus | Apps
+22. Igatha | com.nizarmah.igatha | Apps
+23. Quran Majeed (قرآن مجید) | com.haseeb.quranapp | Apps
+24. Schmackofatz | space.pleura.schmackofatz | Apps
+25. Reprise | io.github.marvinbaudach.reprise | Apps
+26. Baby Buddy Pocket | com.babybuddypocket.app | Apps
+27. Paseo | sh.paseo | Apps
+28. 4 My Travels | app.fourmytravels | Apps
+29. UntisPlus | com.deelabs.untisplus | Apps
+30. Better Type | org.schabi.bettertype | Apps
+31. Text Launcher | ademar.textlauncher | Apps
+32. Scripta | cc.poppi.scripta | Apps
+33. Chequeen: Chess Logic Puzzle | com.sidhant.chequeen | Apps
+34. Ceno Browser: Share the Web | ie.equalit.ceno | Apps
+35. Asplora - File Manager | org.asplora | Apps
+36. Pocket Nutrition | org.pocketnutrition | Apps
+37. Universal Anti-Split | app.pwhs.universalantisplit | Apps
+38. Unison | fr.lulu.unison | Apps
+39. C4rds Wallet | io.github.ar3ac.c4rds | Apps
+40. Decisioninja | io.github.giuig.decisioninja | Games
+41. Setwork | com.designlife.setwork | Apps
+42. Mahjong Pur | io.github.schmidt1024.mahjongpur | Apps
+43. Spotify Playlist Downloader | dev.sumanth.spd | Apps
+44. DriveTime - Driving Log for young drivers | com.sepidehmiller.drivetime | Apps
+45. Expression Evaluator | dudeofx.eval | Apps
+46. Balance the Ball | com.jeffliu.balancetheball | Apps
+47. Patolli | ru.henridellal.patolli | Apps
+48. Ente Locker | io.ente.locker.fdroid | Apps
+49. Thor: App Manager & Freezer | com.valhalla.thor | Tools
+50. Media Browser | com.sergenious.mediabrowser | Music
+51. MidniteSolar Classic Monitor MQTT | ca.classicdiy.classic | Tools
+52. Claw | dev.msfjarvis.claw.android | Social
+53. Flashcard Maker | com.piapps.flashcardpro | Education
+54. c:geo | cgeo.geocaching | Tools
+55. sub rosa by naiveHA | acab.naiveha.subrosa | Tools
+56. Reef | dev.pranav.reef | Apps
+57. Open Note | com.yangdai.opennote | Tools
+58. FuckDevicePolicy | com.strawing.fuckdevicepolicy | Apps
+59. ImageType | Accessible Editor | com.ahmedsamy.imagetype | Tools
+60. BBQ Timer | com.onefishtwo.bbqtimer | Tools
+61. Easy Launcher (Internet Edition) | app.easy.launcher | Apps
+62. Customer Database | de.georgsieber.customerdb | Apps
+63. Robosats | com.robosats | Tools
+64. Twine | dev.sasikanth.rss.reader | Education
+65. FastHub-RE | com.fastaccess.github.revival | Tools
+66. SMS Shield | ski.wischnew.shield | Social
+67. Rain | com.yoshi.rain | Apps
+68. Thunder for Lemmy | com.hjiangsu.thunder | Apps
+69. Rsync for Tasker | com.nerdoftheherd.tasker.rsync | Apps
+70. HexDroid IRC | com.boxlabs.hexdroid | Apps
+71. QuranApp | com.quranapp.android | Apps
+72. Specifically Clementines | net.shaytech.groceries | Apps
+73. Little Music Player | com.martinmimigames.littlemusicplayer | Apps
+74. medAssist | org.woheller69.medassist | Apps
+75. Luna Station | imbored.luna.station | Apps
+76. Pasteque | org.pasteque.client | Apps
+77. 24seven | org.hyperstarit.twentyfourseven | Apps
+78. Colemak Mod-DH Keyboard | io.github.colemakmods.mod_dh | Apps
+79. T4 Launcher | com.github.rsteube.t4 | Apps
+80. Page | com.page.bizzle | Apps
+81. PhoneFoneFun | com.quaap.phonefonefun | Apps
+82. Chromium | org.chromium.chrome.fdroid | Apps
+83. Another Term | green_green_avk.anotherterm.redist | Tools
+84. ExifEraser | com.none.tom.exiferaser | Music
+85. QRServ | dev.uint.qrserv | Tools
+86. ADNS | com.eyalm.adns | Social
+87. Clinometer | eu.basicairdata.clinometer | Education
+88. GPS Logger | eu.basicairdata.graziano.gpslogger | Tools
+89. Sigil | dev.animeshvarma.sigil | Tools
+90. Farhan - Brake Phone Addiction | ly.com.tahaben.farhan | Apps
+91. Text Converter | xyz.tcreopargh.textconverter | Tools
+92. Indicators Whitelist | fr.netstat.locationindicatorwhitelist | Apps
+93. Gallery Go - Photos & Videos | com.zs.android.apps.photos | Tools
+94. Alarm | tf.charles.droid.alarme | Tools
+95. LTvLauncher | com.leanbitlab.ltvL | Apps
+96. OSS Document Scanner | com.akylas.documentscanner | Apps
+97. Carfoin | com.github.webierta.carfoin | Tools
+98. Bel Esprit & Bonne Humeur | company.kano.belespritetbonnehumeur | Education
+99. Git+ Coach | com.vishal2376.gitcoach | Tools
+100. Bru | works.bru | Social
