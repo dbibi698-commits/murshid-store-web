@@ -204,3 +204,255 @@ NIGHT 100
 98. Bel Esprit & Bonne Humeur | company.kano.belespritetbonnehumeur | Education
 99. Git+ Coach | com.vishal2376.gitcoach | Tools
 100. Bru | works.bru | Social
+
+Night batch 2 (22:00 cron): 250 more apps (5425 -> 5675), today total 450
+- RevEngi App (org.revengi.app) [Tools] v1.3.0 39.6 MB
+- WizeStream (org.wisso.newpipematerial) [Music] v1.73.0 26.5 MB
+- OctoTC (sadLogic.OctoTouchController) [Tools] v2.1.0 2.1 MB
+- VpnHood! CLIENT: Self-host VPN (com.vpnhood.client.android.web) [Social] v9.1.911 60.0 MB
+- Simple Quiz FR (com.crazyunicorn.simplequizfr) [Education] v2026.12.19 2.2 MB
+- Compass Navigator (com.draekko.compassnavigator) [Tools] v2025.3 11.6 MB
+- KeePassDX Free - FOSS Password Safe (com.kunzisoft.keepass.free) [Tools] v4.6.3 15.6 MB
+- OpenHIIT (com.codepup.workout_timer) [Apps] v1.7.0 21.1 MB
+- DiaryVault: Private Journal (me.sankethbk.dairyapp) [Tools] v2.4.3 35.7 MB
+- XLogcatManager (dev.agnosticapollo.xlogcatmanager) [Apps] v0.2.0 2.6 MB
+- Zest (com.yoshi.todark) [Tools] v1.6.0 13.6 MB
+- PhotonCamera (com.particlesdevs.photoncamera.app) [Tools] v0.98 22.1 MB
+- Iconify (com.drdisagree.iconify.foss) [Apps] v7.2.0 30.7 MB
+- OpenScan (com.ethereal.openscan) [Apps] v3.1.0 21.5 MB
+- BudgetLens (com.budget.lens) [Tools] v3.2.1 18.0 MB
+- QuotesApp (com.github.gouravkhunger.quotesapp) [Education] v2.1.3 7.0 MB
+- Developer Tools (com.roysolberg.android.developertools) [Tools] v2.1.2 2.2 MB
+- Spam Call Blocker (com.addev.listaspam) [Social] v2.5.11 3.0 MB
+- Atmos Weather (io.atticusc.atmosweather) [Apps] v3.1.1 5.3 MB
+- Subway Tooter (jp.juggler.subwaytooter.noFcm) [Apps] v5.549-noFcm 48.0 MB
+- PhoneProfilesPlusExtender (sk.henrichg.phoneprofilesplusextender) [Apps] v9.0.1.3 3.5 MB
+- swob (com.afkanerd.sw0b) [Apps] v0.82.0 14.6 MB
+- Praxis (com.jlucasgaldino.Praxis) [Apps] v0.4.0 23.4 MB
+- Food Expirations (com.lorenzovainigli.foodexpirationdates.foss) [Apps] v2.13-foss 3.8 MB
+- dreamDroid (net.reichholf.dreamdroid) [Apps] v2.0.471 212.1 MB
+- TravelSpendPlus (com.zengtao.travelspendplus) [Apps] v1.1.9 23.9 MB
+- Simple YMD (com.github.eylenburg.simpleymd) [Apps] v1.0.1 2.0 MB
+- Agent (com.mobilefork.hermesagent) [Apps] v0.13.162 358.0 MB
+- Stool Sentry (com.squishey.stoolsentry) [Apps] v1.0.3 10.1 MB
+- Neo2 External Keyboard (de.viatorus.neo2externalkeyboard) [Apps] v1.1.0 41 KB
+- NeionLauncher (neion.nlchr2) [Apps] v1.3 22 KB
+- Recents (com.tymwitko.recents) [Tools] v1.8.2 2.6 MB
+- Velune (com.nikhil.yt) [Music] v1.1.2  24.1 MB
+- LuCI Mobile (com.cogwheel.LuCIMobile) [Tools] v2.0.1 21.5 MB
+- Bitscoper CyberKit (bitscoper.bitscoper_cyberkit) [Social] v2026.12.2 26.1 MB
+- JABtalk (com.jabstone.jabtalk.basic) [Education] v5.3.2 3.1 MB
+- airplanes.live Flight Tracker (eu.darken.apl) [Tools] v1.1.2-rc0 21.1 MB
+- KeyCip (jorgeff99.keymyinfo) [Tools] v2.5.1 9.6 MB
+- UnlockMaster (com.sweak.unlockmaster) [Apps] v1.5.1 4.6 MB
+- Nabu (com.jpkhawam.nabu) [Tools] v0.7.3 4.9 MB
+- Automatic Advanced Settings Expander (de.binarynoise.AutomaticAdvancedSettingsExpander) [Apps] v75-baae36a-20260404 1.2 MB
+- Doable (at.flobii.doable) [Tools] v1.17.2 33.9 MB
+- PhotonCamera (EOL) (com.particlesdevs.photoncamera) [Tools] v0.88 11.4 MB
+- SystemUI Tuner (com.zacharee1.systemuituner) [Apps] v362 17.1 MB
+- vikingGTD (eu.lastviking.app.vgtd) [Apps] v1.10 1.6 MB
+- Receipt Manager (org.receipt_manager) [Tools] v1.1.7 24.2 MB
+- Harmonic (com.simon.harmonichackernews) [Education] v3.2.13 16.7 MB
+- Layout Editor (com.itsvks.layouteditor) [Tools] v0.8.0-alpha 10.1 MB
+- SMS Telebot (com.teslor.sms_telebot) [Social] v0.8.4 18.9 MB
+- Elsewhere (me.davidteresi.elsewhere) [Apps] v1.1 7.5 MB
+- Mastodon Redirect (dev.zwander.mastodonredirect) [Apps] v1.16.8 19.2 MB
+- Route Sorter for Maps (de.knollfrank.extensionsformaps) [Apps] v1.1.4 2.0 MB
+- Sable (moe.sable.client) [Apps] v26.12.5 37.8 MB
+- PocketDhamma (com.s4nj1th.pocket_dhamma) [Apps] v1.2.4 9.4 MB
+- Seasonal Foods Calendar (flunzmas.seasoncalendar) [Apps] v1.5.0 11.4 MB
+- Tiny Music Player (com.martinmimigames.tinymusicplayer) [Apps] v1.3 16 KB
+- Androoster (com.andreacioccarelli.androoster) [Tools] v1.6.2 2.9 MB
+- Flow (io.github.aedev.flow) [Music] v3.1.0 22.7 MB
+- MiDoze (io.github.keddnyo.midoze) [Tools] v8.0.0 6.6 MB
+- Transmission BTC (com.ap.transmission.btc) [Social] v1.3.10 4.7 MB
+- MatrixSolver (math.matrixsolver) [Education] v2.0 7.8 MB
+- Mobile Tile Server (com.bojko108.mobiletileserver) [Tools] v5.4 2.4 MB
+- Stratum (com.stratumauth.app) [Tools] v1.7.0 36.6 MB
+- Workouts'N'Rest (com.fitworkoutfast) [Apps] v0.26.03 3.9 MB
+- OpenJot (org.thegandabherunda.openjot) [Tools] v2.0.0 19.2 MB
+- Kill Domain Verification (moe.henry_zhr.kill_domain_verification) [Apps] v4 10 KB
+- Snow (com.sahej.snow) [Tools] v1.3.3 17.2 MB
+- Pixel Gallery (com.pixel.gallery) [Tools] v4.1.8 19.8 MB
+- Minimo Launcher (com.minimo.launcher) [Apps] v1.39.0 3.4 MB
+- Simple QR (com.tomfong.simpleqr) [Apps] v4.2.1 7.0 MB
+- Cowspent (net.helcel.cowspent) [Tools] v1.10 4.4 MB
+- Neo Feed (com.saulhdev.neofeed) [Education] v2.0.0 5.9 MB
+- KeyManager (dev.yash.keymanager) [Tools] vv3.3-release 2.8 MB
+- Pulse (partisan.weforge.xyz.pulse) [Social] v2.3.0 2.8 MB
+- OSS Weather (com.akylas.weather) [Apps] v4.03.2.200 10.7 MB
+- Lemmy Redirect (dev.zwander.lemmyredirect) [Apps] v1.16.8 18.9 MB
+- EasyControlFork (com.daitj.easycontrolfork.app) [Apps] v1.0.4 0.2 MB
+- Rattlegram - SMS via audio! (com.aicodix.rattlegram) [Apps] v1.20 7.4 MB
+- Qur'an Lite (id.thony.android.quranlite) [Apps] v1.7.0 56 KB
+- Untare (unofficial.tandoor.recipes) [Apps] v1.3.3 9.1 MB
+- Shade Launcher (amirz.shade) [Tools] v2020-09-01 12:40 2.6 MB
+- Hongeet (com.dxku.hongit) [Music] v1.8.0 13.3 MB
+- OctoTC (sadLogic.OctoTouchController.foss) [Tools] v2.1.0 1.6 MB
+- Styx Browser (com.jamal2367.styx) [Social] v17.2 3.0 MB
+- DdfGuide.Android (celloapps.ddfguide) [Education] v3.1.0 12.1 MB
+- CoMaps - Hike, Bike, Drive Offline with Privacy (app.comaps) [Tools] v2026.12.27-9 67.0 MB
+- Privacy Guides Verified Apps (org.privacyguides.verifiedapps) [Tools] v26.12.2 3.5 MB
+- Kelani SBD Tracker (com.kelani.sbdtracker) [Apps] v2.0.96 7.7 MB
+- HahaNote (com.catpuppyapp.hahanote) [Tools] v1.0.21 13.5 MB
+- ExtClipboardManager (com.hhvvg.ecm) [Apps] v1.0.1 4.6 MB
+- Pomozen (org.projectsolutus.pomozen) [Tools] v1.2.3 23.0 MB
+- Aves (deckers.thibault.aves) [Tools] v1.15.14 37.3 MB
+- inkOS - Text based & E-ink friendly Launcher (app.inkos) [Apps] v0.7 6.9 MB
+- Fossify Thank You (org.fossify.thankyou) [Apps] v1.4.2 8.8 MB
+- MyFin (com.afaneca.myfin) [Tools] v3.3.0 4.1 MB
+- Homer Player (com.studio4plus.homerplayer) [Education] v1.0.10 2.5 MB
+- ANPASIDE (com.github.helltar.anpaside) [Tools] v2.10.0 10.8 MB
+- SMS Forwarder (com.twkevinzhang.smsforwarder) [Social] v1.0.1 2.0 MB
+- Weather Doge (com.versobit.weatherdoge.foss) [Apps] v1.9f-3bbc566 8.0 MB
+- Bluesky Redirect (io.github.turtlepaw.blueskyredirect) [Apps] v1.0.3 16.8 MB
+- GestureFlow (com.tharunbirla.gestureflow) [Apps] v1.2 9.6 MB
+- SMS my GPS (com.github.warren_bank.sms_automatic_reply_gps) [Apps] v002.01.07-11API 0.2 MB
+- ProverbOTD (com.lokewt.potd) [Apps] v0.1.3 1.4 MB
+- AppVaultX (in.sunilpaulmathew.appvaultx) [Tools] vv0.6 2.2 MB
+- mpvExtended (app.marlboroadvance.mpvex) [Music] v1.3.1-fdroid 27.0 MB
+- Pairdrop Snapdrop (net.snapdrop) [Tools] vv1.1 31 KB
+- Nitterium (com.kaleedtc.nitterium) [Social] v2.0.2 4.1 MB
+- Translation Cards (org.mercycorps.translationcards) [Education] v1.1.0 5.5 MB
+- Alpi Maps (akylas.alpi.maps) [Tools] v3.0.8.284 21.3 MB
+- Haven: Keep Watch (org.havenapp.main) [Tools] v0.2.1-beta-1 15.3 MB
+- Zenith (com.etrisad.zenith) [Apps] v1.6.8 15.9 MB
+- KoreMD (Really)? (com.pyu.koremd) [Tools] v1.1.12 5.3 MB
+- XLogger (com.luigivampa92.xlogger) [Apps] v0.7.1 2.2 MB
+- Tactile Clock (de.eric_scheibler.tactileclock) [Tools] v2.6.3 1.2 MB
+- PhotoSphereGallery (org.eagsoftware.photospheregallery) [Tools] v2.0 13.6 MB
+- Cerberus Tiles (com.bl4ckswordsman.cerberustiles) [Apps] v0.5.4 1.5 MB
+- QR warehouse (askanimus.qrlager) [Apps] v1.1.4 12.4 MB
+- FDTracker (dev.abhaycloud.fdtracker) [Tools] v1.0 9.6 MB
+- Sav PDF Viewer Pro - Read PDFs (com.saverio.pdfviewer) [Education] v2.5.5 11.0 MB
+- rbtlui (dev.bg.rbtlui) [Tools] v1.1.1 2.3 MB
+- Alternate (com.lulu786.Alternate) [Social] v3.3.1 4.1 MB
+- Weathernaut (me.tangobee.weathernaut) [Apps] v2.0 6.2 MB
+- Voyage (com.dluvian.voyage) [Apps] vv0.17.5 7.2 MB
+- XposedSmsCode (com.github.tianma8023.xposed.smscode) [Apps] v2.5.1 2.4 MB
+- NowiChat (com.nowichat) [Apps] v0.1.3 5.6 MB
+- 32steps (com.thirtytwo.steps) [Tools] v2.2.12 1.9 MB
+- WiFi Audio Streaming (com.cuscus.wifiaudiostreaming) [Music] v2.0.1 29.8 MB
+- PAssist (com.github.frimtec.android.pikettassist) [Tools] v3.1.0-Barracuda-oss 8.1 MB
+- Cryptomator (org.cryptomator) [Social] v3.2.0 36.6 MB
+- SignalID (com.tortillum.signalid) [Education] v1.2 0.8 MB
+- Osm Go! (fr.dogeo.osmgo) [Tools] v2.0.1 12.5 MB
+- OneKeePass (com.onekeepassmobile) [Tools] v0.25.0 25.5 MB
+- Verifit (com.whatever.verifit) [Apps] v1.0.14 5.4 MB
+- Print(Notes) (com.printnotes.printnotes) [Tools] v0.10.8 13.1 MB
+- KnoxPatch (io.mesalabs.knoxpatch) [Apps] v0.8.3 3.2 MB
+- Routine Tracker (com.rendox.routinetracker) [Tools] v0.1.0 7.2 MB
+- Watermarking (com.freewatermark.app) [Tools] v1.1.4 7.0 MB
+- Stario (com.stario.launcher) [Apps] v2.16 7.5 MB
+- TagSpaces – Your versatile file organizer (org.tagspaces.mobileapp) [Apps] v6.15.2 51.5 MB
+- CryptocurrencyPrices (com.arturkowalczyk300.cryptocurrencyprices) [Tools] v0.9.2 6.6 MB
+- Ranobe Web Novels (R.A.N.O.B.E) (org.ranobe.ranobe) [Education] vv0.0.20 2.2 MB
+- Test DPC (com.afwsamples.testdpc) [Tools] v9.0.12 10.5 MB
+- 5G (com.openappslabs.fiveg) [Social] v1.5.0 2.7 MB
+- Weather (in.sunilpaulmathew.weatherwidget) [Apps] vv0.9 1.7 MB
+- Interstellar (one.jwr.interstellar) [Apps] v0.12.0 24.1 MB
+- Method Call (com.coleblvck.methodcall) [Apps] v1.0.2 11.8 MB
+- Clerotri (app.upryzing.clerotri) [Apps] v0.15.0 29.4 MB
+- RvKernel Manager (com.rve.rvkernelmanager) [Tools] v1.3.1 1.7 MB
+- One Player (com.googol.android.apps.oneplayer) [Music] v1.9.0-foss 10.7 MB
+- Gaai (be.cuypers_ghys.gaai) [Tools] v1.4.0-26-gd7e925c 2.6 MB
+- Pure Link: URL Sanitizer (com.ahmedsamy.purelink) [Social] v4.1.1 1.9 MB
+- Isotope Browser (iaea.nds.nuclides) [Education] v5.44.86 9.3 MB
+- AdventureLog (com.desarrollodroide.adventurelog) [Tools] v1.7.0 31.5 MB
+- TrackerControl (net.kollnig.missioncontrol) [Tools] v2026.12.26 12.9 MB
+- Baby Buddy for Android (eu.pkgsoftware.babybuddywidgets) [Apps] v2.6.4 17.0 MB
+- Grocery Genius (com.rendox.grocerygenius) [Tools] v0.1.3 5.6 MB
+- AnyWebView (com.thinkdifferent.anywebview) [Apps] v1.5.0 96 KB
+- Shake Alarm Clock (in.basulabs.shakealarmclock) [Tools] v5.0.0 2.7 MB
+- SimpleTag (dev.secam.simpletag) [Tools] v0.3.2-beta 2.6 MB
+- Substratum Tweaks (com.luisbocanegra.substweaks) [Apps] v1.2.1 3.2 MB
+- Quick UPI (com.biohazard786.quickupi) [Apps] v1.2.0 2.0 MB
+- Arru (com.kssidll.arru) [Tools] v2.7.2 2.9 MB
+- Bubble2 (com.github.edeso.bubble2) [Education] vv2.13.1-And_we_know_which_Lebowski_you_are,_Lebowski-0-gbfe2440 12.4 MB
+- PHONK (io.phonk.extended) [Tools] v1.5.0_extended 23.9 MB
+- Call Log Sync (com.markobl.calllogsync) [Social] v1.0.4 4.7 MB
+- WeatherMaster (com.pranshulgg.weather_master_app) [Apps] v3.11.1 25.1 MB
+- Kaiteki (moe.craftplacer.kaiteki) [Apps] v2024.02.0 15.0 MB
+- Macro Deck (com.suchbyte.macrodeck) [Apps] v2.4.1-beta 28.5 MB
+- SmallTalk (app.dapk.st) [Apps] v23/01/01.1 3.0 MB
+- Payload Dumper (com.rajmani7584.payloaddumper) [Tools] v5.3 5.9 MB
+- LoliSnatcher (com.noaisu.loliSnatcher) [Music] v2.5.3 33.6 MB
+- WLED (ca.cgagnier.wlednativeandroid) [Tools] v8.1.2 9.0 MB
+- Pinkt for Bookmarking (com.fibelatti.pinboard) [Social] v3.21 4.2 MB
+- Musikus (app.musikus) [Education] v0.12.0 17.0 MB
+- Scottish Tides (com.robertplant.scottishtides) [Tools] v0.1.10 32.1 MB
+- Privacify (dev.robin.privacify) [Tools] v2.9 7.8 MB
+- Habo (com.pavlenko.Habo) [Apps] v4.0.0 19.9 MB
+- TriliumDroid (eu.fliegendewurst.triliumdroid) [Tools] v0.108.1-alpha21 7.5 MB
+- ChromeXt (org.matrix.chromext) [Apps] v3.9.1 0.1 MB
+- Snaptick (com.vishal2376.snaptick) [Tools] v4.2 7.3 MB
+- QuickEdit (com.abizer_r.quickedit) [Tools] v1.1.1 6.9 MB
+- Neo Launcher (com.saggitt.omega) [Apps] v0.9.3 22.3 MB
+- Hot Stuff (com.hotstuff) [Apps] v1.1.1 12.8 MB
+- Reckoner (finance.reckoner.app) [Tools] v7.0.0 30.9 MB
+- NeverTooManyBooks (com.hardbacknutter.nevertoomanybooks) [Education] v8.2.1 5.4 MB
+- Simple Play Integrity Checker (com.henrikherzig.playintegritychecker) [Tools] v1.4.0 10.7 MB
+- NekoSMS (com.crossbowffs.nekosms) [Social] v0.22.0 2.0 MB
+- Gfrörli: Water Temperatures CH (ch.coredump.watertemp.zh) [Apps] v1.2.0 14.7 MB
+- insporation* (jhass.eu.insporation) [Apps] v1.2.0 24.7 MB
+- Sync Settings (de.spiritcroc.syncsettings) [Apps] v3.0.1 1.4 MB
+- Telewatch (com.gohj99.telewatch) [Apps] v2.0.0 16.7 MB
+- SMBSync2 (com.sentaroh.android.SMBSync2) [Tools] v2.54 7.2 MB
+- Melotune (com.harsh.shah.saavnmp3) [Music] v1.0.28 6.0 MB
+- Wear Sync for Breezy (com.steel101.wearsyncforbreezy) [Tools] v1.0.68 5.8 MB
+- Tarifa luz (com.github.webierta.tarifa_luz) [Social] v5.1.1 26.2 MB
+- QuizFlow (jdm.apps.quizflow) [Education] v1.4.0 18.4 MB
+- Baba (com.ravenfeld.panoramax.baba) [Tools] v1.22.2 28.8 MB
+- AstraCrypt (com.nevidimka655.astracrypt) [Tools] v2.4.0 3.1 MB
+- Reciper (jdm.apps.reciper) [Apps] v2.8.0 17.6 MB
+- Lyricistant (com.wardellbagby.lyricistant) [Tools] v3.6.0 7.8 MB
+- E-Government Liberator (it.kapfer.digitalesamt.liberator) [Apps] v2.3 1.7 MB
+- Noted (com.app.noted) [Tools] v3.1.1 22.3 MB
+- Previewer (com.smoothie.monetcolors) [Tools] v1.2 4.4 MB
+- Speedy Launcher (org.n0.speedy_launch) [Apps] v1.5 23 KB
+- PaperWise (org.paperwise.app) [Apps] v3.1.4 15.5 MB
+- Moneytopia (com.dimrnhhh.moneytopia) [Tools] v1.0.2 13.0 MB
+- NovelDokusha (my.noveldokusha) [Education] v2.2.0 5.1 MB
+- PuppyGit (com.catpuppyapp.puppygit.play.pro) [Tools] v1.1.6.1 12.9 MB
+- CallForwardingStatus (de.kaiserdragon.callforwardingstatus) [Social] v2.2 12.6 MB
+- PWS Watcher (com.zem.pwswatcher) [Apps] v1.11.9 10.7 MB
+- PeerTube Redirect (dev.zwander.peertuberedirect) [Apps] v1.16.8 19.0 MB
+- Hassalarm (com.fjun.hassalarm) [Apps] v1.41 14.0 MB
+- Script Runner for Termux (io.github.swiftstagrime.termuxrunner) [Tools] v1.8.4 6.3 MB
+- Showly (com.michaldrabik.showly2) [Music] v3.62.0 5.5 MB
+- ClemRemote (fr.mbruel.ClementineRemote) [Tools] vv1.2 15.6 MB
+- URL Radio (com.jamal2367.urlradio) [Social] v14.5 3.2 MB
+- Units (de.buttercookie.units) [Education] v1.2.1 0.3 MB
+- brezavta.si (si.brezavta.mobile) [Tools] v1.5.0 5.1 MB
+- Keyspace (cloud.keyspace.android) [Tools] v1.4.2 17.5 MB
+- Habits (com.dwett.habits) [Apps] v1.4 2.0 MB
+- Nabla TypeMath (com.ph.nabla_typemath) [Tools] v1.3.4 2.2 MB
+- Disable Target API Block (de.buttercookie.disabletargetapiblock) [Apps] v1.2 13 KB
+- Note Calendar (com.sztorm.notecalendar) [Tools] v2.4.2 3.3 MB
+- Phylactères (com.guillot.phylactere) [Tools] v1.0.0 18.1 MB
+- IconRequest (de.kaiserdragon.iconrequest) [Apps] v2.9.0 2.9 MB
+- MatrixTinz (com.goodify.matrixtinz.app) [Apps] v1.1.0 16.4 MB
+- Minus (com.serranoie.app.minus) [Tools] v2.4.0 35.1 MB
+- CsvViewer (de.k3b.android.csvviewer) [Education] v0.1.2-minApi29 3.6 MB
+- Alga (tech.laihz.alga) [Tools] v2.0.1-dev 10.7 MB
+- BCR-GUI (com.github.nicorac.bcrgui) [Social] v1.16.3 6.7 MB
+- JustWeather (com.jjewuz.justweather) [Apps] v2.8 3.2 MB
+- Mint (me.sanao1006.mint.release) [Apps] v0.1.0 8.2 MB
+- PPPPutSettings (sk.henrichg.pppputsettings) [Apps] v2.0.2.1 3.5 MB
+- ZipXtract (com.wirelessalien.zipxtract) [Tools] v7.2 7.4 MB
+- Exif Notes (com.tommihirvonen.exifnotes) [Music] v1.23.0 5.0 MB
+- MqttDroid (lightjockey.mqttdroid) [Tools] v1.2 17.1 MB
+- InviZible Pro **BETA** (pan.alexander.tordnscrypt) [Social] v2.8.0 44.9 MB
+- Reykunyutsyìp (com.kip.reykunyutsyip) [Education] v1.3.5 21.1 MB
+- Zood Location (xyz.zood.george) [Tools] v1.0 19.2 MB
+- LibrePass (dev.medzik.librepass.android) [Tools] v1.3.1 6.1 MB
+- QZ Companion Nordictrack Treadmill (org.cagnulein.qzcompanionnordictracktreadmill) [Apps] v3.6.29 20.5 MB
+- Thenfold (de.thenfold.android) [Tools] v0.0.18-alpha.2 0.2 MB
+- Better Verbose Wi-Fi Logging (de.binarynoise.betterVerboseWiFiLogging) [Apps] v80-baae36a-20260404 77 KB
+- Quick Timer (com.shpak.quicktimer) [Tools] v1.0.3 2.6 MB
+- Image Converter (biz.binarysolutions.imageconverter) [Tools] v2.0.1 7.3 MB
+- monocles launcher (de.monocles.launcher) [Apps] v1.0.1 1.0 MB
+- Lock Screen Notes (de.nilsfo.lsn) [Apps] v1.0.11 4.7 MB
+- Budget My Life (rsquared226.budget_my_life) [Tools] v0.7.2 20.1 MB
+- Weread (cyou.sk5s.app.weread) [Education] v1.0.1 4.1 MB
+- XMLForge (in.hridayan.xmlforge) [Tools] vv1.1.0 2.2 MB
